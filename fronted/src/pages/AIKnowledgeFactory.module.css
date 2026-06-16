@@ -1,0 +1,431 @@
+.container {
+  padding: 0;
+}
+
+/* AI工厂概览 */
+.overviewCard {
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.02) 100%);
+}
+
+.factoryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.factoryTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.factoryIcon {
+  font-size: 28px;
+  color: #6366f1;
+}
+
+.factoryStats {
+  display: flex;
+  gap: 32px;
+}
+
+.factoryStat {
+  text-align: center;
+}
+
+.factoryStatValue {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #6366f1;
+}
+
+.factoryStatLabel {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* 生产流程 */
+.flowSteps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.flowStep {
+  flex: 1;
+  text-align: center;
+  padding: 16px 8px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.flowIcon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.flowTitle {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.flowDesc {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.flowArrow {
+  color: #6366f1;
+  font-size: 20px;
+}
+
+/* 区域卡片 */
+.sectionCard {
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 16px;
+}
+
+.cardExtra {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* 知识来源 */
+.sourceList {
+  margin-bottom: 16px;
+}
+
+.sourceItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.sourceItem:hover {
+  background: #f3f4f6;
+}
+
+.sourceItemActive {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.sourceIcon {
+  width: 36px;
+  height: 36px;
+  background: #e5e7eb;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.sourceInfo {
+  flex: 1;
+}
+
+.sourceName {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sourceCount {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* 处理进度 */
+.progressSection {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 10px;
+}
+
+.progressRing {
+  flex-shrink: 0;
+}
+
+.progressText {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.progressInfo {
+  flex: 1;
+}
+
+.progressTitle {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.progressDesc {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* 处理结果 */
+.processList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.processItem {
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 12px;
+}
+
+.processHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.processTitle {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.processContent {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.processMeta {
+  display: flex;
+  gap: 16px;
+  font-size: 11px;
+  color: #9ca3af;
+  margin-bottom: 12px;
+}
+
+.processActions {
+  display: flex;
+  gap: 8px;
+}
+
+/* 知识条目 */
+.knowledgeSection {
+  margin-bottom: 16px;
+}
+
+.knowledgeLabel {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+.knowledgeList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.knowledgeItem {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.knowledgeIcon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.knowledgeContent {
+  flex: 1;
+}
+
+.knowledgeTitle {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.knowledgeDesc {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-bottom: 6px;
+}
+
+.knowledgeTags {
+  display: flex;
+  gap: 4px;
+}
+
+.knowledgeTag {
+  font-size: 10px;
+  padding: 0 6px;
+  line-height: 18px;
+  background: #e5e7eb;
+  border: none;
+  color: #6b7280;
+}
+
+/* SOP预览 */
+.sopSection {
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 10px;
+}
+
+.sopHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sopTitle {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sopMeta {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.sopSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sopStep {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.sopStepNum {
+  width: 22px;
+  height: 22px;
+  background: #6366f1;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.sopStepContent {
+  font-size: 12px;
+  color: #6b7280;
+  padding-top: 2px;
+}
+
+/* 深色主题 */
+[data-theme="dark"] .overviewCard,
+[data-theme="dark"] .sectionCard {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .flowStep {
+  background: #334155;
+  border-color: #475569;
+}
+
+[data-theme="dark"] .factoryStatLabel,
+[data-theme="dark"] .flowDesc,
+[data-theme="dark"] .cardExtra,
+[data-theme="dark"] .sourceCount,
+[data-theme="dark"] .progressDesc,
+[data-theme="dark"] .processContent,
+[data-theme="dark"] .processMeta,
+[data-theme="dark"] .knowledgeLabel,
+[data-theme="dark"] .knowledgeDesc,
+[data-theme="dark"] .sopMeta,
+[data-theme="dark"] .sopStepContent {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .factoryTitle,
+[data-theme="dark"] .flowTitle,
+[data-theme="dark"] .sourceName,
+[data-theme="dark"] .progressTitle,
+[data-theme="dark"] .processTitle,
+[data-theme="dark"] .knowledgeTitle,
+[data-theme="dark"] .sopTitle {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .sourceItem,
+[data-theme="dark"] .progressSection,
+[data-theme="dark"] .processItem,
+[data-theme="dark"] .knowledgeItem,
+[data-theme="dark"] .sopSection {
+  background: #334155;
+}
+
+[data-theme="dark"] .sourceIcon {
+  background: #475569;
+}
+
+[data-theme="dark"] .knowledgeTag {
+  background: #475569;
+  color: #94a3b8;
+}
+
+/* 响应式 */
+@media (max-width: 992px) {
+  .flowSteps {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .flowStep {
+    min-width: 100px;
+  }
+
+  .flowArrow {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .factoryHeader {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .factoryStats {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,72 @@
+<!-- pages/workorder/list.wxml - 工单列表 -->
+<view class="page">
+  <!-- 状态Tab -->
+  <scroll-view class="status-tabs" scroll-x>
+    <view class="status-tab {{activeTab === 'all' ? 'status-tab-active' : ''}}" bindtap="switchTab" data-tab="all">
+      全部<text class="tab-count" wx:if="{{counts.all}}">({{counts.all}})</text>
+    </view>
+    <view class="status-tab {{activeTab === 'pending' ? 'status-tab-active' : ''}}" bindtap="switchTab" data-tab="pending">
+      待派单<text class="tab-count badge-red" wx:if="{{counts.pending}}">({{counts.pending}})</text>
+    </view>
+    <view class="status-tab {{activeTab === 'processing' ? 'status-tab-active' : ''}}" bindtap="switchTab" data-tab="processing">
+      处理中<text class="tab-count" wx:if="{{counts.processing}}">({{counts.processing}})</text>
+    </view>
+    <view class="status-tab {{activeTab === 'review' ? 'status-tab-active' : ''}}" bindtap="switchTab" data-tab="review">
+      待验收<text class="tab-count" wx:if="{{counts.review}}">({{counts.review}})</text>
+    </view>
+    <view class="status-tab {{activeTab === 'done' ? 'status-tab-active' : ''}}" bindtap="switchTab" data-tab="done">
+      已完成<text class="tab-count" wx:if="{{counts.done}}">({{counts.done}})</text>
+    </view>
+  </scroll-view>
+
+  <!-- 搜索栏 -->
+  <view class="m-search">
+    <text class="m-search-icon">🔍</text>
+    <input class="m-search-input" placeholder="搜索工单号/设备名称" bindinput="onSearch" value="{{searchKey}}" />
+  </view>
+
+  <!-- 工单卡片列表 -->
+  <view class="order-list">
+    <view class="order-card order-card-{{item.priority}}" wx:for="{{filteredOrders}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="order-header flex-between">
+        <text class="order-id">{{item.orderNo}}</text>
+        <view class="tag tag-{{item.tagColor}}">{{item.statusText}}</view>
+      </view>
+      <view class="order-title">{{item.title}}</view>
+      <view class="order-meta flex-between">
+        <text class="order-equip">{{item.equipment}} · {{item.location}}</text>
+        <text class="order-time">{{item.time}}</text>
+      </view>
+      <!-- AI推荐条 -->
+      <view class="ai-strip" wx:if="{{item.aiTip}}">
+        <text class="ai-icon">🤖</text>
+        <text class="ai-text">{{item.aiTip}}</text>
+      </view>
+      <!-- 进度条 -->
+      <view class="progress-wrap" wx:if="{{item.progress}}">
+        <view class="progress-bar" style="width:{{item.progress}}%;"></view>
+      </view>
+      <view class="order-footer flex-between" wx:if="{{item.progress}}">
+        <text class="order-assignee">{{item.assignee}} · {{item.elapsed}}</text>
+        <view class="progress-text">{{item.progress}}%</view>
+      </view>
+      <!-- 操作按钮 -->
+      <view class="order-actions" wx:if="{{item.actionText}}">
+        <view class="btn {{item.actionBtn}} btn-sm" bindtap="onAction" data-id="{{item.id}}" catchtap="onAction">
+          {{item.actionText}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{filteredOrders.length === 0}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无工单</text>
+  </view>
+
+  <!-- 右下角新建按钮 -->
+  <view class="fab" bindtap="goCreate">
+    <text>＋</text>
+  </view>
+</view>

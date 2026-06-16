@@ -1,0 +1,54 @@
+.statsBar {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.statCard {
+  background: var(--bg-container, #fff);
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid var(--border-color, #f0f0f0);
+  text-align: center;
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: var(--text-secondary, #8c8c8c);
+}
+
+.statCard.danger .statValue {
+  color: #ff4d4f;
+}
+
+.statCard.warning .statValue {
+  color: #faad14;
+}
+
+.statCard.success .statValue {
+  color: #52c41a;
+}
+
+.statCard.info .statValue {
+  color: #1890ff;
+}
+
+@media (max-width: 1200px) {
+  .statsBar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .statsBar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

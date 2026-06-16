@@ -1,0 +1,69 @@
+<!--pages/profile/index.wxml-->
+<view class="page">
+  <!-- 头部个人信息 -->
+  <view class="profile-header">
+    <view class="profile-avatar">
+      <view class="avatar-text">{{avatarText}}</view>
+    </view>
+    <view class="profile-info">
+      <view class="profile-name">{{userName}}</view>
+      <view class="profile-role">{{userRole}}</view>
+    </view>
+    <!-- 消息入口 -->
+    <view class="message-entry" bindtap="onMessageTap">
+      <view class="msg-icon">🔔</view>
+      <view class="msg-badge" wx:if="{{unreadCount > 0}}">{{unreadBadge}}</view>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stat-item">
+      <view class="stat-value">{{stats.completed}}</view>
+      <view class="stat-label">已完成</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <view class="stat-value processing">{{stats.processing}}</view>
+      <view class="stat-label">处理中</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <view class="stat-value">{{stats.rating}}</view>
+      <view class="stat-label">评分</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <view class="stat-value success">{{stats.firstFixRate}}%</view>
+      <view class="stat-label">一次修复</view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view 
+      class="menu-item" 
+      wx:for="{{menuItems}}" 
+      wx:key="title"
+      bindtap="onMenuTap"
+      data-path="{{item.path}}"
+    >
+      <view class="menu-icon" style="background-color: {{item.color}}">{{item.icon}}</view>
+      <view class="menu-text">{{item.title}}</view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <view class="btn btn-outline btn-block" bindtap="onLogoutTap">
+      退出登录
+    </view>
+  </view>
+
+  <!-- 联系客服 -->
+  <view class="contact-section">
+    <view class="contact-text">遇到问题？</view>
+    <view class="contact-link" bindtap="onContactTap">联系客服</view>
+  </view>
+</view>

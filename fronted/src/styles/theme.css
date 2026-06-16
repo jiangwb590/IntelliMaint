@@ -1,0 +1,526 @@
+/* ============================================
+   LLMOps Design System - Enhanced Visual Tokens
+   Inspired by Grafana / Datadog / Linear
+   ============================================ */
+
+/* 亮色主题变量 */
+:root,
+[data-theme='light'] {
+  /* 背景色 - 柔和层次 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f6fb;
+  --bg-tertiary: #fafbff;
+  --bg-elevated: #ffffff;
+  --bg-spotlight: rgba(102, 126, 234, 0.04);
+
+  /* 文字色 - 深度梯度 */
+  --text-primary: rgba(15, 23, 42, 0.92);
+  --text-secondary: rgba(15, 23, 42, 0.62);
+  --text-tertiary: rgba(15, 23, 42, 0.42);
+  --text-disabled: rgba(15, 23, 42, 0.22);
+
+  /* 边框色 */
+  --border-primary: #e2e8f0;
+  --border-secondary: #f1f5f9;
+  --border-hover: #667eea;
+
+  /* 品牌色 - 渐变体系 */
+  --color-primary: #667eea;
+  --color-primary-hover: #7c8ff0;
+  --color-primary-active: #5a6fd6;
+  --color-primary-bg: rgba(102, 126, 234, 0.06);
+  --gradient-brand: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-brand-hover: linear-gradient(135deg, #7c8ff0 0%, #8b5cf6 100%);
+  --gradient-brand-subtle: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.04) 100%);
+  --gradient-brand-glow: 0 4px 20px rgba(102, 126, 234, 0.25);
+
+  /* 功能色 - 鲜明活力 */
+  --color-success: #22c55e;
+  --color-success-bg: rgba(34, 197, 94, 0.08);
+  --color-warning: #f59e0b;
+  --color-warning-bg: rgba(245, 158, 11, 0.08);
+  --color-error: #ef4444;
+  --color-error-bg: rgba(239, 68, 68, 0.08);
+  --color-info: #3b82f6;
+  --color-info-bg: rgba(59, 130, 246, 0.08);
+
+  /* 渐变色 - 多彩系统 */
+  --gradient-success: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  --gradient-error: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  --gradient-info: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  --gradient-cyan: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  --gradient-purple: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  --gradient-orange: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  --gradient-pink: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+
+  /* 阴影 - 层次感系统 */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-xl: 0 20px 48px rgba(15, 23, 42, 0.1), 0 8px 20px rgba(15, 23, 42, 0.06);
+  --shadow-brand: 0 4px 16px rgba(102, 126, 234, 0.2);
+  --shadow-success: 0 4px 16px rgba(34, 197, 94, 0.2);
+  --shadow-warning: 0 4px 16px rgba(245, 158, 11, 0.2);
+  --shadow-error: 0 4px 16px rgba(239, 68, 68, 0.2);
+
+  /* 卡片 - 玻璃态 */
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), 0 0 1px rgba(15, 23, 42, 0.08);
+  --card-border: 1px solid rgba(226, 232, 240, 0.8);
+  --card-radius: 16px;
+  --card-hover-shadow: 0 12px 32px rgba(15, 23, 42, 0.08), 0 0 1px rgba(102, 126, 234, 0.2);
+  --card-hover-border: 1px solid rgba(102, 126, 234, 0.3);
+
+  /* 菜单 - 深色渐变侧边栏 */
+  --menu-bg: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+  --menu-bg-solid: #0f172a;
+  --menu-item-bg: transparent;
+  --menu-item-hover-bg: rgba(255, 255, 255, 0.06);
+  --menu-item-active-bg: linear-gradient(90deg, rgba(102, 126, 234, 0.25) 0%, rgba(118, 75, 162, 0.15) 100%);
+  --menu-item-active-border: 3px solid #667eea;
+  --menu-glow: 0 0 20px rgba(102, 126, 234, 0.15);
+
+  /* 输入框 */
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --input-border: #e2e8f0;
+  --input-hover-border: #667eea;
+  --input-focus-shadow: 0 0 0 3px rgba(102, 126, 234, 0.12), 0 0 0 1px #667eea;
+
+  /* 表格 */
+  --table-header-bg: rgba(244, 246, 251, 0.8);
+  --table-row-hover-bg: rgba(102, 126, 234, 0.04);
+  --table-border: #f1f5f9;
+
+  /* 代码块 */
+  --code-bg: #f8fafc;
+  --code-border: #e2e8f0;
+
+  /* 滚动条 */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb: rgba(15, 23, 42, 0.15);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.28);
+
+  /* 头部栏 */
+  --header-bg: rgba(255, 255, 255, 0.72);
+  --header-border: rgba(226, 232, 240, 0.6);
+  --header-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+
+  /* 玻璃态通用 */
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-blur: 16px;
+}
+
+/* 暗色主题变量 */
+[data-theme='dark'] {
+  /* 背景色 - 深邃层次 */
+  --bg-primary: #0f1117;
+  --bg-secondary: #161822;
+  --bg-tertiary: #1c1f2e;
+  --bg-elevated: #1a1d2e;
+  --bg-spotlight: rgba(102, 126, 234, 0.06);
+
+  /* 文字色 */
+  --text-primary: rgba(241, 245, 249, 0.92);
+  --text-secondary: rgba(241, 245, 249, 0.62);
+  --text-tertiary: rgba(241, 245, 249, 0.42);
+  --text-disabled: rgba(241, 245, 249, 0.22);
+
+  /* 边框色 */
+  --border-primary: rgba(255, 255, 255, 0.08);
+  --border-secondary: rgba(255, 255, 255, 0.04);
+  --border-hover: #7c8ff0;
+
+  /* 品牌色 */
+  --color-primary: #818cf8;
+  --color-primary-hover: #a5b4fc;
+  --color-primary-active: #6366f1;
+  --color-primary-bg: rgba(129, 140, 248, 0.12);
+  --gradient-brand: linear-gradient(135deg, #818cf8 0%, #a78bfa 100%);
+  --gradient-brand-hover: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 100%);
+  --gradient-brand-subtle: linear-gradient(135deg, rgba(129, 140, 248, 0.12) 0%, rgba(167, 139, 250, 0.06) 100%);
+  --gradient-brand-glow: 0 4px 24px rgba(129, 140, 248, 0.3);
+
+  /* 功能色 */
+  --color-success: #4ade80;
+  --color-success-bg: rgba(74, 222, 128, 0.12);
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(251, 191, 36, 0.12);
+  --color-error: #f87171;
+  --color-error-bg: rgba(248, 113, 113, 0.12);
+  --color-info: #60a5fa;
+  --color-info-bg: rgba(96, 165, 250, 0.12);
+
+  /* 渐变色 */
+  --gradient-success: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+  --gradient-warning: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  --gradient-error: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+  --gradient-info: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  --gradient-cyan: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
+  --gradient-purple: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+  --gradient-orange: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  --gradient-pink: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+
+  /* 阴影 */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.4), 0 8px 20px rgba(0, 0, 0, 0.3);
+  --shadow-brand: 0 4px 20px rgba(129, 140, 248, 0.25);
+  --shadow-success: 0 4px 20px rgba(74, 222, 128, 0.2);
+  --shadow-warning: 0 4px 20px rgba(251, 191, 36, 0.2);
+  --shadow-error: 0 4px 20px rgba(248, 113, 113, 0.2);
+
+  /* 卡片 */
+  --card-bg: rgba(26, 29, 46, 0.85);
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 0 1px rgba(255, 255, 255, 0.06);
+  --card-border: 1px solid rgba(255, 255, 255, 0.06);
+  --card-radius: 16px;
+  --card-hover-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), 0 0 1px rgba(129, 140, 248, 0.2);
+  --card-hover-border: 1px solid rgba(129, 140, 248, 0.25);
+
+  /* 菜单 */
+  --menu-bg: linear-gradient(180deg, #0c0e1a 0%, #121428 100%);
+  --menu-bg-solid: #0c0e1a;
+  --menu-item-bg: transparent;
+  --menu-item-hover-bg: rgba(255, 255, 255, 0.04);
+  --menu-item-active-bg: linear-gradient(90deg, rgba(129, 140, 248, 0.2) 0%, rgba(167, 139, 250, 0.1) 100%);
+  --menu-item-active-border: 3px solid #818cf8;
+  --menu-glow: 0 0 24px rgba(129, 140, 248, 0.12);
+
+  /* 输入框 */
+  --input-bg: rgba(22, 24, 34, 0.9);
+  --input-border: rgba(255, 255, 255, 0.08);
+  --input-hover-border: #818cf8;
+  --input-focus-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15), 0 0 0 1px #818cf8;
+
+  /* 表格 */
+  --table-header-bg: rgba(22, 24, 34, 0.6);
+  --table-row-hover-bg: rgba(129, 140, 248, 0.06);
+  --table-border: rgba(255, 255, 255, 0.04);
+
+  /* 代码块 */
+  --code-bg: #1a1d2e;
+  --code-border: rgba(255, 255, 255, 0.06);
+
+  /* 滚动条 */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.24);
+
+  /* 头部栏 */
+  --header-bg: rgba(15, 17, 23, 0.72);
+  --header-border: rgba(255, 255, 255, 0.06);
+  --header-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+
+  /* 玻璃态通用 */
+  --glass-bg: rgba(15, 17, 23, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 16px;
+}
+
+/* ============================================
+   全局基础样式
+   ============================================ */
+
+body {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 滚动条样式 - 细腻精致 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* 代码块样式 */
+pre, code {
+  background-color: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 8px;
+}
+
+/* ============================================
+   Ant Design 全局覆盖 - 增强视觉
+   ============================================ */
+
+/* 卡片 - 玻璃态悬浮效果 */
+.ant-card {
+  background: var(--card-bg) !important;
+  border: var(--card-border) !important;
+  border-radius: var(--card-radius) !important;
+  box-shadow: var(--card-shadow) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.ant-card:hover {
+  box-shadow: var(--card-hover-shadow) !important;
+  border: var(--card-hover-border) !important;
+}
+
+.ant-card-head {
+  border-bottom-color: var(--border-secondary) !important;
+}
+
+/* 表格 - 精致层次 */
+.ant-table {
+  background: var(--card-bg) !important;
+  border-radius: var(--card-radius) !important;
+  overflow: hidden;
+}
+
+.ant-table-thead > tr > th {
+  background: var(--table-header-bg) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  color: var(--text-secondary) !important;
+  border-bottom: 1px solid var(--border-secondary) !important;
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--border-secondary) !important;
+  transition: background 0.2s ease !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: var(--table-row-hover-bg) !important;
+}
+
+/* 输入框 - 聚焦发光 */
+.ant-input,
+.ant-select-selector,
+.ant-picker {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  border-radius: 10px !important;
+  transition: all 0.2s ease !important;
+}
+
+.ant-input:hover,
+.ant-select-selector:hover,
+.ant-picker:hover {
+  border-color: var(--input-hover-border) !important;
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-select-focused .ant-select-selector,
+.ant-picker-focused {
+  border-color: var(--input-hover-border) !important;
+  box-shadow: var(--input-focus-shadow) !important;
+}
+
+/* 按钮 - 渐变主按钮 */
+.ant-btn-primary {
+  background: var(--gradient-brand) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  box-shadow: var(--shadow-brand) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.ant-btn-primary:hover {
+  background: var(--gradient-brand-hover) !important;
+  box-shadow: var(--gradient-brand-glow) !important;
+  transform: translateY(-1px) !important;
+}
+
+.ant-btn-primary:active {
+  transform: translateY(0) !important;
+}
+
+/* 默认按钮 */
+.ant-btn-default {
+  border-radius: 10px !important;
+  border-color: var(--border-primary) !important;
+  transition: all 0.2s ease !important;
+}
+
+.ant-btn-default:hover {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+/* 模态框 - 玻璃态 */
+.ant-modal-content {
+  background: var(--bg-primary) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--shadow-xl) !important;
+  overflow: hidden;
+}
+
+.ant-modal-header {
+  background: var(--bg-primary) !important;
+  border-bottom-color: var(--border-secondary) !important;
+  border-radius: 20px 20px 0 0 !important;
+}
+
+.ant-modal-footer {
+  border-top-color: var(--border-secondary) !important;
+}
+
+/* 抽屉样式 */
+.ant-drawer-content {
+  background: var(--bg-primary) !important;
+}
+
+/* 下拉菜单 - 微妙浮起 */
+.ant-dropdown-menu {
+  background: var(--bg-elevated) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: var(--card-border) !important;
+  padding: 4px !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+}
+
+.ant-dropdown-menu-item {
+  border-radius: 8px !important;
+  transition: all 0.15s ease !important;
+}
+
+.ant-dropdown-menu-item:hover {
+  background: var(--bg-spotlight) !important;
+}
+
+/* 标签页 - 精致指示器 */
+.ant-tabs-tab {
+  color: var(--text-secondary) !important;
+  transition: color 0.2s ease !important;
+}
+
+.ant-tabs-tab-active {
+  color: var(--color-primary) !important;
+}
+
+.ant-tabs-ink-bar {
+  background: var(--gradient-brand) !important;
+  height: 3px !important;
+  border-radius: 2px !important;
+}
+
+/* 消息提示 */
+.ant-message-notice-content {
+  background: var(--bg-elevated) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: var(--card-border) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  padding: 10px 20px !important;
+}
+
+/* 通知 */
+.ant-notification-notice {
+  background: var(--bg-elevated) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: var(--card-border) !important;
+}
+
+/* 工具提示 */
+.ant-tooltip-inner {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-md) !important;
+  border: var(--card-border) !important;
+}
+
+/* Tag 标签 - 渐变风格 */
+.ant-tag {
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  border: none !important;
+}
+
+.ant-tag-blue {
+  background: var(--color-info-bg) !important;
+  color: var(--color-info) !important;
+}
+
+.ant-tag-green {
+  background: var(--color-success-bg) !important;
+  color: var(--color-success) !important;
+}
+
+.ant-tag-orange, .ant-tag-warning {
+  background: var(--color-warning-bg) !important;
+  color: var(--color-warning) !important;
+}
+
+.ant-tag-red, .ant-tag-error {
+  background: var(--color-error-bg) !important;
+  color: var(--color-error) !important;
+}
+
+/* Badge 徽标 */
+.ant-badge-status-dot {
+  box-shadow: 0 0 0 2px var(--bg-primary) !important;
+}
+
+/* Progress 进度条 */
+.ant-progress-bg {
+  background: var(--gradient-brand) !important;
+  border-radius: 100px !important;
+}
+
+/* Switch 开关 */
+.ant-switch-checked {
+  background: var(--gradient-brand) !important;
+}
+
+/* Steps 步骤条 */
+.ant-steps-item-finish .ant-steps-item-icon {
+  border-color: var(--color-primary) !important;
+}
+
+/* Popover */
+.ant-popover-inner {
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: var(--card-border) !important;
+}
+
+/* Segmented 分段控制器 */
+.ant-segmented {
+  border-radius: 10px !important;
+}
+
+.ant-segmented-item-selected {
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* Alert 警告 */
+.ant-alert {
+  border-radius: 12px !important;
+}
+
+/* Statistic 统计 */
+.ant-statistic-content-value {
+  font-variant-numeric: tabular-nums !important;
+}

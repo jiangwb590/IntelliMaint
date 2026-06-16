@@ -1,0 +1,63 @@
+<!-- pages/ai-assistant/chat.wxml - AI智能助手 -->
+<view class="page">
+  <!-- AI信息栏 -->
+  <view class="ai-profile">
+    <view class="ai-avatar">🤖</view>
+    <view class="ai-info">
+      <view class="ai-name">设备运维AI助手</view>
+      <view class="ai-desc">3,672篇知识库文章 · 响应&lt;3s · RAG精准检索</view>
+    </view>
+    <view class="ai-online"></view>
+  </view>
+
+  <!-- 快捷问题 -->
+  <scroll-view class="quick-questions" scroll-x>
+    <view class="quick-q" wx:for="{{quickQuestions}}" wx:key="idx" bindtap="askQuick" data-q="{{item}}">
+      {{item}}
+    </view>
+  </scroll-view>
+
+  <!-- 聊天区域 -->
+  <scroll-view class="chat-area" scroll-y scroll-into-view="{{scrollTarget}}">
+    <!-- AI欢迎 -->
+    <view class="chat-row chat-row-ai">
+      <view class="chat-avatar-ai">🤖</view>
+      <view class="chat-bubble chat-bubble-ai">
+        我已加载企业知识库：320份设备手册、1,248个故障案例、486项维保标准。请问有什么可以帮助您的？
+      </view>
+    </view>
+
+    <!-- 消息列表 -->
+    <view id="msg-{{index}}" wx:for="{{messages}}" wx:key="idx">
+      <view class="chat-row chat-row-{{item.role}}">
+        <view class="chat-avatar-ai" wx:if="{{item.role === 'ai'}}">🤖</view>
+        <view class="chat-bubble chat-bubble-{{item.role}}">
+          <text>{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 打字指示器 -->
+    <view class="chat-row chat-row-ai" wx:if="{{typing}}">
+      <view class="chat-avatar-ai">🤖</view>
+      <view class="chat-bubble chat-bubble-ai">
+        <view class="typing-dots"><view class="dot"></view><view class="dot"></view><view class="dot"></view></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入栏 -->
+  <view class="input-bar safe-area-bottom">
+    <view class="input-tools">
+      <text class="input-tool" bindtap="uploadImage">🖼️</text>
+      <text class="input-tool" bindtap="attachFile">📎</text>
+    </view>
+    <view class="input-wrap">
+      <input class="chat-input" placeholder="输入问题..." value="{{inputText}}" bindinput="onInput" bindconfirm="sendMessage" />
+    </view>
+    <view class="send-btn {{inputText ? 'send-btn-active' : ''}}" bindtap="sendMessage">
+      ➤
+    </view>
+  </view>
+  <view class="input-hint">基于企业知识库 🛡️</view>
+</view>

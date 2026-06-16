@@ -1,0 +1,272 @@
+.container {
+  padding: 24px;
+  background: #f5f7fa;
+  min-height: calc(100vh - 64px);
+}
+
+.header {
+  margin-bottom: 16px;
+}
+
+.header h4 {
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.tabs {
+  margin-bottom: 0;
+}
+
+.tabs :global(.ant-tabs-nav) {
+  margin-bottom: 0;
+}
+
+.toolbar {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.searchBox {
+  width: 240px;
+}
+
+.createBtn {
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.appList {
+  margin-bottom: 24px;
+}
+
+.appCard {
+  height: 100%;
+  border-radius: 12px;
+  transition: all 0.3s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+}
+
+.appCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-color: #d9d9d9;
+}
+
+.appCard :global(.ant-card-body) {
+  padding: 20px;
+  padding-bottom: 12px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.appIconWrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f0f5ff 0%, #e6f4ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.appIconImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.appIconChat {
+  font-size: 24px;
+  color: #1677ff;
+}
+
+.appIconWorkflow {
+  font-size: 24px;
+  color: #722ed1;
+}
+
+.appIconAgent {
+  font-size: 24px;
+  color: #52c41a;
+}
+
+.publishedIcon {
+  font-size: 18px;
+  color: #52c41a;
+  background: #f6ffed;
+  border-radius: 50%;
+  padding: 2px;
+}
+
+.cardBody {
+  min-height: 100px;
+}
+
+.appName {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.appModel {
+  display: block;
+  font-size: 12px;
+  color: #8c8c8c;
+  margin-bottom: 8px;
+}
+
+.appDesc {
+  font-size: 13px;
+  color: #595959;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  margin-top: 12px;
+}
+
+.authorInfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.authorIcon {
+  font-size: 14px;
+  color: #1677ff;
+}
+
+.authorName {
+  font-size: 12px;
+  color: #595959;
+}
+
+.timeInfo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.timeIcon {
+  font-size: 12px;
+  color: #bfbfbf;
+}
+
+.timeText {
+  font-size: 12px;
+  color: #bfbfbf;
+}
+
+.moreBtn {
+  position: absolute;
+  top: 12px;
+  right: 8px;
+  color: #bfbfbf;
+}
+
+.moreBtn:hover {
+  color: #595959;
+}
+
+.deleteTrigger {
+  display: none;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.empty {
+  padding: 80px 0;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.formFooter {
+  margin-bottom: 0;
+  text-align: right;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.iconUpload {
+  width: 80px;
+  height: 80px;
+  border: 1px dashed #d9d9d9;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  overflow: hidden;
+}
+
+.iconUpload:hover {
+  border-color: #1677ff;
+}
+
+.iconPreview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.uploadIcon {
+  font-size: 20px;
+  color: #bfbfbf;
+  margin-bottom: 4px;
+}
+
+.uploadText {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .toolbar {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .searchBox {
+    width: 100%;
+  }
+
+  .createBtn {
+    width: 100%;
+  }
+
+  .appCard {
+    margin-bottom: 16px;
+  }
+}

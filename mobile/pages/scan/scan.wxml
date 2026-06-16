@@ -1,0 +1,45 @@
+<!--pages/scan/scan.wxml-->
+<view class="page">
+  <!-- 扫码区域 -->
+  <view class="scan-area">
+    <view class="scan-frame">
+      <view class="scan-icon">📷</view>
+    </view>
+    <view class="scan-text">点击下方按钮开始扫码</view>
+    <view class="scan-hint">扫描设备二维码可快速获取设备信息和历史故障</view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <view class="btn btn-primary btn-block" bindtap="onStartScanTap">
+      📷 开始扫码
+    </view>
+    <view class="btn btn-outline btn-block" bindtap="onManualInputTap">
+      ⌨️ 手动输入设备编码
+    </view>
+  </view>
+
+  <!-- 扫描历史 -->
+  <view class="history-section" wx:if="{{scanHistory.length > 0}}">
+    <view class="section-header">
+      <view class="section-title">最近扫描</view>
+      <view class="section-clear" bindtap="onClearHistoryTap">清空</view>
+    </view>
+    <view class="history-list">
+      <view 
+        class="history-item" 
+        wx:for="{{scanHistory}}" 
+        wx:key="id"
+        bindtap="onHistoryTap"
+        data-id="{{item.id}}"
+      >
+        <view class="history-icon">🏭</view>
+        <view class="history-content">
+          <view class="history-name">{{item.name}}</view>
+          <view class="history-code">{{item.code}} · {{item.location}}</view>
+        </view>
+        <view class="history-arrow">→</view>
+      </view>
+    </view>
+  </view>
+</view>

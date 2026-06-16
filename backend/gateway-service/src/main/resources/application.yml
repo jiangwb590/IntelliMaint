@@ -1,0 +1,124 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  main:
+    allow-bean-definition-overriding: true
+  cloud:
+    compatibility-verifier:
+      enabled: false
+    nacos:
+      server-addr: localhost:8848
+      discovery:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+        register-enabled: true
+      config:
+        enabled: false
+        import-check:
+          enabled: false
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+          lower-case-service-id: true
+      routes:
+        # 认证服务路由
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/v1/auth/**, /api/v1/users/**, /api/v1/workspaces/**, /api/v1/audit-logs/**, /api/v1/tenants/**
+          filters:
+            - StripPrefix=2
+
+        # 工作流服务路由
+        - id: workflow-service
+          uri: lb://workflow-service
+          predicates:
+            - Path=/api/v1/workflows/**, /api/v1/executions/**, /api/v1/multi-agent/**, /api/v1/human-approvals/**, /api/v1/fault-workflow-templates/**, /api/v1/workflow-templates/**, /api/v1/agent/**
+          filters:
+            - StripPrefix=2
+
+        # 知识库服务路由
+        - id: knowledge-service
+          uri: lb://knowledge-service
+          predicates:
+            - Path=/api/v1/knowledge-bases/**, /api/v1/documents/**, /api/v1/knowledge/**, /api/v1/knowledge-factory/**, /api/v1/multimodal-diagnosis/**, /api/v1/process-knowledge/**, /api/v1/task-notifications/**, /api/v1/diagnosis/**, /api/v1/equipment/**, /api/v1/fault-cases/**, /api/v1/fault-modes/**, /api/v1/diagnosis-thresholds/**, /api/v1/prediction/**, /api/v1/alerts/**, /api/v1/ml/**, /api/v1/sensor-data/**, /api/v1/sensor-adapters/**, /api/v1/mock/**, /api/v1/mobile/**, /api/v1/spare-parts/**, /api/v1/equipment-faults/**, /api/v1/maintenance-records/**, /api/v1/degradation/**, /api/v1/equipment-type-dict/**
+          filters:
+            - StripPrefix=2
+
+        # 系统集成服务路由
+        - id: integration-service
+          uri: lb://integration-service
+          predicates:
+            - Path=/api/v1/integrations/**, /api/v1/health/**, /api/v1/scheduling/**, /api/v1/performance/**, /api/v1/simulator/**, /api/v1/rca/**, /api/v1/digital-twin/**, /api/v1/signal-analysis/**, /api/v1/knowledge-graph/**, /api/v1/factory-map/**, /api/v1/inspection/**, /api/v1/report/**, /api/v1/edge/**, /api/v1/compliance/**
+          filters:
+            - StripPrefix=2
+        # 对话服务路由
+        - id: conversation-service
+          uri: lb://conversation-service
+          predicates:
+            - Path=/api/v1/conversations/**, /api/v1/messages/**, /api/v1/memories/**,/api/v1/chat/**
+          filters:
+            - StripPrefix=2
+
+        # AI服务路由
+        - id: ai-service
+          uri: lb://ai-service
+          predicates:
+            - Path=/api/v1/ai/**, /api/v1/prompts/**, /api/v1/llm-configs/**
+          filters:
+            - StripPrefix=2
+
+        # 统计服务路由
+        - id: analytics-service
+          uri: lb://analytics-service
+          predicates:
+            - Path=/api/v1/analytics/**
+          filters:
+            - StripPrefix=2
+
+        # WebSocket 路由
+        - id: websocket-route
+          uri: ws://conversation-service
+          predicates:
+            - Path=/ws/**
+
+      # 全局默认过滤器
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+        - AddResponseHeader=X-Response-By, LLMOps-Gateway
+
+      # 跨域配置
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: false
+
+# Actuator 配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+
+# 日志配置
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.llmops.gateway: DEBUG
+  pattern:
+    console: "[%d{yyyy-MM-dd HH:mm:ss}] [%thread] [%X{traceId}] [%level] %logger{36} - %msg%n"
+
+jwt:
+  secret: ${JWT_SECRET:dfhrttj5tur543nhxksjdhvneisjxncjdi2odskmkdodekxmxms}
+  expiration: ${JWT_EXPIRATION:86400000}

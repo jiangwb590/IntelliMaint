@@ -1,0 +1,148 @@
+# 知识库服务 - 开发环境配置
+server:
+  port: 8084
+
+spring:
+  application:
+    name: knowledge-service
+  redis:
+    redisson:
+      config: |
+        singleServerConfig:
+          address: "redis://localhost:6379"
+          database: 4
+  cloud:
+    compatibility-verifier:
+      enabled: false
+    nacos:
+      server-addr: localhost:8848
+      discovery:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+        register-enabled: true
+      config:
+        enabled: false
+        import-check:
+          enabled: false
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 5000
+            read-timeout: 180000
+      circuitbreaker:
+        enabled: true
+      sentinel:
+        enabled: true
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:sk-5c5d7556cc4346e3b3a7b9b40cf8e0d5}
+      chat:
+        options:
+          model: qwen-max
+          temperature: 0.7
+  datasource:
+    url: jdbc:postgresql://localhost:5432/dianer_llmops
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 4
+      timeout: 5s
+      password:  # 无密码连接本地Redis
+  servlet:
+    multipart:
+      enabled: false
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# RocketMQ配置
+rocketmq:
+  name-server: ${ROCKETMQ_NAMESRV:}
+  producer:
+    group: knowledge-producer-group
+    enabled: false
+  consumer:
+    enabled: false
+
+# 启用MinIO（生产环境配置）
+minio:
+  enabled: false
+  endpoint: http://localhost:9000
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin}
+  bucket-name: llmops-documents
+
+# 腾讯云 COS 配置
+cos:
+  secret-id: ${COS_SECRET_ID:}
+  secret-key: ${COS_SECRET_KEY:}
+  region: ${COS_REGION:}
+  scheme: ${COS_SCHEME:https}
+  bucket: ${COS_BUCKET:}
+  path-prefix: ${COS_PATH_PREFIX:}
+
+# 阿里百炼AI配置
+ai:
+  dashscope:
+    api-key: ${DASHSCOPE_API_KEY:}
+    embedding-model: text-embedding-v2
+    base-url: https://dashscope.aliyuncs.com/api/v1
+
+logging:
+  level:
+    com.llmops.knowledge: DEBUG
+  pattern:
+    console: "[%d{yyyy-MM-dd HH:mm:ss}] [%thread] [%level] %logger{36} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+c2:
+  task-notification:
+    scheduler-enabled: true
+    reminder-cron: "0 */10 * * * *"
+    due-soon-hours: 2
+    escalation-enabled: true
+    escalation-level: WARN
+
+workflow:
+  service:
+    url: http://localhost:8085
+
+# SpringDoc OpenAPI Configuration
+springdoc:
+  api-docs:
+    enabled: false
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: false
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+    displayRequestDuration: true
+  group-configs:
+    - group: knowledge-service
+      displayName: Knowledge Service API
+      packages-to-scan: com.llmops.knowledge.controller

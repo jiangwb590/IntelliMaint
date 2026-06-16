@@ -1,0 +1,30 @@
+.panel { width: 100%; }
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.headerActions { display: flex; align-items: center; gap: 8px; }
+
+.sectionTitle {
+  font-size: 14px; font-weight: 600;
+  color: var(--text-primary, #262626);
+  margin-bottom: 12px;
+}
+
+.section { margin-bottom: 24px; }
+
+.row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .row { grid-template-columns: 1fr; }
+}
+
+.emptyState {
+  text-align: center; padding: 40px 0;
+  color: var(--text-secondary, #8c8c8c);
+  font-size: 14px;
+}

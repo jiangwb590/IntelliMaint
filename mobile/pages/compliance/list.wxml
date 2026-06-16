@@ -1,0 +1,137 @@
+<!--pages/compliance/list.wxml-->
+<view class="page">
+  <!-- 标签切换 -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      data-tab="{{item.key}}"
+      bindtap="onTabTap"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 审计列表 -->
+  <view class="audit-list" wx:if="{{audits.length > 0}}">
+    <view
+      class="audit-card"
+      wx:for="{{audits}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onAuditTap"
+    >
+      <view class="audit-header">
+        <view class="audit-name">{{item.auditName}}</view>
+        <view class="audit-status status-{{item.status}}">{{item.statusText}}</view>
+      </view>
+
+      <!-- 合规进度 -->
+      <view class="audit-progress" wx:if="{{item.totalClauses > 0}}">
+        <view class="progress-info">
+          <view class="progress-label">合规率</view>
+          <view class="progress-value">{{item.complianceRate}}%</view>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{item.complianceRate}}%"></view>
+        </view>
+      </view>
+
+      <!-- 统计标签 -->
+      <view class="audit-stats" wx:if="{{item.totalClauses > 0}}">
+        <view class="stat-tag compliant" wx:if="{{item.compliantClauses > 0}}">
+          合规 {{item.compliantClauses}}
+        </view>
+        <view class="stat-tag partial" wx:if="{{item.partialClauses > 0}}">
+          部分 {{item.partialClauses}}
+        </view>
+        <view class="stat-tag non-compliant" wx:if="{{item.nonCompliantClauses > 0}}">
+          不合规 {{item.nonCompliantClauses}}
+        </view>
+        <view class="stat-tag not-assessed" wx:if="{{item.notAssessedClauses > 0}}">
+          未评 {{item.notAssessedClauses}}
+        </view>
+      </view>
+
+      <view class="audit-footer">
+        <view class="audit-auditor">审计人：{{item.auditorName}}</view>
+        <view class="audit-date">{{item.createdAt}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && audits.length === 0}}">
+    <view class="empty-icon">📋</view>
+    <view class="empty-text">暂无合规审计</view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <!-- 审计详情弹窗 -->
+  <view class="modal-mask" wx:if="{{showDetailModal}}" bindtap="onCloseModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header" wx:if="{{selectedAudit}}">
+        <view class="modal-title">{{selectedAudit.auditName}}</view>
+        <view class="audit-status status-{{selectedAudit.status}}">{{selectedAudit.statusText}}</view>
+      </view>
+
+      <!-- 总览 -->
+      <view class="detail-section" wx:if="{{selectedAudit && selectedAudit.totalClauses > 0}}">
+        <view class="detail-section-title">合规总览</view>
+        <view class="score-display">
+          <view class="score-circle">
+            <view class="score-value">{{selectedAudit.complianceRate}}</view>
+            <view class="score-unit">%</view>
+          </view>
+          <view class="score-label">合规率</view>
+        </view>
+        <view class="stats-row">
+          <view class="stats-item">
+            <view class="stats-value green">{{selectedAudit.compliantClauses}}</view>
+            <view class="stats-label">合规</view>
+          </view>
+          <view class="stats-item">
+            <view class="stats-value yellow">{{selectedAudit.partialClauses}}</view>
+            <view class="stats-label">部分合规</view>
+          </view>
+          <view class="stats-item">
+            <view class="stats-value red">{{selectedAudit.nonCompliantClauses}}</view>
+            <view class="stats-label">不合规</view>
+          </view>
+          <view class="stats-item">
+            <view class="stats-value gray">{{selectedAudit.notAssessedClauses}}</view>
+            <view class="stats-label">未评估</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 条款评估列表 -->
+      <view class="detail-section" wx:if="{{auditAssessments.length > 0}}">
+        <view class="detail-section-title">条款评估 ({{auditAssessments.length}})</view>
+        <view class="clause-list">
+          <view class="clause-item" wx:for="{{auditAssessments}}" wx:key="id">
+            <view class="clause-header">
+              <view class="clause-number">{{item.clauseNumber}}</view>
+              <view class="clause-result {{item.resultClass}}">{{item.resultText}}</view>
+            </view>
+            <view class="clause-title">{{item.clauseTitle}}</view>
+            <view class="clause-score" wx:if="{{item.maxScore}}">
+              得分：{{item.score}}/{{item.maxScore}}
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="modal-actions">
+        <view class="modal-btn cancel" bindtap="onCloseModal">关闭</view>
+        <view class="modal-btn confirm" wx:if="{{selectedAudit && selectedAudit.status === 'PLANNED'}}" bindtap="onStartAuditTap">开始审计</view>
+      </view>
+    </view>
+  </view>
+</view>

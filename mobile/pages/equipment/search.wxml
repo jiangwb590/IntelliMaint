@@ -1,0 +1,90 @@
+<!-- pages/equipment/search.wxml - 设备查询 -->
+<view class="page">
+  <!-- 搜索区 -->
+  <view class="search-area">
+    <view class="m-search search-transparent">
+      <text class="m-search-icon">🔍</text>
+      <input class="m-search-input" placeholder="输入设备编号或名称" style="color:#fff;" bindconfirm="onSearch" value="{{searchKey}}" />
+    </view>
+    <view class="search-actions">
+      <view class="search-action" bindtap="scanQR"><text class="sa-icon">📷</text>扫码查询</view>
+      <view class="search-action" bindtap="selectLocation"><text class="sa-icon">📍</text>位置选择</view>
+      <view class="search-action" bindtap="recentQueries"><text class="sa-icon">🕐</text>最近查询</view>
+    </view>
+  </view>
+
+  <!-- 设备信息卡 -->
+  <view class="m-card equip-card" wx:if="{{equipInfo}}">
+    <view class="equip-top flex-between">
+      <view class="equip-left">
+        <view class="equip-name-lg">{{equipInfo.name}}</view>
+        <view class="equip-id text-primary" style="font-family:monospace;">{{equipInfo.id}}</view>
+        <view class="equip-tags">
+          <view class="tag tag-green">{{equipInfo.status}}</view>
+          <view class="tag tag-blue">{{equipInfo.zone}}</view>
+        </view>
+      </view>
+      <view class="health-ring health-ring-{{equipInfo.healthLevel}}">{{equipInfo.healthScore}}</view>
+    </view>
+    <view class="equip-grid">
+      <view class="equip-grid-item"><view class="egi-label">位置</view><view class="egi-value">{{equipInfo.location}}</view></view>
+      <view class="equip-grid-item"><view class="egi-label">负责人</view><view class="egi-value">{{equipInfo.engineer}}</view></view>
+      <view class="equip-grid-item"><view class="egi-label">投产日期</view><view class="egi-value">{{equipInfo.commissionDate}}</view></view>
+      <view class="equip-grid-item"><view class="egi-label">下次维保</view><view class="egi-value text-warning">{{equipInfo.nextMaintenance}}</view></view>
+    </view>
+  </view>
+
+  <!-- 实时参数 -->
+  <view class="m-card" wx:if="{{equipInfo}}">
+    <view class="card-title">实时参数</view>
+    <view class="param-list">
+      <view class="param-row flex-between" wx:for="{{params}}" wx:key="idx">
+        <text class="param-name">{{item.name}}</text>
+        <text class="param-value text-{{item.color}}">{{item.value}} <text class="param-unit">{{item.unit}}</text></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史故障 -->
+  <view class="m-card" wx:if="{{equipInfo}}">
+    <view class="card-title">历史故障</view>
+    <view class="fault-item" wx:for="{{faults}}" wx:key="idx">
+      <view class="fault-title">{{item.title}}</view>
+      <view class="fault-meta flex-between">
+        <text class="text-muted">{{item.date}}</text>
+        <text class="text-muted">维修 {{item.duration}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-row" wx:if="{{equipInfo}}">
+    <view class="btn btn-outline" style="flex:1;" bindtap="createRepairOrder">创建维修工单</view>
+    <view class="btn btn-primary" style="flex:1;" bindtap="goAIDiagnosis">🤖 AI诊断</view>
+  </view>
+
+  <!-- 最近搜索 -->
+  <view class="m-card" wx:if="{{!equipInfo && recentList.length > 0}}">
+    <view class="card-title">最近查询</view>
+    <view class="recent-item" wx:for="{{recentList}}" wx:key="idx" bindtap="selectRecent" data-name="{{item}}">
+      <text class="text-muted">🕐</text><text>{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 创建工单弹窗 -->
+  <view class="modal-mask" wx:if="{{createModalShow}}" bindtap="closeCreateModal"></view>
+  <view class="modal-bottom {{createModalShow ? 'modal-bottom-show' : ''}}">
+    <view class="modal-header flex-between">
+      <text class="modal-title">创建维修工单</text>
+      <text class="modal-close" bindtap="closeCreateModal">✕</text>
+    </view>
+    <textarea class="create-desc" placeholder="描述故障现象..." value="{{faultDesc}}" bindinput="onFaultDescInput"></textarea>
+    <view class="m-section">优先级</view>
+    <view class="priority-row">
+      <view class="prio-btn {{priority === 'urgent' ? 'prio-btn-active prio-btn-danger' : ''}}" bindtap="setPriority" data-p="urgent">紧急</view>
+      <view class="prio-btn {{priority === 'high' ? 'prio-btn-active prio-btn-warn' : ''}}" bindtap="setPriority" data-p="high">高</view>
+      <view class="prio-btn {{priority === 'normal' ? 'prio-btn-active prio-btn-primary' : ''}}" bindtap="setPriority" data-p="normal">普通</view>
+    </view>
+    <view class="btn btn-primary btn-block" style="margin-top:32rpx;" bindtap="submitCreate">提交工单</view>
+  </view>
+</view>

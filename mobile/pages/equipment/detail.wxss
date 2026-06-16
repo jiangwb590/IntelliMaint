@@ -1,0 +1,444 @@
+/* pages/equipment/detail.wxss */
+
+.page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 40rpx;
+}
+
+/* 设备头部 */
+.equipment-header {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  padding: 40rpx 30rpx;
+  color: #fff;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.equipment-icon {
+  width: 80rpx;
+  height: 80rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+}
+
+.header-info {
+  flex: 1;
+}
+
+.equipment-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.equipment-code {
+  font-size: 26rpx;
+  opacity: 0.8;
+}
+
+.equipment-meta {
+  display: flex;
+  gap: 30rpx;
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.meta-icon {
+  font-size: 24rpx;
+}
+
+/* 预测性维护卡片 */
+.prediction-card {
+  margin: 24rpx;
+  padding: 28rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.prediction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.prediction-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.prediction-risk {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+}
+
+.prediction-risk.green { background-color: #d1fae5; color: #10b981; }
+.prediction-risk.orange { background-color: #fef3c7; color: #f59e0b; }
+.prediction-risk.red { background-color: #fef2f2; color: #ef4444; }
+
+.prediction-content {
+  display: flex;
+  gap: 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.prediction-item {
+  flex: 1;
+}
+
+.prediction-label {
+  font-size: 24rpx;
+  color: #9ca3af;
+  margin-bottom: 8rpx;
+}
+
+.prediction-value {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.prediction-bar {
+  margin-bottom: 16rpx;
+}
+
+.bar-track {
+  height: 16rpx;
+  background-color: #e5e7eb;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+.bar-fill.risk-low { background: linear-gradient(90deg, #22c55e, #4ade80); }
+.bar-fill.risk-medium { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.bar-fill.risk-high { background: linear-gradient(90deg, #ef4444, #f87171); }
+.bar-fill.risk-critical { background: linear-gradient(90deg, #dc2626, #ef4444); }
+
+.prediction-forecast {
+  font-size: 26rpx;
+  color: #6b7280;
+  margin-bottom: 8rpx;
+}
+
+.prediction-time {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+/* 健康卡片 */
+.health-card {
+  margin: 24rpx;
+  padding: 28rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.health-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.health-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.health-status {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+}
+
+.health-status.green { background-color: #d1fae5; color: #10b981; }
+.health-status.blue { background-color: #dbeafe; color: #3b82f6; }
+.health-status.orange { background-color: #fef3c7; color: #f59e0b; }
+.health-status.red { background-color: #fef2f2; color: #ef4444; }
+
+.health-score-circle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.score-ring {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-ring.green { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+.score-ring.blue { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.score-ring.orange { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+.score-ring.red { background: linear-gradient(135deg, #fef2f2, #fecaca); }
+
+.score-inner {
+  width: 120rpx;
+  height: 120rpx;
+  background-color: #fff;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.score-unit {
+  font-size: 20rpx;
+  color: #9ca3af;
+}
+
+.health-factors {
+  padding-top: 20rpx;
+  border-top: 2rpx solid #f3f4f6;
+}
+
+.factor-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.factor-name {
+  width: 120rpx;
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.factor-bar {
+  flex: 1;
+  height: 12rpx;
+  background-color: #e5e7eb;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.factor-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 6rpx;
+}
+
+.factor-score {
+  width: 60rpx;
+  font-size: 24rpx;
+  color: #6b7280;
+  text-align: right;
+}
+
+/* 快速操作 */
+.quick-actions {
+  display: flex;
+  gap: 20rpx;
+  margin: 0 24rpx;
+  padding: 24rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.action-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.action-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}
+
+.action-icon.red { background-color: #fef2f2; }
+.action-icon.blue { background-color: #eff6ff; }
+.action-icon.green { background-color: #f0fdf4; }
+.action-icon.purple { background-color: #faf5ff; }
+
+.action-text {
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+/* 区块 */
+.detail-section {
+  margin: 24rpx;
+  padding: 28rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.section-more {
+  font-size: 26rpx;
+  color: #6366f1;
+}
+
+/* 参数网格 */
+.param-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+}
+
+.param-item {
+  background-color: #f9fafb;
+  padding: 20rpx;
+  border-radius: 12rpx;
+}
+
+.param-label {
+  font-size: 24rpx;
+  color: #9ca3af;
+  margin-bottom: 8rpx;
+}
+
+.param-value {
+  font-size: 28rpx;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+/* 故障列表 */
+.fault-list {
+  margin-top: 12rpx;
+}
+
+.fault-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f3f4f6;
+}
+
+.fault-item:last-child {
+  border-bottom: none;
+}
+
+.fault-left {
+  flex: 1;
+}
+
+.fault-title {
+  font-size: 28rpx;
+  color: #1f2937;
+  margin-bottom: 8rpx;
+}
+
+.fault-meta {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.fault-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.fault-time {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.fault-arrow {
+  font-size: 24rpx;
+  color: #d1d5db;
+}
+
+/* 维护汇总 */
+.maintenance-summary {
+  display: flex;
+  gap: 40rpx;
+}
+
+.summary-item {
+  flex: 1;
+  text-align: center;
+}
+
+.summary-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 8rpx;
+}
+
+.summary-label {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.empty-hint {
+  font-size: 28rpx;
+  color: #9ca3af;
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+/* 加载状态 */
+.loading-container {
+  padding: 200rpx 0;
+  text-align: center;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #9ca3af;
+}

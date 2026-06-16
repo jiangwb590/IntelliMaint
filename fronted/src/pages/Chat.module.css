@@ -1,0 +1,308 @@
+.container {
+  height: calc(100vh - 112px);
+  background: #fff;
+}
+
+/* 左侧边栏 */
+.sider {
+  border-right: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+}
+
+.siderHeader {
+  padding: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.conversationList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.conversationItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 4px;
+}
+
+.conversationItem:hover {
+  background: #f5f5f5;
+}
+
+.conversationItem.active {
+  background: #e6f4ff;
+}
+
+.conversationInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.conversationTitle {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.pinIcon {
+  color: #1890ff;
+  margin-right: 4px;
+}
+
+.conversationTime {
+  font-size: 12px;
+}
+
+.empty {
+  padding: 40px 0;
+}
+
+/* 聊天布局 */
+.chatLayout {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.chatHeader {
+  padding: 16px 24px;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fff;
+}
+
+.chatTitle {
+  margin: 0 !important;
+}
+
+.chatContent {
+  flex: 1;
+  overflow: hidden;
+  padding: 0;
+}
+
+.messages {
+  height: 100%;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+/* 欢迎界面 */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.welcomeAvatar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  margin-bottom: 16px;
+}
+
+/* 消息样式 */
+.message {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.userMessage {
+  flex-direction: row-reverse;
+}
+
+.userAvatar {
+  background: #2563eb;
+  flex-shrink: 0;
+}
+
+.aiAvatar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  flex-shrink: 0;
+}
+
+.messageContent {
+  max-width: 70%;
+  display: flex;
+  flex-direction: column;
+}
+
+.userMessage .messageContent {
+  align-items: flex-end;
+}
+
+.messageBubble {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #f5f5f5;
+  word-break: break-word;
+}
+
+.userMessage .messageBubble {
+  background: #2563eb;
+  color: #fff;
+}
+
+.userMessage .messageBubble * {
+  color: #fff;
+}
+
+.markdown {
+  line-height: 1.8;
+}
+
+.markdown p {
+  margin-bottom: 8px;
+}
+
+.markdown pre {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.markdown code {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.messageFooter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.userMessage .messageFooter {
+  flex-direction: row-reverse;
+}
+
+.messageTime {
+  font-size: 12px;
+}
+
+.messageActions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.message:hover .messageActions {
+  opacity: 1;
+}
+
+/* 输入区域 */
+.inputArea {
+  padding: 16px 24px;
+  border-top: 1px solid #f0f0f0;
+  background: #fff;
+}
+
+.modelSelector {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.inputWrapper {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.input {
+  flex: 1;
+  resize: none;
+}
+
+.input textarea {
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.sendBtn {
+  height: 44px;
+  width: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inputHint {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+/* 打字动画 */
+.typing {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px;
+  background: #f5f5f5;
+  border-radius: 12px;
+}
+
+.typing span {
+  width: 8px;
+  height: 8px;
+  background: #999;
+  border-radius: 50%;
+  animation: typing 1.4s infinite;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 空状态 */
+.emptyChat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.modalFooter {
+  margin-bottom: 0;
+  text-align: right;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .sider {
+    display: none;
+  }
+
+  .messageContent {
+    max-width: 85%;
+  }
+}

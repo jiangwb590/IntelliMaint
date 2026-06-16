@@ -1,0 +1,314 @@
+.container {
+  padding: 24px;
+  background: #f5f7fa;
+  min-height: calc(100vh - 64px);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  color: white;
+}
+
+.titleSection {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.titleIcon {
+  font-size: 36px;
+}
+
+.header h3 {
+  color: white !important;
+}
+
+.header span {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.header button {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(10px);
+  color: white !important;
+}
+
+.header button:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.configCard,
+.inputCard,
+.resultCard,
+.helpCard {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: none;
+}
+
+.configCard :global(.ant-card-head),
+.inputCard :global(.ant-card-head),
+.resultCard :global(.ant-card-head),
+.helpCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 24px;
+}
+
+.configCard :global(.ant-card-body),
+.inputCard :global(.ant-card-body),
+.resultCard :global(.ant-card-body),
+.helpCard :global(.ant-card-body) {
+  padding: 20px 24px;
+}
+
+.modeSelector {
+  margin-bottom: 20px;
+}
+
+.modeButtons {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.modeButtons button {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.modeButtons button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 可视化流程图 */
+.flowDiagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.flowNode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  cursor: grab;
+  transition: all 0.2s ease;
+  min-width: 80px;
+}
+
+.flowNode:hover {
+  border-color: #1890ff;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
+}
+
+.flowNode.dragging {
+  opacity: 0.5;
+  border-style: dashed;
+}
+
+.flowArrow {
+  color: #bfbfbf;
+  font-size: 16px;
+}
+
+.parallelConnector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.parallelLine {
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(to bottom, #bfbfbf, transparent);
+}
+
+/* Agent 卡片 */
+.agentCards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.agentCard {
+  background: white;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: grab;
+  transition: all 0.2s ease;
+}
+
+.agentCard:hover {
+  border-color: #1890ff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.agentCard.dragging {
+  opacity: 0.5;
+  border-style: dashed;
+  transform: scale(1.02);
+}
+
+.agentCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.dragHandle {
+  color: #bfbfbf;
+  cursor: grab;
+  font-size: 14px;
+}
+
+.dragHandle:hover {
+  color: #1890ff;
+}
+
+.agentCollapse {
+  background: transparent;
+  border: none;
+}
+
+.agentCollapse :global(.ant-collapse-item) {
+  border: 1px solid #e8e8e8;
+  border-radius: 8px !important;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.agentCollapse :global(.ant-collapse-header) {
+  background: #fafafa;
+  padding: 12px 16px !important;
+}
+
+.agentPanelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.agentCollapse :global(.ant-collapse-content) {
+  border-top: 1px solid #e8e8e8;
+}
+
+.inputTextarea {
+  border-radius: 8px;
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.resultContent {
+  min-height: 200px;
+}
+
+.singleResult {
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+}
+
+.parallelResults {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.agentResultCard {
+  background: linear-gradient(135deg, #f5f7fa 0%, #fff 100%);
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+}
+
+.agentResultHeader {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.helpCard :global(.ant-collapse-header) {
+  padding: 8px 0 !important;
+}
+
+.helpCard :global(.ant-collapse-content) {
+  padding: 0 0 8px 0 !important;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .titleSection {
+    flex-direction: column;
+  }
+
+  .modeButtons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .header {
+    padding: 16px;
+  }
+
+  .configCard :global(.ant-card-body),
+  .inputCard :global(.ant-card-body),
+  .resultCard :global(.ant-card-body) {
+    padding: 16px;
+  }
+
+  .flowDiagram {
+    padding: 12px;
+    gap: 4px;
+  }
+
+  .flowNode {
+    padding: 6px 8px;
+    min-width: 60px;
+  }
+
+  .flowNode span {
+    font-size: 12px;
+  }
+}

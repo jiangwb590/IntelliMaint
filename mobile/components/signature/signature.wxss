@@ -1,0 +1,34 @@
+/* components/signature/signature.wxss */
+.signature-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.5); z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+}
+.signature-container {
+  width: 90%; background: #fff; border-radius: 24rpx;
+  overflow: hidden;
+}
+.signature-header {
+  padding: 24rpx; text-align: center;
+  border-bottom: 2rpx solid #f3f4f6;
+}
+.signature-title { font-size: 32rpx; font-weight: 600; color: #1f2937; }
+.signature-canvas-wrap {
+  padding: 24rpx; background: #fff;
+}
+.signature-canvas {
+  border: 2rpx dashed #d1d5db; border-radius: 12rpx;
+  background: #fafafa;
+}
+.signature-actions {
+  display: flex; padding: 24rpx; gap: 16rpx;
+  border-top: 2rpx solid #f3f4f6;
+}
+.signature-btn {
+  flex: 1; height: 72rpx; display: flex;
+  align-items: center; justify-content: center;
+  border-radius: 12rpx; font-size: 28rpx; font-weight: 600;
+}
+.btn-clear { background: #f3f4f6; color: #6b7280; }
+.btn-cancel { background: #fef2f2; color: #ef4444; }
+.btn-confirm { background: #6366f1; color: #fff; }

@@ -1,0 +1,121 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.loadingWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+/* 筛选栏 */
+.filterBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.filterLabel {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.filterControls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* 概览统计 */
+.summaryRow {
+  margin-bottom: 4px;
+}
+
+.summaryCard {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  transition: box-shadow 0.2s;
+}
+
+.summaryCard:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.summaryValue {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.summaryLabel {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+/* 图表卡片 */
+.chartRow {
+  margin-bottom: 0;
+}
+
+.chartCard {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  height: 100%;
+}
+
+.chartCard :global(.ant-card-head) {
+  min-height: 40px;
+  padding: 0 16px;
+}
+
+.chartCard :global(.ant-card-head-title) {
+  padding: 8px 0;
+}
+
+.chartCard :global(.ant-card-body) {
+  padding: 12px 16px;
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cardTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* 深色主题 */
+[data-theme="dark"] .filterLabel {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .summaryCard {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .summaryLabel {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .chartCard {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .cardTitle {
+  color: #f1f5f9;
+}

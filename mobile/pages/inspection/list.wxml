@@ -1,0 +1,53 @@
+<!-- pages/inspection/list.wxml - 巡检任务列表 -->
+<view class="page">
+  <!-- 今日进度头部 -->
+  <view class="progress-header">
+    <view class="progress-ring-wrap">
+      <view class="progress-ring">
+        <text class="progress-pct">61%</text>
+      </view>
+      <view class="progress-label">今日完成率</view>
+    </view>
+    <view class="progress-stats">
+      <view class="stat-row"><text class="stat-dot stat-dot-green"></text>已完成 <text class="stat-num text-success">11</text></view>
+      <view class="stat-row"><text class="stat-dot stat-dot-blue"></text>进行中 <text class="stat-num text-primary">4</text></view>
+      <view class="stat-row"><text class="stat-dot stat-dot-gray"></text>待开始 <text class="stat-num">3</text></view>
+      <view class="stat-row"><text class="stat-dot stat-dot-orange"></text>异常 <text class="stat-num text-warning">3</text></view>
+    </view>
+  </view>
+
+  <!-- 筛选按钮 -->
+  <scroll-view class="filter-bar" scroll-x>
+    <view class="filter-btn {{activeFilter === 'all' ? 'filter-btn-active' : ''}}" bindtap="switchFilter" data-filter="all">全部</view>
+    <view class="filter-btn {{activeFilter === 'pending' ? 'filter-btn-active' : ''}}" bindtap="switchFilter" data-filter="pending">待开始</view>
+    <view class="filter-btn {{activeFilter === 'progress' ? 'filter-btn-active' : ''}}" bindtap="switchFilter" data-filter="progress">进行中</view>
+    <view class="filter-btn {{activeFilter === 'anomaly' ? 'filter-btn-active' : ''}}" bindtap="switchFilter" data-filter="anomaly">异常</view>
+  </scroll-view>
+
+  <!-- 巡检卡片列表 -->
+  <view class="insp-list">
+    <view class="insp-card insp-card-{{item.status}}" wx:for="{{filteredTasks}}" wx:key="id" bindtap="goTask" data-id="{{item.id}}">
+      <view class="insp-card-header flex-between">
+        <text class="insp-card-title">{{item.title}}</text>
+        <view class="tag tag-{{item.tagColor}}">{{item.statusText}}</view>
+      </view>
+      <view class="insp-card-meta">{{item.devices}}台设备 / {{item.checkpoints}}个检查点</view>
+      <!-- 进度 -->
+      <view class="insp-progress-wrap" wx:if="{{item.progress}}">
+        <view class="insp-progress-bar" style="width:{{item.progress}}%;"></view>
+      </view>
+      <view class="insp-card-footer flex-between">
+        <text class="insp-assignee">{{item.assignee}} · {{item.timeRange}}</text>
+        <text class="insp-pct" wx:if="{{item.progress}}">{{item.progress}}%</text>
+      </view>
+      <!-- 异常提示 -->
+      <view class="insp-alert" wx:if="{{item.alert}}">
+        <text>⚠️ {{item.alert}}</text>
+      </view>
+      <!-- 操作按钮 -->
+      <view class="insp-actions" wx:if="{{item.actionText}}">
+        <view class="btn {{item.actionBtn}} btn-sm">{{item.actionText}}</view>
+      </view>
+    </view>
+  </view>
+</view>

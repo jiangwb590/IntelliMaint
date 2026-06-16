@@ -1,0 +1,11 @@
+// API服务统一导出
+export { default as api } from './api'
+export * from './api'
+export * from './authApi'
+export * from './appApi'
+export * from './workflowApi'
+export * from './knowledgeApi'
+export * from './pluginApi'
+export * from './conversationApi'
+export * from './aiApi'
+export * from './faultModeApi'

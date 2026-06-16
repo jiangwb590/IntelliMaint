@@ -1,0 +1,203 @@
+/* pages/diagnosis/detail.wxss */
+
+.page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 40rpx;
+}
+
+.result-card {
+  margin: 24rpx;
+  padding: 28rpx;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 16rpx;
+  color: #fff;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.result-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.confidence-badge {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 8rpx;
+}
+
+.confidence-bar {
+  margin-bottom: 20rpx;
+}
+
+.bar-track {
+  height: 12rpx;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 6rpx;
+}
+
+.bar-fill {
+  height: 100%;
+  background-color: #fff;
+  border-radius: 6rpx;
+}
+
+.diagnosis-content {
+  font-size: 28rpx;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+.fault-type {
+  margin-top: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.type-label {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.type-value {
+  font-size: 26rpx;
+  padding: 8rpx 20rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 8rpx;
+}
+
+.section {
+  margin: 24rpx;
+  padding: 28rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 20rpx;
+}
+
+.recommendation-list {
+  margin-top: 12rpx;
+}
+
+.recommendation-item {
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx 0;
+  border-bottom: 2rpx solid #f3f4f6;
+}
+
+.recommendation-item:last-child {
+  border-bottom: none;
+}
+
+.item-index {
+  width: 40rpx;
+  height: 40rpx;
+  background-color: #f0f9ff;
+  color: #6366f1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  flex-shrink: 0;
+}
+
+.item-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #374151;
+  line-height: 1.4;
+}
+
+.knowledge-list {
+  margin-top: 12rpx;
+}
+
+.knowledge-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f3f4f6;
+}
+
+.knowledge-item:last-child {
+  border-bottom: none;
+}
+
+.knowledge-title {
+  font-size: 28rpx;
+  color: #1f2937;
+}
+
+.knowledge-arrow {
+  font-size: 24rpx;
+  color: #d1d5db;
+}
+
+.rating-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.star-list {
+  display: flex;
+  gap: 20rpx;
+}
+
+.star {
+  font-size: 56rpx;
+  color: #e5e7eb;
+}
+
+.star.active {
+  color: #fbbf24;
+}
+
+.rating-text {
+  font-size: 28rpx;
+  color: #6b7280;
+}
+
+.equipment-info {
+  padding: 20rpx;
+  background-color: #f9fafb;
+  border-radius: 12rpx;
+}
+
+.equipment-name {
+  font-size: 28rpx;
+  color: #1f2937;
+  margin-bottom: 8rpx;
+}
+
+.equipment-code {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.loading-container {
+  padding: 200rpx 0;
+  text-align: center;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #9ca3af;
+}

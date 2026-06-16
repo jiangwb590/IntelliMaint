@@ -1,0 +1,93 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/workorder/list",
+    "pages/inspection/list",
+    "pages/ai-assistant/chat",
+    "pages/profile/index",
+    "pages/workorder/detail",
+    "pages/workorder/report",
+    "pages/workorder/signature",
+    "pages/equipment/detail",
+    "pages/equipment/search",
+    "pages/inspection/execute",
+    "pages/inspection/checkpoint",
+    "pages/data-overview/index",
+    "pages/alerts/index",
+    "pages/report/list",
+    "pages/scan/scan",
+    "pages/message/list",
+    "pages/knowledge/search",
+    "pages/knowledge/detail/detail",
+    "pages/diagnosis/create",
+    "pages/diagnosis/detail/detail",
+    "pages/profile/history/history",
+    "pages/profile/settings/settings",
+    "pages/profile/help/help",
+    "pages/edge/list",
+    "pages/compliance/list",
+    "pages/factory/map"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1677ff",
+    "navigationBarTitleText": "智维通现场助手",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#8c8c8c",
+    "selectedColor": "#1677ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/workorder/list",
+        "text": "工单",
+        "iconPath": "assets/icons/order.png",
+        "selectedIconPath": "assets/icons/order-active.png"
+      },
+      {
+        "pagePath": "pages/inspection/list",
+        "text": "巡检",
+        "iconPath": "assets/icons/scan.png",
+        "selectedIconPath": "assets/icons/scan-active.png"
+      },
+      {
+        "pagePath": "pages/ai-assistant/chat",
+        "text": "AI助手",
+        "iconPath": "assets/icons/message.png",
+        "selectedIconPath": "assets/icons/message-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "assets/icons/profile.png",
+        "selectedIconPath": "assets/icons/profile-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于定位设备位置，方便现场巡检和工单派发"
+    },
+    "scope.camera": {
+      "desc": "用于扫码识别设备和拍照上报故障"
+    }
+  },
+  "requiredPrivateInfos": [
+    "chooseLocation",
+    "getLocation"
+  ],
+  "requiredBackgroundModes": [
+    "location"
+  ],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

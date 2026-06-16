@@ -1,0 +1,327 @@
+.page {
+  display: flex;
+  height: calc(100vh - 120px);
+  gap: 0;
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* ---- 左侧面板 - 深色玻璃态 ---- */
+.sidebar {
+  width: 280px;
+  min-width: 280px;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid var(--border-primary);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebarHeader {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-secondary);
+  background: var(--gradient-brand-subtle);
+  position: relative;
+}
+
+.sidebarHeader::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background: var(--gradient-brand);
+  opacity: 0.3;
+}
+
+.sidebarTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebarTitle::before {
+  content: '';
+  width: 4px;
+  height: 16px;
+  background: var(--gradient-brand);
+  border-radius: 2px;
+}
+
+/* ---- KPI 卡片 2x2 网格 ---- */
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.kpiCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 10px;
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  border: 1px solid var(--border-secondary);
+  position: relative;
+  animation: slideInLeft 0.3s ease-out both;
+  transition: all 0.2s ease;
+}
+
+.kpiCard:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-primary);
+}
+
+.kpiIconWrap {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpiContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.kpiValue {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiLabel {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.kpiProgress {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+}
+
+/* ---- 车间列表 ---- */
+.workshopList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.workshopItem {
+  margin-bottom: 2px;
+}
+
+.workshopHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border-left: 3px solid transparent;
+  border-radius: 0 10px 10px 0;
+  margin-right: 10px;
+}
+
+.workshopHeader:hover {
+  background: var(--bg-spotlight);
+}
+
+.workshopActive {
+  background: var(--color-primary-bg);
+  border-left-color: var(--color-primary);
+}
+
+.workshopActive .workshopName {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.workshopName {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.workshopCount {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.chevron {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  transition: transform 0.2s;
+}
+
+.healthGauge {
+  flex-shrink: 0;
+}
+
+/* ---- 楼层列表 ---- */
+.floorList {
+  padding-left: 24px;
+  border-left: 2px solid var(--border-secondary);
+  margin-left: 32px;
+  margin-right: 16px;
+}
+
+.floorItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 8px;
+  margin: 2px 0;
+}
+
+.floorItem:hover {
+  background: var(--bg-spotlight);
+  color: var(--text-primary);
+}
+
+.floorActive {
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.floorName {
+  flex: 1;
+}
+
+.floorDots {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.dotHealthy, .dotWarning, .dotCritical {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+.dotHealthy {
+  background: var(--color-success);
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.3);
+}
+
+.dotWarning {
+  background: var(--color-warning);
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.3);
+}
+
+.dotCritical {
+  background: var(--color-error);
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.3);
+}
+
+.floorEqCount {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 右侧主区域 ---- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0;
+  margin: 0;
+  background: var(--bg-tertiary);
+}
+
+.emptyMap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 500px;
+  color: var(--text-tertiary);
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-10px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ---- 暗色模式 ---- */
+[data-theme="dark"] .sidebar {
+  background: rgba(15, 17, 23, 0.9);
+  border-right-color: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .sidebarHeader {
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.08) 0%, rgba(167, 139, 250, 0.04) 100%);
+}
+
+[data-theme="dark"] .kpiCard {
+  background: rgba(28, 31, 46, 0.8);
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .workshopHeader:hover {
+  background: rgba(129, 140, 248, 0.06);
+}
+
+[data-theme="dark"] .workshopActive {
+  background: rgba(129, 140, 248, 0.1);
+}
+
+[data-theme="dark"] .workshopActive .workshopName {
+  color: #a5b4fc;
+}
+
+[data-theme="dark"] .floorItem:hover {
+  background: rgba(129, 140, 248, 0.06);
+}
+
+[data-theme="dark"] .floorActive {
+  background: rgba(129, 140, 248, 0.1);
+  color: #a5b4fc;
+}
+
+[data-theme="dark"] .floorList {
+  border-left-color: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .main {
+  background: rgba(15, 17, 23, 0.6);
+}

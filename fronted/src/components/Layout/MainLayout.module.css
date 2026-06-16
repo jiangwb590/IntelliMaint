@@ -1,0 +1,274 @@
+/* ============================================
+   MainLayout - Premium Visual Design
+   Gradient sidebar / Frosted header / Glass content
+   ============================================ */
+
+.layout {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+}
+
+/* ---- 侧边栏 - 深色渐变 + 微光 ---- */
+.sider {
+  background: var(--menu-bg) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 2px 0 16px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 101;
+}
+
+/* 侧边栏底部渐变装饰线 */
+.sider::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-brand);
+  opacity: 0.6;
+}
+
+/* ---- Logo 区域 ---- */
+.logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background: rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Logo 区域微光效果 */
+.logo::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(102, 126, 234, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.logo img {
+  height: 34px;
+  width: 34px;
+  margin-right: 10px;
+  filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0.4));
+  position: relative;
+  z-index: 1;
+}
+
+.logoText {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- 菜单 ---- */
+.menu {
+  background: transparent !important;
+  border: none;
+  padding: 8px 0;
+}
+
+/* 菜单分组标题 */
+.menu :global(.ant-menu-item-group-title) {
+  color: rgba(255, 255, 255, 0.35) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase !important;
+  padding: 16px 24px 8px !important;
+}
+
+/* 菜单项 */
+.menu :global(.ant-menu-item) {
+  margin: 2px 8px !important;
+  border-radius: 10px !important;
+  height: 40px !important;
+  line-height: 40px !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.menu :global(.ant-menu-item:hover) {
+  background: var(--menu-item-hover-bg) !important;
+}
+
+.menu :global(.ant-menu-item-selected) {
+  background: var(--menu-item-active-bg) !important;
+  border-left: var(--menu-item-active-border) !important;
+  border-radius: 0 10px 10px 0 !important;
+  margin-left: 0 !important;
+  box-shadow: var(--menu-glow);
+}
+
+.menu :global(.ant-menu-item-selected) a {
+  color: #fff !important;
+  font-weight: 500;
+}
+
+.menu :global(.ant-menu-item a) {
+  color: rgba(255, 255, 255, 0.7) !important;
+  transition: color 0.2s ease;
+}
+
+.menu :global(.ant-menu-item:hover a) {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* 菜单图标 */
+.menu :global(.ant-menu-item .anticon) {
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.menu :global(.ant-menu-item-selected .anticon) {
+  filter: drop-shadow(0 0 6px rgba(102, 126, 234, 0.5));
+}
+
+/* ---- 头部栏 - 毛玻璃效果 ---- */
+.header {
+  background: var(--header-bg) !important;
+  backdrop-filter: blur(20px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.4) !important;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--header-shadow);
+  border-bottom: 1px solid var(--header-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+}
+
+.headerLeft :global(.ant-btn) {
+  border-radius: 10px !important;
+  transition: all 0.2s ease !important;
+}
+
+.headerLeft :global(.ant-btn:hover) {
+  background: var(--bg-spotlight) !important;
+  color: var(--color-primary) !important;
+}
+
+.trigger {
+  font-size: 18px;
+  line-height: 64px;
+  padding: 0 24px;
+  cursor: pointer;
+  transition: color 0.3s;
+  color: var(--text-secondary);
+}
+
+.trigger:hover {
+  color: var(--color-primary);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.themeBtn {
+  color: var(--text-secondary) !important;
+  transition: all 0.2s ease !important;
+}
+
+.themeBtn:hover {
+  background: var(--bg-spotlight) !important;
+  color: var(--color-primary) !important;
+}
+
+/* 用户信息 - 圆润胶囊 */
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 4px 16px 4px 4px;
+  height: 40px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+  background: var(--bg-spotlight);
+  border: 1px solid transparent;
+}
+
+.userInfo:hover {
+  background: var(--color-primary-bg);
+  border-color: var(--border-primary);
+}
+
+.userInfo :global(.ant-avatar) {
+  background: var(--gradient-brand) !important;
+  box-shadow: 0 0 0 2px var(--bg-primary), 0 0 8px rgba(102, 126, 234, 0.3);
+}
+
+.username {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.avatar {
+  background: var(--gradient-brand) !important;
+  box-shadow: 0 0 0 2px var(--bg-primary), 0 0 8px rgba(102, 126, 234, 0.3);
+}
+
+/* ---- 内容区 - 柔和背景 ---- */
+.content {
+  margin: 16px;
+  padding: 24px;
+  min-height: calc(100vh - 96px);
+  overflow: initial;
+  background: var(--bg-primary);
+  border-radius: 20px !important;
+  box-shadow: var(--shadow-xs);
+  transition: all 0.3s ease;
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 768px) {
+  .content {
+    margin: 8px;
+    padding: 16px;
+    border-radius: 16px !important;
+  }
+
+  .header {
+    padding: 0 12px;
+  }
+
+  .trigger {
+    padding: 0 12px;
+  }
+
+  .userInfo {
+    padding: 4px 10px 4px 4px;
+  }
+
+  .username {
+    display: none;
+  }
+}

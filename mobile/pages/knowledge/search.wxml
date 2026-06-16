@@ -1,0 +1,153 @@
+<!--pages/knowledge/search.wxml-->
+<view class="page">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <view class="search-icon">🔍</view>
+      <input 
+        class="search-input" 
+        placeholder="搜索SOP、案例、知识..." 
+        value="{{keyword}}"
+        bindinput="onInput"
+        bindconfirm="onSearch"
+        focus="{{true}}"
+      />
+      <view class="clear-btn" wx:if="{{keyword}}" bindtap="onClear">×</view>
+    </view>
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <!-- 类型筛选 -->
+  <view class="type-filter" wx:if="{{searched}}">
+    <view 
+      class="filter-item {{searchType === 'all' ? 'active' : ''}}" 
+      data-type="all" 
+      bindtap="onTypeChange"
+    >全部</view>
+    <view 
+      class="filter-item {{searchType === 'sop' ? 'active' : ''}}" 
+      data-type="sop" 
+      bindtap="onTypeChange"
+    >SOP</view>
+    <view 
+      class="filter-item {{searchType === 'case' ? 'active' : ''}}" 
+      data-type="case" 
+      bindtap="onTypeChange"
+    >案例</view>
+    <view 
+      class="filter-item {{searchType === 'manual' ? 'active' : ''}}" 
+      data-type="manual" 
+      bindtap="onTypeChange"
+    >手册</view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="search-results" wx:if="{{searched}}">
+    <view class="loading-container" wx:if="{{loading}}">
+      <view class="loading-text">搜索中...</view>
+    </view>
+
+    <view class="result-count" wx:if="{{!loading && searchResults.length > 0}}">
+      找到 {{searchResults.length}} 条相关知识
+    </view>
+
+    <view wx:if="{{!loading && searchResults.length > 0}}">
+      <view 
+        class="result-item" 
+        wx:for="{{searchResults}}" 
+        wx:key="id"
+      >
+        <view class="result-header" bindtap="onViewDetail" data-id="{{item.id}}">
+          <view class="result-icon">{{item.typeIcon}}</view>
+          <view class="result-content">
+            <view class="result-title">{{item.title}}</view>
+            <view class="result-meta">
+              <view class="result-type">{{item.typeText}}</view>
+              <view class="result-score" wx:if="{{item.score}}">相关度 {{item.score}}%</view>
+            </view>
+          </view>
+          <view class="result-arrow">→</view>
+        </view>
+        <view class="result-preview" wx:if="{{item.content}}" bindtap="onViewDetail" data-id="{{item.id}}">
+          {{item.content}}
+        </view>
+        <view class="result-actions">
+          <view class="action-btn useful" data-id="{{item.id}}" data-useful="{{true}}" bindtap="onFeedbackTap">
+            👍 有帮助
+          </view>
+          <view class="action-btn useless" data-id="{{item.id}}" data-useful="{{false}}" bindtap="onFeedbackTap">
+            👎 无帮助
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && searchResults.length === 0}}">
+      <view class="empty-icon">📚</view>
+      <view class="empty-text">未找到相关知识</view>
+      <view class="empty-hint">换个关键词试试？</view>
+    </view>
+  </view>
+
+  <!-- 未搜索时显示 -->
+  <view class="home-content" wx:if="{{!searched}}">
+    <!-- 最近搜索 -->
+    <view class="recent-section" wx:if="{{recentSearches.length > 0}}">
+      <view class="section-header">
+        <view class="section-title">最近搜索</view>
+        <view class="section-clear" bindtap="onClearHistoryTap">清空</view>
+      </view>
+      <view class="recent-list">
+        <view 
+          class="recent-item" 
+          wx:for="{{recentSearches}}" 
+          wx:key="*this"
+          data-keyword="{{item}}"
+          bindtap="onKeywordTap"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 热门搜索 -->
+    <view class="hot-section">
+      <view class="section-title">热门搜索</view>
+      <view class="hot-list">
+        <view 
+          class="hot-item" 
+          wx:for="{{hotKeywords}}" 
+          wx:key="*this"
+          data-keyword="{{item}}"
+          bindtap="onKeywordTap"
+        >
+          <view class="hot-index">{{index + 1}}</view>
+          <view class="hot-text">{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="quick-section">
+      <view class="section-title">知识分类</view>
+      <view class="quick-grid">
+        <view class="quick-item" data-type="sop" bindtap="onTypeChange">
+          <view class="quick-icon blue">📋</view>
+          <view class="quick-text">SOP标准</view>
+        </view>
+        <view class="quick-item" data-type="case" bindtap="onTypeChange">
+          <view class="quick-icon orange">📦</view>
+          <view class="quick-text">故障案例</view>
+        </view>
+        <view class="quick-item" data-type="manual" bindtap="onTypeChange">
+          <view class="quick-icon green">📖</view>
+          <view class="quick-text">维修手册</view>
+        </view>
+        <view class="quick-item">
+          <view class="quick-icon purple">🔧</view>
+          <view class="quick-text">工艺知识</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,99 @@
+<!--pages/diagnosis/create.wxml-->
+<view class="page">
+  <!-- 设备信息 -->
+  <view class="equipment-card" wx:if="{{equipment}}">
+    <view class="equipment-header">
+      <view class="equipment-icon">🏭</view>
+      <view class="equipment-info">
+        <view class="equipment-name">{{equipment.name}}</view>
+        <view class="equipment-code">{{equipment.equipmentCode}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设备选择提示 -->
+  <view class="no-equipment" wx:else>
+    <view class="no-equipment-text">请先扫描或选择设备</view>
+    <view class="btn btn-primary" bindtap="onScanEquipmentTap">扫描设备</view>
+  </view>
+
+  <!-- 故障类型选择 -->
+  <view class="section">
+    <view class="section-title">故障类型</view>
+    <view class="fault-type-grid">
+      <view 
+        class="fault-type-item {{selectedFaultType === item.id ? 'selected' : ''}}" 
+        wx:for="{{faultTypes}}" 
+        wx:key="id"
+        data-type="{{item.id}}"
+        bindtap="onFaultTypeTap"
+      >
+        <view class="fault-icon">{{item.icon}}</view>
+        <view class="fault-name">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 故障描述 -->
+  <view class="section">
+    <view class="section-title">故障描述</view>
+    <textarea 
+      class="description-input" 
+      placeholder="请详细描述故障现象、发生时间、可能原因等..."
+      value="{{description}}"
+      bindinput="onDescriptionInput"
+      maxlength="500"
+    ></textarea>
+    <view class="char-count">{{description.length}}/500</view>
+  </view>
+
+  <!-- 拍照 -->
+  <view class="section">
+    <view class="section-title">现场照片（可选）</view>
+    <view class="photo-grid">
+      <view 
+        class="photo-item" 
+        wx:for="{{photos}}" 
+        wx:key="*this"
+      >
+        <image 
+          class="photo-img" 
+          src="{{item}}" 
+          mode="aspectFill"
+          bindtap="onPreviewPhotoTap"
+          data-url="{{item}}"
+        ></image>
+        <view class="photo-remove" data-index="{{index}}" bindtap="onRemovePhotoTap">×</view>
+      </view>
+      <view class="photo-add" wx:if="{{photos.length < 5}}" bindtap="onTakePhotoTap">
+        <view class="photo-add-icon">+</view>
+        <view class="photo-add-text">拍照</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 语音描述 -->
+  <view class="section">
+    <view class="section-title">语音描述（可选）</view>
+    <view class="voice-area" wx:if="{{!voicePath}}">
+      <view class="voice-btn {{isRecording ? 'recording' : ''}}" bindtap="{{isRecording ? 'onStopRecordTap' : 'onStartRecordTap'}}">
+        <view class="voice-icon">🎤</view>
+        <view class="voice-text">{{isRecording ? '点击停止' : '按住说话'}}</view>
+      </view>
+    </view>
+    <view class="voice-result" wx:else>
+      <view class="voice-play" bindtap="onPlayVoiceTap">
+        <view class="voice-icon">🔊</view>
+        <view class="voice-duration">{{voiceDuration}}秒</view>
+      </view>
+      <view class="voice-remove" bindtap="onRemoveVoiceTap">删除</view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-area">
+    <view class="btn btn-primary {{submitting ? 'disabled' : ''}}" bindtap="onSubmitTap">
+      {{submitting ? '提交中...' : '创建诊断'}}
+    </view>
+  </view>
+</view>

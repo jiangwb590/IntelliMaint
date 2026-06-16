@@ -1,0 +1,101 @@
+<!--pages/factory/map.wxml-->
+<view class="page">
+  <!-- 加载 -->
+  <view class="loading" wx:if="{{loading && workshops.length === 0}}">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <!-- 车间选择 -->
+  <view class="workshop-tabs" wx:if="{{workshops.length > 0}}">
+    <scroll-view scroll-x class="workshop-scroll">
+      <view
+        class="workshop-tab {{index === selectedWorkshopIndex ? 'active' : ''}}"
+        wx:for="{{workshops}}"
+        wx:key="id"
+        data-index="{{index}}"
+        bindtap="onWorkshopTap"
+      >
+        {{item.name}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 楼层选择 -->
+  <view class="floor-tabs" wx:if="{{workshops[selectedWorkshopIndex] && workshops[selectedWorkshopIndex].floors.length > 1}}">
+    <view
+      class="floor-tab {{index === selectedFloorIndex ? 'active' : ''}}"
+      wx:for="{{workshops[selectedWorkshopIndex].floors}}"
+      wx:key="id"
+      data-index="{{index}}"
+      bindtap="onFloorTap"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 统计摘要 -->
+  <view class="stats-bar" wx:if="{{stats}}">
+    <view class="stat-item">
+      <view class="stat-value">{{stats.totalEquipment || 0}}</view>
+      <view class="stat-label">总设备</view>
+    </view>
+    <view class="stat-item healthy">
+      <view class="stat-value">{{stats.healthyCount || 0}}</view>
+      <view class="stat-label">健康</view>
+    </view>
+    <view class="stat-item warning">
+      <view class="stat-value">{{stats.warningCount || 0}}</view>
+      <view class="stat-label">关注</view>
+    </view>
+    <view class="stat-item critical">
+      <view class="stat-value">{{stats.criticalCount || 0}}</view>
+      <view class="stat-label">危险</view>
+    </view>
+  </view>
+
+  <!-- 设备标记列表 -->
+  <view class="map-container" wx:if="{{markers.length > 0}}">
+    <view class="markers-list">
+      <view class="marker-group">
+        <view class="marker-group-title">
+          设备分布 ({{markers.length}})
+        </view>
+        <view
+          class="marker-card"
+          wx:for="{{markers}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onMarkerTap"
+        >
+          <view class="marker-left">
+            <view class="marker-dot" style="background: {{item.healthColor}}"></view>
+          </view>
+          <view class="marker-center">
+            <view class="marker-name-row">
+              <text class="marker-name">{{item.equipmentName}}</text>
+              <text class="marker-score" style="color: {{item.healthColor}}">{{item.healthScore != null ? item.healthScore + '分' : '--'}}</text>
+            </view>
+            <view class="marker-code-row">
+              <text class="marker-code">{{item.equipmentCode}}</text>
+              <text class="marker-level" style="color: {{item.healthColor}}">{{item.healthLabel}}</text>
+            </view>
+            <!-- 健康度进度条 -->
+            <view class="health-bar">
+              <view class="health-bar-fill" style="width: {{item.healthBarWidth}}%; background: {{item.healthColor}}"></view>
+            </view>
+          </view>
+          <view class="marker-right">
+            <view class="marker-zone" wx:if="{{item.zoneLabel}}">{{item.zoneLabel}}</view>
+            <view class="marker-arrow">></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && workshops.length === 0}}">
+    <view class="empty-icon">🏭</view>
+    <view class="empty-text">暂无车间数据</view>
+  </view>
+</view>

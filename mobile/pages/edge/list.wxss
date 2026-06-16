@@ -1,0 +1,110 @@
+/* pages/edge/list.wxss */
+.page { min-height: 100vh; background-color: #f5f5f5; }
+
+.tab-bar {
+  display: flex; background-color: #fff;
+  border-bottom: 2rpx solid #f3f4f6;
+}
+.tab-item {
+  flex: 1; text-align: center; padding: 24rpx 0;
+  font-size: 28rpx; color: #6b7280; position: relative;
+}
+.tab-item.active { color: #6366f1; font-weight: 600; }
+.tab-item.active::after {
+  content: ''; position: absolute; bottom: 0; left: 50%;
+  transform: translateX(-50%); width: 40rpx; height: 6rpx;
+  background-color: #6366f1; border-radius: 3rpx;
+}
+
+/* 设备列表 */
+.device-list { padding: 16rpx 24rpx; }
+.device-card {
+  background-color: #fff; border-radius: 16rpx;
+  padding: 24rpx; margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+}
+.device-header {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 16rpx;
+}
+.device-name { font-size: 30rpx; font-weight: 600; color: #1f2937; }
+
+.device-status {
+  display: flex; align-items: center; gap: 8rpx;
+  font-size: 24rpx; padding: 4rpx 16rpx; border-radius: 6rpx;
+}
+.status-dot {
+  width: 12rpx; height: 12rpx; border-radius: 50%;
+}
+.device-status.online { background: #d1fae5; color: #059669; }
+.device-status.online .status-dot { background-color: #10b981; }
+.device-status.offline { background: #f3f4f6; color: #6b7280; }
+.device-status.offline .status-dot { background-color: #9ca3af; }
+.device-status.maintenance { background: #fef3c7; color: #d97706; }
+.device-status.maintenance .status-dot { background-color: #f59e0b; }
+.device-status.decommissioned { background: #fef2f2; color: #ef4444; }
+.device-status.decommissioned .status-dot { background-color: #ef4444; }
+
+.device-info { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.info-row { display: flex; align-items: center; gap: 8rpx; }
+.info-label { font-size: 24rpx; color: #9ca3af; }
+.info-value { font-size: 24rpx; color: #6b7280; }
+
+.device-footer { margin-top: 12rpx; padding-top: 12rpx; border-top: 1rpx solid #f3f4f6; }
+.stream-count { font-size: 24rpx; color: #6366f1; }
+
+/* 空状态 */
+.empty-state { text-align: center; padding: 200rpx 0; }
+.empty-icon { font-size: 80rpx; margin-bottom: 16rpx; }
+.empty-text { font-size: 28rpx; color: #9ca3af; }
+.loading { text-align: center; padding: 60rpx 0; }
+.loading-text { font-size: 28rpx; color: #9ca3af; }
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); z-index: 100;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.modal-content {
+  width: 100%; background: #fff; border-radius: 24rpx 24rpx 0 0;
+  padding: 30rpx; max-height: 80vh; overflow-y: auto;
+}
+.modal-header {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 24rpx;
+}
+.modal-title { font-size: 34rpx; font-weight: 600; color: #1f2937; }
+
+.detail-section { margin-bottom: 24rpx; }
+.detail-section-title {
+  font-size: 28rpx; font-weight: 600; color: #374151;
+  margin-bottom: 12rpx; padding-bottom: 8rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+.detail-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12rpx;
+}
+.detail-item { padding: 8rpx 0; }
+.detail-label { font-size: 24rpx; color: #9ca3af; margin-bottom: 4rpx; }
+.detail-value { font-size: 28rpx; color: #1f2937; }
+
+.stream-list, .command-list { padding: 0; }
+.stream-item, .command-item {
+  display: flex; justify-content: space-between;
+  align-items: center; padding: 12rpx 0;
+  border-bottom: 1rpx solid #f9fafb;
+}
+.stream-name { font-size: 26rpx; color: #374151; }
+.stream-value { font-size: 26rpx; color: #6366f1; font-weight: 500; }
+.command-type { font-size: 24rpx; color: #374151; }
+.command-status { font-size: 22rpx; color: #6b7280; }
+.command-time { font-size: 22rpx; color: #9ca3af; }
+
+.modal-actions { display: flex; gap: 20rpx; margin-top: 20rpx; }
+.modal-btn {
+  flex: 1; height: 80rpx; display: flex; align-items: center;
+  justify-content: center; border-radius: 12rpx; font-size: 30rpx;
+}
+.modal-btn.cancel { background: #f3f4f6; color: #6b7280; }
+.modal-btn.confirm { background: #6366f1; color: #fff; font-weight: 600; }

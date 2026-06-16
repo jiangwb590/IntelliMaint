@@ -1,0 +1,177 @@
+.container {
+  padding: 8px 0;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.chain {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.whyItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+}
+
+.line {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 40px;
+}
+
+.dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #667eea;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.dotRootCause {
+  background: #ff4d4f;
+}
+
+.connector {
+  width: 2px;
+  flex: 1;
+  min-height: 24px;
+  background: #d9d9d9;
+}
+
+.content {
+  flex: 1;
+  padding-bottom: 20px;
+}
+
+.question {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.answer {
+  font-size: 13px;
+  color: #475569;
+  margin-bottom: 6px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.evidence {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.action {
+  font-size: 12px;
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.08);
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.rootCauseTag {
+  display: inline-block;
+  font-size: 11px;
+  color: #fff;
+  background: #ff4d4f;
+  padding: 1px 8px;
+  border-radius: 4px;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+/* 编辑模式 */
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #fafbff;
+  border: 1px solid #e0e7ff;
+  border-radius: 10px;
+}
+
+.editQuestionRow,
+.editRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.editLabel {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6366f1;
+  min-width: 36px;
+  line-height: 28px;
+}
+
+.editFooter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.correctiveInput {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* 深色主题 */
+[data-theme="dark"] .question {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .answer {
+  background: #1e293b;
+  border-color: #334155;
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .evidence {
+  color: #64748b;
+}
+
+[data-theme="dark"] .action {
+  background: rgba(99, 102, 241, 0.15);
+}
+
+[data-theme="dark"] .connector {
+  background: #475569;
+}
+
+[data-theme="dark"] .editForm {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .editLabel {
+  color: #818cf8;
+}

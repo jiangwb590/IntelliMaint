@@ -1,0 +1,506 @@
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f7fa;
+  overflow: hidden;
+}
+
+/* 顶部导航 */
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+  z-index: 100;
+  min-height: 56px;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.backBtn {
+  font-size: 16px;
+  color: #595959;
+}
+
+.headerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.appTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.appIcon {
+  color: #1677ff;
+  font-size: 18px;
+}
+
+.appMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+.headerCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.headerTabs {
+  margin-bottom: 0;
+}
+
+.headerTabs :global(.ant-tabs-nav) {
+  margin-bottom: 0;
+}
+
+.headerTabs :global(.ant-tabs-tab) {
+  padding: 8px 16px;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+.saveTime {
+  font-size: 12px;
+  color: #52c41a;
+  white-space: nowrap;
+}
+
+/* 主内容区 */
+.mainContent {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+  padding: 16px 24px;
+  overflow: hidden;
+}
+
+/* 加载状态 */
+.loadingContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 左侧配置面板 */
+.configPanel {
+  flex: 0 0 45%;
+  min-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 8px;
+}
+
+/* 左侧面板滚动条 */
+.configPanel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.configPanel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.configPanel::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+
+.configPanel::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
+
+.configCard {
+  flex-shrink: 0;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.configCard :global(.ant-card-body) {
+  padding: 16px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.promptInput {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  border-radius: 8px;
+}
+
+/* 能力配置 */
+.abilityItem {
+  padding: 8px 0 !important;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.abilityItem:last-child {
+  border-bottom: none;
+}
+
+.abilityInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+}
+
+.abilityIcon {
+  font-size: 20px;
+  color: #1677ff;
+  margin-top: 2px;
+}
+
+.abilityName {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 2px;
+}
+
+.abilityDesc {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+.sectionHint {
+  font-size: 12px;
+  color: #8c8c8c;
+  margin: 8px 0 0;
+}
+
+.questionList {
+  margin-bottom: 8px;
+}
+
+.questionTag {
+  margin-bottom: 4px;
+  background: #f0f5ff;
+  border-color: #d6e4ff;
+}
+
+/* 右侧预览面板 */
+.previewPanel {
+  flex: 1;
+  min-width: 400px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.previewCard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.previewCard :global(.ant-card-body) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.modelBar {
+  flex-shrink: 0;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* 对话区域容器 - 包含消息区、输入区和免责声明 */
+.chatContainer {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* 消息滚动区域 */
+.chatMessages {
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* 空状态 */
+.chatEmpty {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #8c8c8c;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.chatEmptyIcon {
+  font-size: 48px;
+  color: #d9d9d9;
+  margin-bottom: 16px;
+}
+
+.openingMessage {
+  display: flex;
+  gap: 12px;
+  max-width: 80%;
+  margin-top: 24px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.openingContent {
+  flex: 1;
+  font-size: 14px;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+/* 自定义滚动条样式 */
+.chatMessages::-webkit-scrollbar,
+.chatEmpty::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatMessages::-webkit-scrollbar-track,
+.chatEmpty::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatMessages::-webkit-scrollbar-thumb,
+.chatEmpty::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+
+.chatMessages::-webkit-scrollbar-thumb:hover,
+.chatEmpty::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
+
+.messageRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.userRow {
+  flex-direction: row-reverse;
+}
+
+.assistantAvatar {
+  background: linear-gradient(135deg, #1677ff 0%, #69b1ff 100%);
+  flex-shrink: 0;
+}
+
+.userAvatar {
+  background: #87e8de;
+  flex-shrink: 0;
+}
+
+.messageBubble {
+  max-width: 70%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  position: relative;
+}
+
+.userBubble {
+  background: #1677ff;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.assistantBubble {
+  background: #fff;
+  color: #1a1a1a;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.messageContent {
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.messageMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.userBubble .messageMeta {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 输入区域 - 固定在底部 */
+.chatInput {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+}
+
+.chatInput :global(.ant-input-affix-wrapper) {
+  flex: 1;
+  border-radius: 20px;
+  padding: 8px 16px;
+}
+
+.disclaimer {
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 11px;
+  color: #bfbfbf;
+  padding: 6px 0;
+  background: #fff;
+}
+
+/* 建议问题 */
+.suggestedQuestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+  justify-content: center;
+}
+
+.suggestedQuestion {
+  border-radius: 16px;
+  font-size: 12px;
+  color: #1890ff;
+  border-color: #91d5ff;
+  background: #e6f7ff;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestedQuestion:hover {
+  color: #40a9ff;
+  border-color: #40a9ff;
+  background: #bae7ff;
+}
+
+/* 发布配置页面 */
+.publishConfigPage {
+  flex: 1;
+  padding: 24px;
+  background: #fff;
+  border-radius: 8px;
+  overflow-y: auto;
+}
+
+.publishConfigPage :global(.ant-list-item) {
+  padding: 20px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.publishConfigPage :global(.ant-list-item:last-child) {
+  border-bottom: none;
+}
+
+.publishConfigPage :global(.ant-list-item-meta-title) {
+  font-size: 15px;
+}
+
+.publishConfigPage :global(.ant-list-item-meta-description) {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* 统计分析页面 */
+.statsPage {
+  flex: 1;
+  padding: 24px;
+  background: #fff;
+  border-radius: 8px;
+  overflow-y: auto;
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+  .mainContent {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .configPanel,
+  .previewPanel {
+    flex: none;
+    min-width: auto;
+    max-height: 600px;
+  }
+
+  .headerCenter {
+    display: none;
+  }
+}

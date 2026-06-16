@@ -1,0 +1,217 @@
+/* pages/workorder/report.wxss */
+
+.page {
+  min-height: 100vh;
+  background-color: var(--bg-gray);
+  padding-bottom: 180rpx;
+}
+
+.form-item {
+  background-color: #fff;
+  padding: 24rpx 30rpx;
+  margin-bottom: 2rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-bottom: 16rpx;
+}
+
+.form-input-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.form-input {
+  flex: 1;
+  height: 80rpx;
+  font-size: 28rpx;
+}
+
+.scan-btn {
+  width: 80rpx;
+  height: 80rpx;
+  background-color: var(--bg-gray);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+}
+
+.form-textarea {
+  width: 100%;
+  height: 200rpx;
+  font-size: 28rpx;
+  padding: 16rpx;
+  background-color: var(--bg-gray);
+  border-radius: var(--radius-sm);
+}
+
+/* 优先级 */
+.priority-options {
+  display: flex;
+  gap: 16rpx;
+}
+
+.priority-option {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-gray);
+  border-radius: var(--radius-sm);
+  font-size: 26rpx;
+}
+
+.priority-option.active {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* 图片网格 */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+.image-item {
+  position: relative;
+  width: 100%;
+  padding-bottom: 100%;
+}
+
+.preview-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48rpx;
+  height: 48rpx;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
+
+.add-image {
+  width: 100%;
+  padding-bottom: 100%;
+  position: relative;
+  background-color: var(--bg-gray);
+  border-radius: var(--radius-sm);
+  border: 2rpx dashed var(--border-color);
+}
+
+.add-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  font-size: 48rpx;
+  color: var(--text-muted);
+}
+
+.add-text {
+  position: absolute;
+  bottom: 20rpx;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+/* 语音区域 */
+.voice-area {
+  padding: 20rpx 0;
+}
+
+.voice-btn {
+  width: 100%;
+  height: 100rpx;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #8b5cf6 100%);
+  color: #fff;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.voice-btn.recording {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.voice-play {
+  display: flex;
+  gap: 20rpx;
+}
+
+.play-btn, .re-record {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 28rpx;
+}
+
+.play-btn {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.re-record {
+  background-color: var(--bg-gray);
+  color: var(--text-secondary);
+}
+
+/* 提交 */
+.submit-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 30rpx;
+  background-color: #fff;
+  border-top: 2rpx solid var(--border-color);
+}
+
+.btn {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #8b5cf6 100%);
+  color: #fff;
+}
+
+.btn-block {
+  width: 100%;
+}

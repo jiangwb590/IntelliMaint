@@ -1,0 +1,251 @@
+<!-- pages/index/index.wxml - 首页(根据用户角色自动展示) -->
+<view class="page">
+
+  <!-- ==================== 管理者视图 (owner/admin) ==================== -->
+  <view class="role-content" wx:if="{{userRole === 'manager'}}">
+    <!-- 渐变头部 -->
+    <view class="header header-blue">
+      <view class="header-top flex-between">
+        <view>
+          <view class="greeting">{{greeting}}，{{userName}}</view>
+          <view class="header-meta">{{dateStr}} | 白班</view>
+        </view>
+        <view class="header-right">
+          <view class="header-stat">在线 <text class="header-stat-num">137</text>台</view>
+          <view class="header-stat">故障 <text class="header-stat-num danger">2</text>台</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- KPI浮层卡片 -->
+    <view class="kpi-float m-card">
+      <view class="m-kpi-row">
+        <view class="m-kpi-item">
+          <view class="m-kpi-value text-primary">84.6<m-kpi-unit>%</m-kpi-unit></view>
+          <view class="m-kpi-label">OEE</view>
+        </view>
+        <view class="m-kpi-item">
+          <view class="m-kpi-value text-success">312<m-kpi-unit>h</m-kpi-unit></view>
+          <view class="m-kpi-label">MTBF</view>
+        </view>
+        <view class="m-kpi-item">
+          <view class="m-kpi-value text-warning">2.4<m-kpi-unit>h</m-kpi-unit></view>
+          <view class="m-kpi-label">MTTR</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 告警横幅 -->
+    <view class="alert-banner alert-banner-danger" bindtap="onAlertTap" wx:if="{{alertInfo && !alertDismissed}}">
+      <text class="alert-icon">🔴</text>
+      <text class="alert-text">{{alertInfo.title}}</text>
+      <text class="alert-close" catchtap="dismissAlert">✕</text>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="m-card">
+      <view class="card-title">快捷入口</view>
+      <view class="shortcut-grid">
+        <view class="shortcut-item" bindtap="goDataOverview">
+          <view class="shortcut-icon" style="background:#e6f4ff;">📊</view>
+          <text class="shortcut-label">数据看板</text>
+        </view>
+        <view class="shortcut-item" bindtap="goReports">
+          <view class="shortcut-icon" style="background:#f6ffed;">📈</view>
+          <text class="shortcut-label">效能报表</text>
+        </view>
+        <view class="shortcut-item" bindtap="goWorkOrderApproval">
+          <view class="shortcut-icon" style="background:#fff7e6;">✅</view>
+          <text class="shortcut-label">工单审批</text>
+        </view>
+        <view class="shortcut-item" bindtap="goAlerts">
+          <view class="shortcut-icon" style="background:#fff2f0;">🔔</view>
+          <text class="shortcut-label">告警中心</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 今日运营 -->
+    <view class="m-card">
+      <view class="card-title">今日运营</view>
+      <view class="m-kpi-row">
+        <view class="m-kpi-item kpi-card-sm">
+          <view class="m-kpi-value text-warning">{{pendingCount}}</view>
+          <view class="m-kpi-label">待处理工单</view>
+        </view>
+        <view class="m-kpi-item kpi-card-sm">
+          <view class="m-kpi-value text-success">24</view>
+          <view class="m-kpi-label">已完成</view>
+        </view>
+        <view class="m-kpi-item kpi-card-sm">
+          <view class="m-kpi-value text-primary">11/18</view>
+          <view class="m-kpi-label">巡检完成率</view>
+        </view>
+        <view class="m-kpi-item kpi-card-sm">
+          <view class="m-kpi-value text-danger">5</view>
+          <view class="m-kpi-label">待处理告警</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 产线OEE -->
+    <view class="m-card" wx:if="{{zoneOee.length > 0}}">
+      <view class="card-title">产线OEE</view>
+      <view class="zone-list">
+        <view class="zone-row" wx:for="{{zoneOee}}" wx:key="name">
+          <text class="zone-name">{{item.name}}</text>
+          <view class="zone-bar-wrap">
+            <view class="zone-bar" style="width:{{item.value}}%;background:{{item.color}};"></view>
+          </view>
+          <text class="zone-value">{{item.value}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 工程师视图 (engineer/member) ==================== -->
+  <view class="role-content" wx:if="{{userRole === 'engineer'}}">
+    <view class="header header-green">
+      <view class="header-top flex-between">
+        <view>
+          <view class="greeting">{{greeting}}，{{userName}}</view>
+          <view class="header-meta">{{dateStr}} | 白班</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="kpi-float m-card">
+      <view class="m-kpi-row">
+        <view class="m-kpi-item">
+          <view class="m-kpi-value text-warning">{{pendingCount}}</view>
+          <view class="m-kpi-label">待处理工单</view>
+        </view>
+        <view class="m-kpi-item">
+          <view class="m-kpi-value text-danger">2</view>
+          <view class="m-kpi-label">设备告警</view>
+        </view>
+        <view class="m-kpi-item">
+          <view class="m-kpi-value text-primary">6/8</view>
+          <view class="m-kpi-label">今日巡检</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="alert-banner alert-banner-danger" wx:if="{{alertInfo && !alertDismissed}}" bindtap="onAlertTap">
+      <text class="alert-icon">🔴</text>
+      <text class="alert-text">{{alertInfo.title}}</text>
+      <text class="alert-close" catchtap="dismissAlert">✕</text>
+    </view>
+
+    <view class="m-card">
+      <view class="card-title">快捷入口</view>
+      <view class="shortcut-grid">
+        <view class="shortcut-item" bindtap="goWorkOrders">
+          <view class="shortcut-icon" style="background:#e6f4ff;">📋</view>
+          <text class="shortcut-label">工单管理</text>
+        </view>
+        <view class="shortcut-item" bindtap="goInspections">
+          <view class="shortcut-icon" style="background:#f6ffed;">🔍</view>
+          <text class="shortcut-label">巡检计划</text>
+        </view>
+        <view class="shortcut-item" bindtap="goEquipment">
+          <view class="shortcut-icon" style="background:#fff7e6;">⚙️</view>
+          <text class="shortcut-label">设备台账</text>
+        </view>
+        <view class="shortcut-item" bindtap="goAI">
+          <view class="shortcut-icon" style="background:#f9f0ff;">🤖</view>
+          <text class="shortcut-label">AI助手</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="m-card">
+      <view class="card-title">巡检进度</view>
+      <view class="insp-progress-wrap flex-between">
+        <view class="insp-ring health-ring-warn">75%</view>
+        <view class="insp-progress-info">
+          <view class="insp-row"><text class="text-success">6</text> 已完成</view>
+          <view class="insp-row"><text class="text-primary">1</text> 进行中</view>
+          <view class="insp-row"><text class="text-muted">1</text> 待开始</view>
+        </view>
+      </view>
+      <view class="btn btn-primary btn-block btn-sm" style="margin-top:20rpx;" bindtap="goInspections">查看巡检列表</view>
+    </view>
+  </view>
+
+  <!-- ==================== 维修工视图 (worker) ==================== -->
+  <view class="role-content" wx:if="{{userRole === 'worker'}}">
+    <view class="header header-orange">
+      <view class="header-top flex-between">
+        <view>
+          <view class="greeting">{{greeting}}，{{userName}}</view>
+          <view class="header-meta">{{dateStr}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="kpi-float m-card">
+      <view class="m-kpi-row">
+        <view class="m-kpi-item">
+          <view class="m-kpi-value text-warning">{{pendingCount}}</view>
+          <view class="m-kpi-label">待处理</view>
+        </view>
+        <view class="m-kpi-item">
+          <view class="m-kpi-value text-primary">1</view>
+          <view class="m-kpi-label">进行中</view>
+        </view>
+        <view class="m-kpi-item">
+          <view class="m-kpi-value text-success">5</view>
+          <view class="m-kpi-label">今日完成</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="alert-banner alert-banner-danger" wx:if="{{alertInfo && !alertDismissed}}" bindtap="onAlertTap">
+      <text class="alert-icon">🔴</text>
+      <text class="alert-text">{{alertInfo.title}}</text>
+      <text class="alert-close" catchtap="dismissAlert">✕</text>
+    </view>
+
+    <view class="m-card">
+      <view class="card-title">快捷入口</view>
+      <view class="shortcut-grid">
+        <view class="shortcut-item" bindtap="goWorkOrders">
+          <view class="shortcut-icon" style="background:#e6f4ff;">📋</view>
+          <text class="shortcut-label">我的工单</text>
+        </view>
+        <view class="shortcut-item" bindtap="goInspections">
+          <view class="shortcut-icon" style="background:#f6ffed;">🔍</view>
+          <text class="shortcut-label">巡检任务</text>
+        </view>
+        <view class="shortcut-item" bindtap="goScan">
+          <view class="shortcut-icon" style="background:#fff7e6;">📷</view>
+          <text class="shortcut-label">扫码识别</text>
+        </view>
+        <view class="shortcut-item" bindtap="goAI">
+          <view class="shortcut-icon" style="background:#f9f0ff;">🤖</view>
+          <text class="shortcut-label">AI助手</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 今日待办 -->
+    <view class="m-card">
+      <view class="card-title">今日待办</view>
+      <view class="todo-item todo-urgent" bindtap="goWorkOrderDetail" data-id="{{alertInfo.id}}" wx:if="{{alertInfo}}">
+        <view class="todo-left">
+          <view class="todo-title">🔴 {{alertInfo.title}}</view>
+          <view class="todo-meta">{{alertInfo.equipment}}</view>
+        </view>
+        <view class="btn btn-danger btn-sm">接单</view>
+      </view>
+      <view class="todo-item todo-normal" bindtap="goInspections">
+        <view class="todo-left">
+          <view class="todo-title">待完成巡检任务</view>
+          <view class="todo-meta">点击查看详情</view>
+        </view>
+        <view class="btn btn-outline btn-sm">查看</view>
+      </view>
+    </view>
+  </view>
+</view>

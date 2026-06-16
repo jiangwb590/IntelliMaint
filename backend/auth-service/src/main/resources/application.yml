@@ -1,0 +1,60 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+  autoconfigure:
+    exclude:
+      - org.redisson.spring.starter.RedissonAutoConfigurationV2
+      - org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration
+  cloud:
+    nacos:
+      server-addr: localhost:8848
+      discovery:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+        register-enabled: true
+        grpc:
+          port: 9848
+      config:
+        enabled: false
+        namespace: dev
+        import-check:
+          enabled: false
+  datasource:
+    url: jdbc:postgresql://localhost:5432/dianer_llmops
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+
+jwt:
+  secret: ${JWT_SECRET:dfhrttj5tur543nhxksjdhvneisjxncjdi2odskmkdodekxmxms}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+# GitHub OAuth 配置
+github:
+  oauth:
+    client-id: ${GITHUB_OAUTH_CLIENT_ID:}
+    client-secret: ${GITHUB_OAUTH_CLIENT_SECRET:}
+    redirect-uri: ${GITHUB_OAUTH_REDIRECT_URI:http://localhost:8080/api/v1/auth/github/callback}
+
+logging:
+  level:
+    com.llmops.auth: DEBUG
+    org.springframework.security: DEBUG
+  pattern:
+    console: "[%d{yyyy-MM-dd HH:mm:ss}] [%thread] [%X{traceId}] [%level] %logger{36} - %msg%n"

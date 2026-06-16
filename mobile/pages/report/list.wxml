@@ -1,0 +1,104 @@
+<!-- pages/report/list.wxml - 效能报表 -->
+<view class="page">
+  <!-- 周期Tab -->
+  <scroll-view class="period-tabs" scroll-x>
+    <view class="pt {{activePeriod==='today'?'pt-act':''}}" bindtap="setPeriod" data-p="today">今日</view>
+    <view class="pt {{activePeriod==='week'?'pt-act':''}}" bindtap="setPeriod" data-p="week">本周</view>
+    <view class="pt {{activePeriod==='month'?'pt-act':''}}" bindtap="setPeriod" data-p="month">本月</view>
+    <view class="pt {{activePeriod==='quarter'?'pt-act':''}}" bindtap="setPeriod" data-p="quarter">本季度</view>
+    <view class="pt {{activePeriod==='custom'?'pt-act':''}}" bindtap="setPeriod" data-p="custom">自定义</view>
+  </scroll-view>
+
+  <!-- 导出按钮 -->
+  <view class="export-bar flex-between">
+    <view class="card-title">效能分析</view>
+    <view class="export-btn" bindtap="showExport">📤 导出</view>
+  </view>
+
+  <!-- AI月度分析 -->
+  <view class="m-card ai-summary">
+    <view class="ai-row"><text class="ai-icon">🤖</text><text class="ai-sum-title">AI月度分析摘要</text></view>
+    <text class="ai-sum-text">OEE较上月提升3.2%，B区注塑是当前瓶颈，建议重点优化B03振动问题。</text>
+  </view>
+
+  <!-- 核心指标 -->
+  <view class="m-card">
+    <view class="m-kpi-row">
+      <view class="m-kpi-item"><view class="m-kpi-value text-primary">84.6%</view><view class="m-kpi-label">OEE</view><view class="m-kpi-change text-success">↑ 3.2%</view></view>
+      <view class="m-kpi-item"><view class="m-kpi-value text-success">312h</view><view class="m-kpi-label">MTBF</view><view class="m-kpi-change text-success">↑ 28h</view></view>
+      <view class="m-kpi-item"><view class="m-kpi-value text-warning">2.4h</view><view class="m-kpi-label">MTTR</view><view class="m-kpi-change text-success">↓ 0.8h</view></view>
+      <view class="m-kpi-item"><view class="m-kpi-value text-danger">7次</view><view class="m-kpi-label">计划外停机</view><view class="m-kpi-change text-success">↓ 5次</view></view>
+    </view>
+  </view>
+
+  <!-- OEE月度趋势 -->
+  <view class="m-card">
+    <view class="card-title">OEE月度趋势</view>
+    <view class="chart-area">
+      <view class="chart-bar-row" wx:for="{{monthlyOee}}" wx:key="idx">
+        <text class="cbl">{{item.month}}</text>
+        <view class="cbw"><view class="cb" style="width:{{item.pct}}%;background:{{item.color}};"></view></view>
+        <text class="cbv">{{item.value}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 车间OEE对比 -->
+  <view class="m-card">
+    <view class="card-title">车间OEE对比</view>
+    <view class="workshop-compare">
+      <view class="wc-row" wx:for="{{workshops}}" wx:key="name">
+        <text class="wc-name">{{item.name}}</text>
+        <view class="wc-bars">
+          <view class="wc-bar wc-bar-prev" style="width:{{item.prev}}%;"></view>
+          <view class="wc-bar wc-bar-curr" style="width:{{item.curr}}%;"></view>
+        </view>
+        <text class="wc-val">{{item.curr}}%</text>
+      </view>
+    </view>
+    <view class="wc-legend flex-between">
+      <view class="wc-leg"><view class="wc-dot" style="background:#d9d9d9;"></view>上月</view>
+      <view class="wc-leg"><view class="wc-dot" style="background:#1677ff;"></view>本月</view>
+    </view>
+  </view>
+
+  <!-- 设备OEE排名 -->
+  <view class="m-card">
+    <view class="card-title flex-between">
+      <text>设备OEE排名</text>
+      <view class="rank-toggle">
+        <text class="rt {{rankMode==='top'?'rt-act':''}}" bindtap="setRank" data-m="top">TOP5</text>
+        <text class="rt {{rankMode==='bottom'?'rt-act':''}}" bindtap="setRank" data-m="bottom">BOTTOM5</text>
+      </view>
+    </view>
+    <view class="rank-list">
+      <view class="rank-item" wx:for="{{rankDevices}}" wx:key="name">
+        <view class="rank-num" style="background:{{item.rankColor}};">{{index+1}}</view>
+        <text class="rank-name">{{item.name}}</text>
+        <text class="rank-val" style="color:{{item.valColor}};">{{item.oee}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 故障类型分布 -->
+  <view class="m-card">
+    <view class="card-title">故障类型分布</view>
+    <view class="fault-dist">
+      <view class="fd-item" wx:for="{{faultDist}}" wx:key="name">
+        <view class="fd-dot" style="background:{{item.color}};"></view>
+        <text class="fd-name">{{item.name}}</text>
+        <view class="fd-bar-wrap"><view class="fd-bar" style="width:{{item.pct}}%;background:{{item.color}};"></view></view>
+        <text class="fd-pct">{{item.pct}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导出弹窗 -->
+  <view class="modal-mask" wx:if="{{exportShow}}" bindtap="closeExport"></view>
+  <view class="modal-bottom {{exportShow ? 'modal-bottom-show' : ''}}">
+    <view class="modal-header flex-between"><text class="modal-title">导出报表</text><text class="modal-close" bindtap="closeExport">✕</text></view>
+    <view class="export-opt" bindtap="exportExcel"><text>📊</text> 导出Excel</view>
+    <view class="export-opt" bindtap="exportPDF"><text>📄</text> 导出PDF</view>
+    <view class="export-opt" bindtap="exportShare"><text>📤</text> 分享至管理层</view>
+  </view>
+</view>

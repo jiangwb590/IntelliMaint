@@ -1,0 +1,137 @@
+.guideModal {
+  :global {
+    .ant-modal-content {
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .ant-modal-header {
+      border-bottom: 1px solid #f0f0f0;
+      padding: 16px 24px;
+    }
+    
+    .ant-modal-body {
+      padding: 24px;
+    }
+  }
+}
+
+.guideContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.steps {
+  margin-bottom: 8px;
+  
+  :global {
+    .ant-steps-item-icon {
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      font-size: 18px;
+    }
+    
+    .ant-steps-item-title {
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+}
+
+.completedStep {
+  :global {
+    .ant-steps-item-icon {
+      background-color: #52c41a;
+      border-color: #52c41a;
+    }
+  }
+}
+
+.stepDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stepCard {
+  transition: all 0.3s ease;
+  
+  &.active {
+    :global {
+      .ant-card {
+        border-color: #1890ff;
+        box-shadow: 0 2px 8px rgba(24, 144, 255, 0.15);
+      }
+    }
+  }
+  
+  &.completed {
+    opacity: 0.7;
+    
+    :global {
+      .ant-card {
+        border-color: #52c41a;
+        background-color: #f6ffed;
+      }
+    }
+  }
+  
+  :global {
+    .ant-card {
+      border-radius: 8px;
+    }
+    
+    .ant-card-body {
+      padding: 16px;
+    }
+  }
+}
+
+.stepCardInner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stepIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.stepInfo {
+  flex: 1;
+  
+  h4 {
+    margin-bottom: 4px;
+  }
+}
+
+.stepStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.completedIcon {
+  font-size: 20px;
+  color: #52c41a;
+}
+
+.guideFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}

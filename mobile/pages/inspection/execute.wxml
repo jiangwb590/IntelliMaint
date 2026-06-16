@@ -1,0 +1,88 @@
+<!-- pages/inspection/execute.wxml - 执行巡检 -->
+<view class="page">
+  <!-- 设备信息头部 -->
+  <view class="equip-header">
+    <view class="equip-header-top flex-between">
+      <view>
+        <view class="equip-name">{{currentEquip.name}}</view>
+        <view class="equip-model">{{currentEquip.model}} · {{currentEquip.zone}}</view>
+      </view>
+      <view class="btn btn-outline btn-sm" bindtap="scanQR">📷 扫码切换</view>
+    </view>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="exec-progress">
+    <view class="exec-progress-text flex-between">
+      <text>检查进度</text>
+      <text class="text-primary">{{completedCount}}/{{checkItems.length}}</text>
+    </view>
+    <view class="progress-wrap-lg">
+      <view class="progress-bar-lg" style="width:{{progressPct}}%;"></view>
+    </view>
+  </view>
+
+  <!-- 检查项列表 -->
+  <view class="check-list">
+    <view class="check-item check-item-{{item.status}}" wx:for="{{checkItems}}" wx:key="idx">
+      <view class="check-num check-num-{{item.status}}">{{item.status === 'done' ? '✓' : (index+1)}}</view>
+      <view class="check-content">
+        <view class="check-name">{{item.name}}</view>
+        <view class="check-standard" wx:if="{{item.standard}}">标准：{{item.standard}}</view>
+        <!-- 已完成显示值 -->
+        <view class="check-result" wx:if="{{item.status === 'done'}}">
+          <text class="text-success">{{item.result}}</text>
+        </view>
+        <!-- 异常项 -->
+        <view class="check-anomaly" wx:if="{{item.status === 'warn'}}">
+          <text class="text-danger" style="font-weight:700;">实测：{{item.actual}}</text>
+          <view class="ai-instant" wx:if="{{item.aiAnalysis}}">
+            <text class="ai-icon-sm">🤖</text>
+            <text class="ai-text-sm">{{item.aiAnalysis}}</text>
+          </view>
+          <view class="anomaly-actions">
+            <view class="btn btn-danger btn-sm" catchtap="submitAnomaly" data-idx="{{index}}">提交异常</view>
+            <view class="btn btn-outline btn-sm" catchtap="markContinue" data-idx="{{index}}">标记继续</view>
+          </view>
+        </view>
+        <!-- 当前活跃项 -->
+        <view class="check-input-area" wx:if="{{item.status === 'active'}}">
+          <view class="input-row flex-between">
+            <input class="check-input" type="digit" placeholder="输入实测值" value="{{item.inputVal}}" bindinput="onItemInput" data-idx="{{index}}" />
+            <view class="btn btn-primary btn-sm" catchtap="confirmItem" data-idx="{{index}}">确认记录</view>
+          </view>
+          <view class="input-actions flex-between" style="margin-top:12rpx;">
+            <view class="btn btn-outline btn-sm" catchtap="takePhoto">📷 拍照</view>
+          </view>
+        </view>
+        <!-- 待检项(禁用) -->
+        <view class="check-pending" wx:if="{{item.status === 'pending'}}">
+          <text class="text-muted">待检测</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar safe-area-bottom flex-between">
+    <view class="btn btn-outline" style="flex:1;margin-right:16rpx;" bindtap="skipItem">跳过此项</view>
+    <view class="btn btn-success" style="flex:2;" bindtap="submitAndNext">提交并下一台</view>
+  </view>
+
+  <!-- 异常报告弹窗 -->
+  <view class="modal-mask" wx:if="{{anomalyModalShow}}" bindtap="closeAnomalyModal"></view>
+  <view class="modal-bottom {{anomalyModalShow ? 'modal-bottom-show' : ''}}">
+    <view class="modal-header flex-between">
+      <text class="modal-title">提交异常报告</text>
+      <text class="modal-close" bindtap="closeAnomalyModal">✕</text>
+    </view>
+    <view class="m-section">严重程度</view>
+    <view class="severity-row">
+      <view class="sev-btn {{severity === 'high' ? 'sev-btn-active sev-btn-high' : ''}}" bindtap="setSeverity" data-sev="high">高</view>
+      <view class="sev-btn {{severity === 'medium' ? 'sev-btn-active sev-btn-med' : ''}}" bindtap="setSeverity" data-sev="medium">中</view>
+      <view class="sev-btn {{severity === 'low' ? 'sev-btn-active sev-btn-low' : ''}}" bindtap="setSeverity" data-sev="low">低</view>
+    </view>
+    <textarea class="anomaly-desc" placeholder="描述异常情况..." value="{{anomalyDesc}}" bindinput="onAnomalyDescInput"></textarea>
+    <view class="btn btn-danger btn-block" style="margin-top:24rpx;" bindtap="confirmAnomaly">提交并创建维修工单</view>
+  </view>
+</view>

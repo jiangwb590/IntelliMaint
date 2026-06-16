@@ -1,0 +1,106 @@
+<!--pages/message/list.wxml-->
+<view class="page">
+  <!-- 头部操作 -->
+  <view class="header">
+    <view class="header-left">
+      <view class="unread-tip" wx:if="{{unreadCount > 0}}">{{unreadCount}}条未读</view>
+      <view class="unread-tip" wx:else>消息中心</view>
+    </view>
+    <view class="header-right">
+      <view class="mark-all" wx:if="{{unreadCount > 0}}" bindtap="onMarkAllReadTap">全部已读</view>
+    </view>
+  </view>
+
+  <!-- 分类标签 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}" 
+      wx:for="{{tabs}}" 
+      wx:key="key"
+      data-tab="{{item.key}}"
+      bindtap="onTabTap"
+    >
+      {{item.name}}
+      <view class="tab-badge" wx:if="{{item.key !== 'all' && item.unreadCount > 0}}">
+        {{item.unreadCount}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <view class="message-list" wx:if="{{filteredMessages.length > 0}}">
+    <view 
+      class="message-item {{item.readFlag ? '' : 'unread'}}" 
+      wx:for="{{filteredMessages}}" 
+      wx:key="id"
+    >
+      <view 
+        class="message-main" 
+        bindtap="onMessageTap"
+        data-id="{{item.id}}"
+      >
+        <view class="message-icon-wrap">
+          <view class="message-icon">{{item.icon}}</view>
+          <view class="unread-dot" wx:if="{{!item.readFlag}}"></view>
+        </view>
+        <view class="message-content">
+          <view class="message-header">
+            <view class="message-title">{{item.title}}</view>
+            <view class="message-type">{{item.typeText}}</view>
+          </view>
+          <view class="message-desc">{{item.content}}</view>
+          <view class="message-time">{{item.timeText}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && filteredMessages.length === 0}}">
+    <view class="empty-icon">💬</view>
+    <view class="empty-text">暂无消息</view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-text">加载中...</view>
+  </view>
+</view>
+
+<!-- 消息详情弹窗 -->
+<view class="modal-mask" wx:if="{{showDetailModal}}" bindtap="onCloseDetailModal"></view>
+<view class="modal-content detail-modal" wx:if="{{showDetailModal}}">
+  <view class="modal-header">
+    <view class="modal-icon">{{currentMessage.icon}}</view>
+    <view class="modal-title">{{currentMessage.title}}</view>
+    <view class="modal-close" bindtap="onCloseDetailModal">×</view>
+  </view>
+  <view class="modal-body">
+    <view class="detail-meta">
+      <view class="detail-type">{{currentMessage.typeText}}</view>
+      <view class="detail-time">{{currentMessage.timeText}}</view>
+    </view>
+    <view class="detail-content">{{currentMessage.content}}</view>
+    
+    <!-- 详情数据 -->
+    <view class="detail-data" wx:if="{{currentMessage.level || currentMessage.caseId || currentMessage.taskId}}">
+      <view class="data-item" wx:if="{{currentMessage.level}}">
+        <view class="data-label">级别</view>
+        <view class="data-value risk-{{currentMessage.level}}">{{currentMessage.level}}</view>
+      </view>
+      <view class="data-item" wx:if="{{currentMessage.caseId}}">
+        <view class="data-label">故障案例</view>
+        <view class="data-value">{{currentMessage.caseId}}</view>
+      </view>
+      <view class="data-item" wx:if="{{currentMessage.taskId}}">
+        <view class="data-label">任务ID</view>
+        <view class="data-value">{{currentMessage.taskId}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="modal-footer" wx:if="{{currentMessage.caseId || currentMessage.taskId}}">
+    <view class="btn btn-primary" bindtap="onDetailActionTap">
+      查看详情
+    </view>
+  </view>
+</view>

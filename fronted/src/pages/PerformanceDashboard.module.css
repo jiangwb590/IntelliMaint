@@ -1,0 +1,382 @@
+.container {
+  padding: 0;
+}
+
+/* ---- 筛选栏 ---- */
+.filterBar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.filterBar :global(.ant-picker) {
+  border-radius: 10px !important;
+}
+
+/* ---- KPI卡片 - 渐变图标 + 顶部强调线 ---- */
+.kpiRow {
+  margin-bottom: 24px;
+}
+
+.kpiCard {
+  border-radius: 18px;
+  border: 1px solid var(--border-primary);
+  height: 100%;
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.kpiCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-brand);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.kpiCard:hover::before {
+  opacity: 1;
+}
+
+.kpiCard:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.kpiCard :global(.ant-card-body) {
+  padding: 22px;
+}
+
+.kpiHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.kpiIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpiTrend {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.trendUp {
+  color: var(--color-success);
+}
+
+.trendDown {
+  color: var(--color-error);
+}
+
+.kpiValue {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+
+.kpiLabel {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.kpiTrendLabel {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* ---- 区域卡片 ---- */
+.sectionCard {
+  border-radius: 18px;
+  border: 1px solid var(--border-primary);
+  margin-bottom: 16px;
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ---- 环形图 ---- */
+.donutContainer {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.donutChart {
+  flex-shrink: 0;
+}
+
+.donutCenter {
+  text-align: center;
+}
+
+.donutValue {
+  font-size: 26px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.donutLabel {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* ---- 图例 ---- */
+.legendList {
+  flex: 1;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+
+.legendItem:hover {
+  background: var(--bg-spotlight);
+}
+
+.legendColor {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.legendInfo {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+}
+
+.legendName {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.legendValue {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 排名 ---- */
+.rankItem {
+  padding: 12px 0 !important;
+  border-bottom: 1px solid var(--border-secondary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.15s ease;
+}
+
+.rankItem:last-child {
+  border-bottom: none;
+}
+
+.rankItem:hover {
+  background: var(--bg-spotlight);
+}
+
+.rankNumber {
+  width: 30px;
+  height: 30px;
+  background: var(--gradient-brand-subtle);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.rankInfo {
+  flex: 1;
+}
+
+.rankName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rankDept {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.rankScore {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- AI效能 ---- */
+.aiItem {
+  padding: 12px 0 !important;
+  border-bottom: 1px solid var(--border-secondary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.15s ease;
+}
+
+.aiItem:last-child {
+  border-bottom: none;
+}
+
+.aiItem:hover {
+  background: var(--bg-spotlight);
+}
+
+.aiIcon {
+  width: 40px;
+  height: 40px;
+  background: var(--gradient-brand-subtle);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--color-primary);
+}
+
+.aiInfo {
+  flex: 1;
+}
+
+.aiLabel {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 2px;
+}
+
+.aiValue {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- AI洞察 - 渐变光效 ---- */
+.aiInsight {
+  margin-top: 14px;
+  padding: 16px;
+  background: var(--gradient-brand-subtle);
+  border: 1px solid rgba(102, 126, 234, 0.15);
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.aiInsight::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(102, 126, 234, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.aiInsightTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.aiInsightContent {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ---- 深色主题 ---- */
+[data-theme="dark"] .kpiCard,
+[data-theme="dark"] .sectionCard {
+  background: rgba(26, 29, 46, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .kpiCard:hover {
+  border-color: rgba(129, 140, 248, 0.2);
+}
+
+[data-theme="dark"] .kpiIcon {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .rankNumber {
+  background: rgba(129, 140, 248, 0.12);
+  color: #a5b4fc;
+}
+
+[data-theme="dark"] .aiIcon {
+  background: rgba(129, 140, 248, 0.12);
+  color: #a5b4fc;
+}
+
+[data-theme="dark"] .rankItem,
+[data-theme="dark"] .aiItem {
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .aiInsight {
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.08) 0%, rgba(167, 139, 250, 0.04) 100%);
+  border-color: rgba(129, 140, 248, 0.12);
+}
+
+[data-theme="dark"] .aiInsightTitle {
+  color: #a5b4fc;
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 768px) {
+  .donutContainer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .legendList {
+    width: 100%;
+  }
+
+  .legendInfo {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

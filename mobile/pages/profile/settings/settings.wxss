@@ -1,0 +1,68 @@
+/* pages/profile/settings/settings.wxss */
+
+.page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.section {
+  margin: 24rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.section-title {
+  padding: 24rpx 24rpx 16rpx;
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 2rpx solid #f3f4f6;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-label {
+  flex: 1;
+}
+
+.label-text {
+  font-size: 30rpx;
+  color: #1f2937;
+  margin-bottom: 6rpx;
+}
+
+.label-desc {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.action-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 2rpx solid #f3f4f6;
+}
+
+.action-item:last-child {
+  border-bottom: none;
+}
+
+.action-text {
+  font-size: 30rpx;
+  color: #1f2937;
+}
+
+.action-arrow {
+  font-size: 32rpx;
+  color: #d1d5db;
+}

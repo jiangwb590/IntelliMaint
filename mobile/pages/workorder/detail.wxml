@@ -1,0 +1,148 @@
+<!-- pages/workorder/detail.wxml - 工单详情 -->
+<view class="page">
+  <!-- 蓝色渐变头部 -->
+  <view class="detail-header">
+    <view class="detail-title">{{orderInfo.title}}</view>
+    <view class="detail-meta flex-between">
+      <text class="detail-order-no">{{orderInfo.orderNo}}</text>
+      <view class="tag tag-red" wx:if="{{orderInfo.urgent}}">紧急</view>
+    </view>
+    <view class="detail-info-row">
+      <text>⏰ 截止 {{orderInfo.deadline}}</text>
+      <text>👷 {{orderInfo.assignee}}</text>
+      <text>📍 {{orderInfo.location}}</text>
+    </view>
+  </view>
+
+  <!-- 状态步骤时间线 -->
+  <view class="m-card">
+    <view class="card-title">处理进度</view>
+    <view class="steps">
+      <view class="work-step" wx:for="{{steps}}" wx:key="idx">
+        <view class="step-col">
+          <view class="work-step-dot work-step-dot-{{item.status}}">{{item.status === 'done' ? '✓' : item.status === 'active' ? (index+1) : (index+1)}}</view>
+          <view class="work-step-line work-step-line-{{item.status === 'done' ? 'done' : ''}}" wx:if="{{index < steps.length - 1}}"></view>
+        </view>
+        <view class="work-step-content">
+          <view class="work-step-title work-step-title-{{item.status}}">{{item.title}}</view>
+          <view class="work-step-desc" wx:if="{{item.desc}}">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设备信息 -->
+  <view class="m-card">
+    <view class="card-title">设备信息</view>
+    <view class="m-form-item">
+      <text class="m-form-label">设备ID</text>
+      <text class="m-form-value text-primary" style="font-family:monospace;">{{orderInfo.equipmentId}}</text>
+    </view>
+    <view class="m-form-item">
+      <text class="m-form-label">设备名称</text>
+      <text class="m-form-value">{{orderInfo.equipmentName}}</text>
+    </view>
+    <view class="m-form-item">
+      <text class="m-form-label">位置</text>
+      <text class="m-form-value">{{orderInfo.equipLocation}}</text>
+    </view>
+    <view class="m-form-item">
+      <text class="m-form-label">故障描述</text>
+      <text class="m-form-value text-danger">{{orderInfo.faultDesc}}</text>
+    </view>
+  </view>
+
+  <!-- AI诊断结果 -->
+  <view class="m-card ai-diagnosis-card">
+    <view class="card-title">🤖 AI诊断结果</view>
+    <view class="ai-conf-row flex-between">
+      <text>置信度</text>
+      <text class="text-purple" style="font-weight:700;">82%</text>
+    </view>
+    <view class="ai-progress-wrap">
+      <view class="ai-progress-bar" style="width:82%;"></view>
+    </view>
+    <view class="ai-conclusion">
+      <view class="ai-cause">最可能原因：主轴轴承6205ZZ磨损</view>
+      <view class="ai-steps-title">推荐维修步骤：</view>
+      <view class="ai-step-item" wx:for="{{aiSteps}}" wx:key="idx">
+        <text class="ai-step-num">{{index + 1}}</text>
+        <text class="ai-step-text">{{item}}</text>
+      </view>
+    </view>
+    <view class="ai-source">
+      <text class="ai-source-text">📖 来源：KUKA KR16维护手册P142 + 案例#2024-0312</text>
+    </view>
+    <view class="btn btn-purple btn-sm btn-block" style="margin-top:16rpx;" bindtap="goAI">💬 继续询问AI / 深度诊断</view>
+  </view>
+
+  <!-- 检修步骤清单 -->
+  <view class="m-card">
+    <view class="card-title">检修步骤</view>
+    <view class="checklist">
+      <view class="check-item check-item-{{item.status}}" wx:for="{{repairSteps}}" wx:key="idx" bindtap="toggleStep" data-idx="{{index}}">
+        <view class="check-num check-num-{{item.status}}">{{item.status === 'done' ? '✓' : (index+1)}}</view>
+        <view class="check-content">
+          <view class="check-text">{{item.text}}</view>
+          <view class="check-time" wx:if="{{item.doneTime}}">{{item.doneTime}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备件登记 -->
+  <view class="m-card">
+    <view class="card-title">备件登记</view>
+    <view class="spare-item flex-between" wx:for="{{spareParts}}" wx:key="idx">
+      <text>{{item.name}}</text>
+      <view>
+        <text class="text-muted">库存 {{item.stock}}</text>
+        <text class="text-primary" style="margin-left:16rpx;">×{{item.used}}</text>
+      </view>
+    </view>
+    <view class="btn btn-outline btn-sm btn-block" style="margin-top:16rpx;" bindtap="addSparePart">＋ 添加备件</view>
+  </view>
+
+  <!-- 照片上传 -->
+  <view class="m-card">
+    <view class="card-title">现场照片</view>
+    <view class="photo-grid">
+      <view class="photo-item" wx:for="{{photos}}" wx:key="idx">
+        <image src="{{item}}" mode="aspectFill" class="photo-img"></image>
+      </view>
+      <view class="photo-add" bindtap="addPhoto">
+        <text class="photo-add-icon">＋</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 维修记录 -->
+  <view class="m-card">
+    <view class="card-title">维修记录</view>
+    <textarea class="repair-notes" placeholder="请输入维修观察记录..." value="{{repairNotes}}" bindinput="onNotesInput"></textarea>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar safe-area-bottom">
+    <view class="btn btn-success btn-block" bindtap="submitComplete">完成并提交验收</view>
+    <view class="bottom-hint">提交后将通知工程师验收</view>
+  </view>
+
+  <!-- 添加备件弹窗 -->
+  <view class="modal-mask" wx:if="{{spareModalShow}}" bindtap="closeSpareModal"></view>
+  <view class="modal-bottom {{spareModalShow ? 'modal-bottom-show' : ''}}">
+    <view class="modal-header flex-between">
+      <text class="modal-title">添加备件</text>
+      <text class="modal-close" bindtap="closeSpareModal">✕</text>
+    </view>
+    <view class="m-form-item">
+      <text class="m-form-label">备件名称</text>
+      <input class="m-form-value" placeholder="输入备件名称" value="{{newSpareName}}" bindinput="onSpareNameInput" />
+    </view>
+    <view class="m-form-item">
+      <text class="m-form-label">数量</text>
+      <input class="m-form-value" type="number" placeholder="0" value="{{newSpareQty}}" bindinput="onSpareQtyInput" />
+    </view>
+    <view class="btn btn-primary btn-block" style="margin-top:32rpx;" bindtap="confirmAddSpare">确认添加</view>
+  </view>
+</view>

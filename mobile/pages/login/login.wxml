@@ -1,0 +1,44 @@
+<!--pages/login/login.wxml-->
+<view class="login-page">
+  <!-- Logo区域 -->
+  <view class="logo-section">
+    <view class="logo-icon">🏭</view>
+    <view class="logo-title">智维通现场助手</view>
+    <view class="logo-subtitle">智能运维 · 效能提升</view>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-form">
+    <view class="form-item">
+      <view class="form-icon">👤</view>
+      <input 
+        class="form-input" 
+        type="text"
+        placeholder="请输入用户名" 
+        value="{{username}}"
+        bindinput="onUsernameInput"
+      />
+    </view>
+    <view class="form-item">
+      <view class="form-icon">🔒</view>
+      <input 
+        class="form-input" 
+        type="password"
+        placeholder="请输入密码" 
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+  </view>
+
+  <!-- 登录按钮 -->
+  <view class="login-btn" bindtap="onLoginTap">
+    <view class="btn-text" wx:if="{{!loading}}">登 录</view>
+    <view class="btn-text" wx:else>登录中...</view>
+  </view>
+
+  <!-- 底部版权 -->
+  <view class="copyright">
+    © 2026 智维通
+  </view>
+</view>

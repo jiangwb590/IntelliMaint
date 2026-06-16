@@ -1,0 +1,66 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px 12px;
+  gap: 8px;
+  background: var(--bg-tertiary, #fafafa);
+  border-bottom: 1px solid var(--color-border, #f0f0f0);
+  border-radius: 8px 8px 0 0;
+  transition: all 0.3s ease;
+}
+
+.toolbarEditActive {
+  background: rgba(250, 173, 20, 0.06);
+  border-bottom: 2px solid #faad14;
+}
+
+.toolbarGroup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  background: var(--bg-elevated, #fff);
+  border-radius: 8px;
+  border: 1px solid var(--color-border-secondary, rgba(0, 0, 0, 0.06));
+}
+
+.toolbarDivider {
+  width: 1px;
+  height: 20px;
+  background: var(--color-border, #e5e7eb);
+  margin: 0 4px;
+}
+
+.toolBtn {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.toolBtn:hover {
+  background: rgba(24, 144, 255, 0.08) !important;
+  color: #1890ff !important;
+}
+
+.modeSegmented {
+  font-size: 12px;
+}
+
+[data-theme="dark"] .toolbar {
+  background: #1a1a2e;
+  border-bottom-color: #333;
+}
+
+[data-theme="dark"] .toolbarEditActive {
+  background: rgba(250, 173, 20, 0.1);
+}
+
+[data-theme="dark"] .toolbarGroup {
+  background: #252540;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .toolbarDivider {
+  background: #444;
+}

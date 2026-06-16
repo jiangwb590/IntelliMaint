@@ -1,0 +1,207 @@
+/* pages/workorder/signature.wxss */
+.page {
+  padding: 24rpx;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.loading-text {
+  color: #999;
+  font-size: 28rpx;
+}
+
+.section {
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.info-card {
+  padding: 0;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.info-label {
+  color: #6b7280;
+  font-size: 26rpx;
+  flex-shrink: 0;
+}
+
+.info-value {
+  color: #1f2937;
+  font-size: 26rpx;
+  text-align: right;
+  word-break: break-all;
+}
+
+.info-value.status-IN_PROGRESS {
+  color: #3b82f6;
+}
+
+.info-value.status-TO_VERIFY {
+  color: #8b5cf6;
+}
+
+.info-value.status-CLOSED {
+  color: #10b981;
+}
+
+.info-value.status-PENDING_DIAGNOSIS {
+  color: #f59e0b;
+}
+
+/* 已签字记录 */
+.sign-record {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.sign-record:last-child {
+  border-bottom: none;
+}
+
+.sign-record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.sign-role {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.sign-time {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.sign-by {
+  font-size: 24rpx;
+  color: #6b7280;
+  margin-bottom: 8rpx;
+}
+
+.sign-image {
+  width: 100%;
+  height: 160rpx;
+  border: 1rpx solid #e5e7eb;
+  border-radius: 8rpx;
+  background: #fafafa;
+}
+
+/* 表单 */
+.form-item {
+  margin-bottom: 24rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #374151;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.radio-group {
+  display: flex;
+  gap: 40rpx;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 26rpx;
+  color: #374151;
+}
+
+.form-input {
+  border: 1rpx solid #d1d5db;
+  border-radius: 8rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  background: #fff;
+}
+
+/* 签名区域 */
+.signature-preview {
+  border: 1rpx solid #6366f1;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  background: #fafafe;
+}
+
+.preview-image {
+  width: 100%;
+  height: 200rpx;
+}
+
+.clear-btn {
+  text-align: center;
+  color: #6366f1;
+  font-size: 24rpx;
+  margin-top: 12rpx;
+  padding: 8rpx;
+}
+
+.signature-placeholder {
+  border: 2rpx dashed #d1d5db;
+  border-radius: 12rpx;
+  height: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+}
+
+.placeholder-text {
+  color: #9ca3af;
+  font-size: 28rpx;
+}
+
+/* 提交按钮 */
+.submit-area {
+  padding: 32rpx 0;
+}
+
+.submit-btn {
+  background: #6366f1;
+  color: #fff;
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.submit-btn.disabled {
+  opacity: 0.6;
+}

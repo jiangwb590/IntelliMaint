@@ -1,0 +1,93 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: conversation-service
+  cloud:
+    nacos:
+      server-addr: localhost:8848
+      discovery:
+        enabled: true
+        namespace: dev
+        grpc:
+          port: 9848
+      config:
+        enabled: false
+        import-check:
+          enabled: false
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 10000
+            read-timeout: 300000  # 5分钟超时，流式传输需要更长
+      circuitbreaker:
+        enabled: false
+  datasource:
+    url: jdbc:postgresql://localhost:5432/dianer_llmops
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 3
+      timeout: 5s
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+
+# Feign 客户端 URL 配置（开发环境直接指定地址）
+app-service:
+  url: http://localhost:8082
+
+knowledge-service:
+  url: http://localhost:8084
+
+workflow-service:
+  url: http://localhost:8085
+
+plugin-service:
+  url: http://localhost:8083
+
+logging:
+  level:
+    com.llmops.conversation: DEBUG
+  pattern:
+    console: "[%d{yyyy-MM-dd HH:mm:ss}] [%thread] [%X{traceId}] [%level] %logger{36} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+    displayRequestDuration: true
+  group-configs:
+    - group: conversation-service
+      displayName: Conversation Service API
+      packages-to-scan: com.llmops.conversation.controller

@@ -1,0 +1,103 @@
+<!--pages/diagnosis/detail.wxml-->
+<view class="page">
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <block wx:if="{{!loading && diagnosis}}">
+    <!-- 诊断结果 -->
+    <view class="result-card">
+      <view class="result-header">
+        <view class="result-title">🤖 AI诊断结果</view>
+        <view class="confidence-badge">置信度 {{diagnosis.confidence || 0}}%</view>
+      </view>
+      
+      <view class="confidence-bar">
+        <view class="bar-track">
+          <view class="bar-fill" style="width: {{diagnosis.confidence || 0}}%"></view>
+        </view>
+      </view>
+
+      <view class="diagnosis-content" wx:if="{{diagnosis.explanation}}">
+        {{diagnosis.explanation}}
+      </view>
+
+      <view class="fault-type" wx:if="{{diagnosis.faultType}}">
+        <view class="type-label">故障类型</view>
+        <view class="type-value">{{diagnosis.faultType}}</view>
+      </view>
+    </view>
+
+    <!-- 建议措施 -->
+    <view class="section" wx:if="{{diagnosis.recommendations && diagnosis.recommendations.length > 0}}">
+      <view class="section-title">💡 建议措施</view>
+      <view class="recommendation-list">
+        <view class="recommendation-item" wx:for="{{diagnosis.recommendations}}" wx:key="index">
+          <view class="item-index">{{index + 1}}</view>
+          <view class="item-text">{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 相关知识 -->
+    <view class="section" wx:if="{{diagnosis.relatedKnowledge && diagnosis.relatedKnowledge.length > 0}}">
+      <view class="section-title">📚 相关知识</view>
+      <view class="knowledge-list">
+        <view 
+          class="knowledge-item" 
+          wx:for="{{diagnosis.relatedKnowledge}}" 
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onViewKnowledgeTap"
+        >
+          <view class="knowledge-title">{{item.title}}</view>
+          <view class="knowledge-arrow">→</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 评分 -->
+    <view class="section">
+      <view class="section-title">⭐ 诊断评分</view>
+      <view class="rating-area">
+        <view class="star-list">
+          <view 
+            class="star {{rating >= 1 ? 'active' : ''}}" 
+            data-rating="1" 
+            bindtap="onRateTap"
+          >★</view>
+          <view 
+            class="star {{rating >= 2 ? 'active' : ''}}" 
+            data-rating="2" 
+            bindtap="onRateTap"
+          >★</view>
+          <view 
+            class="star {{rating >= 3 ? 'active' : ''}}" 
+            data-rating="3" 
+            bindtap="onRateTap"
+          >★</view>
+          <view 
+            class="star {{rating >= 4 ? 'active' : ''}}" 
+            data-rating="4" 
+            bindtap="onRateTap"
+          >★</view>
+          <view 
+            class="star {{rating >= 5 ? 'active' : ''}}" 
+            data-rating="5" 
+            bindtap="onRateTap"
+          >★</view>
+        </view>
+        <view class="rating-text" wx:if="{{rating > 0}}">{{rating}} 分</view>
+      </view>
+    </view>
+
+    <!-- 设备信息 -->
+    <view class="section" wx:if="{{diagnosis.equipmentName}}">
+      <view class="section-title">🏭 相关设备</view>
+      <view class="equipment-info" bindtap="onViewEquipmentTap">
+        <view class="equipment-name">{{diagnosis.equipmentName}}</view>
+        <view class="equipment-code">{{diagnosis.equipmentCode}}</view>
+      </view>
+    </view>
+  </block>
+</view>

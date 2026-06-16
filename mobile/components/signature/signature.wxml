@@ -1,0 +1,25 @@
+<!--components/signature/signature.wxml-->
+<view class="signature-mask" wx:if="{{show}}" bindtap="onCancel">
+  <view class="signature-container" catchtap="">
+    <view class="signature-header">
+      <view class="signature-title">请签字确认</view>
+    </view>
+    <view class="signature-canvas-wrap">
+      <canvas
+        id="signatureCanvas"
+        type="2d"
+        class="signature-canvas"
+        style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+        bindtouchstart="onTouchStart"
+        bindtouchmove="onTouchMove"
+        bindtouchend="onTouchEnd"
+        disable-scroll="true"
+      ></canvas>
+    </view>
+    <view class="signature-actions">
+      <view class="signature-btn btn-clear" bindtap="onClear">清除</view>
+      <view class="signature-btn btn-cancel" bindtap="onCancel">取消</view>
+      <view class="signature-btn btn-confirm" bindtap="onConfirm">确认</view>
+    </view>
+  </view>
+</view>

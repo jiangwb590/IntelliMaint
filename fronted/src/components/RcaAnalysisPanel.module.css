@@ -1,0 +1,104 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.listSection {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.emptyText {
+  text-align: center;
+  color: #9ca3af;
+  padding: 24px;
+  font-size: 13px;
+}
+
+.detailSection {
+  margin-top: 8px;
+}
+
+.statusTag {
+  margin-left: 8px;
+}
+
+.metaRow {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.metaItem {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.metaLabel {
+  color: #9ca3af;
+  margin-right: 4px;
+}
+
+.conclusionSection {
+  margin-top: 16px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.conclusionTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.conclusionText {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.actionRow {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+
+/* 深色主题 */
+[data-theme="dark"] .title {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .metaItem {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .conclusionSection {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .conclusionTitle {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .conclusionText {
+  color: #94a3b8;
+}

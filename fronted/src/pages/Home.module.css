@@ -1,0 +1,402 @@
+/* ==================== 首页工作台 布局 ==================== */
+
+.container {
+  padding: 20px;
+  overflow-y: auto;
+  height: calc(100vh - 120px);
+}
+
+.loadingWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 120px);
+}
+
+/* ---- 欢迎区 ---- */
+.greetingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.greetingTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary, #262626);
+}
+
+.greetingSub {
+  font-size: 13px;
+  color: var(--text-tertiary, #8c8c8c);
+  margin-top: 3px;
+}
+
+.greetingActions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---- 预警提示条 ---- */
+.alertBanner {
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+/* ---- KPI 卡片行 ---- */
+.kpiRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.kpiCard {
+  border-radius: 10px;
+  padding: 18px 20px;
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--border-primary, #f0f0f0);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.kpiCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .kpiCard {
+  background: rgba(26, 29, 46, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.kpiBlue { border-left: 3px solid #1677ff; }
+.kpiGreen { border-left: 3px solid #52c41a; }
+.kpiOrange { border-left: 3px solid #faad14; }
+.kpiRed { border-left: 3px solid #ff4d4f; }
+
+.kpiLabel {
+  font-size: 13px;
+  color: var(--text-tertiary, #8c8c8c);
+  margin-bottom: 6px;
+}
+
+.kpiValue {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary, #262626);
+  line-height: 1.2;
+}
+
+[data-theme="dark"] .kpiValue {
+  color: #f1f5f9;
+}
+
+.kpiUnit {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-tertiary, #8c8c8c);
+  margin-left: 2px;
+}
+
+.kpiTrendUp {
+  font-size: 12px;
+  color: #52c41a;
+  margin-top: 6px;
+}
+
+/* ---- 第二行：趋势图 + 健康分布 ---- */
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.chartCard {
+  border-radius: 10px !important;
+  border: 1px solid var(--border-primary, #f0f0f0);
+}
+
+[data-theme="dark"] .chartCard {
+  background: rgba(26, 29, 46, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ---- 健康分布 ---- */
+.healthRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.healthPieWrap {
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.healthLegend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.healthLegendItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary, #595959);
+}
+
+.healthLegendItem > span:nth-child(2) {
+  flex: 1;
+  margin-left: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.healthDivider {
+  border-top: 1px solid var(--border-primary, #f0f0f0);
+}
+
+.healthSummary {
+  font-size: 13px;
+  color: var(--text-tertiary, #8c8c8c);
+}
+
+/* ---- 第三行：预警 + 工单 + 维保 ---- */
+.row3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.colCard {
+  border-radius: 10px !important;
+  border: 1px solid var(--border-primary, #f0f0f0);
+}
+
+[data-theme="dark"] .colCard {
+  background: rgba(26, 29, 46, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ---- 预警列表 ---- */
+.alertList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alertItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.alertItem:hover { opacity: 0.85; }
+
+.alertItem_high {
+  background: #fff2f0;
+  border-left: 3px solid #ff4d4f;
+}
+
+.alertItem_medium {
+  background: #fffbe6;
+  border-left: 3px solid #faad14;
+}
+
+.alertItem_low {
+  background: #e6f4ff;
+  border-left: 3px solid #1677ff;
+}
+
+[data-theme="dark"] .alertItem_high {
+  background: rgba(255, 77, 79, 0.08);
+}
+
+[data-theme="dark"] .alertItem_medium {
+  background: rgba(250, 173, 20, 0.08);
+}
+
+[data-theme="dark"] .alertItem_low {
+  background: rgba(22, 119, 255, 0.08);
+}
+
+.alertIcon {
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+.alertContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.alertEquipment {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary, #262626);
+}
+
+.alertDetail {
+  font-size: 12px;
+  color: var(--text-tertiary, #8c8c8c);
+  margin-top: 2px;
+}
+
+/* ---- 工单统计 ---- */
+.orderStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.orderStatItem {
+  text-align: center;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.orderStatValue {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.orderStatLabel {
+  font-size: 12px;
+  color: var(--text-tertiary, #8c8c8c);
+  margin-top: 2px;
+}
+
+.orderListLabel {
+  font-size: 12px;
+  color: var(--text-tertiary, #8c8c8c);
+  margin-bottom: 8px;
+}
+
+.orderList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.orderItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 6px 8px;
+  background: var(--bg-secondary, #fafafa);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-primary, #262626);
+  transition: background 0.2s;
+}
+
+.orderItem:hover {
+  background: var(--hover-bg, #f0f0f0);
+}
+
+/* ---- 维保计划 ---- */
+.planList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.planItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-primary, #f0f0f0);
+  border-radius: 6px;
+}
+
+.planDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.planContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.planTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary, #262626);
+}
+
+.planMeta {
+  font-size: 12px;
+  color: var(--text-tertiary, #8c8c8c);
+  margin-top: 2px;
+}
+
+/* ---- 车间对比 ---- */
+.barCard {
+  border-radius: 10px !important;
+  border: 1px solid var(--border-primary, #f0f0f0);
+  margin-bottom: 16px;
+}
+
+[data-theme="dark"] .barCard {
+  background: rgba(26, 29, 46, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ==================== 响应式 ==================== */
+
+@media (max-width: 1200px) {
+  .kpiRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .row3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 12px;
+  }
+  .greetingRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .kpiRow {
+    grid-template-columns: 1fr;
+  }
+  .row2 {
+    grid-template-columns: 1fr;
+  }
+  .healthRow {
+    flex-direction: column;
+  }
+  .healthPieWrap {
+    width: 100%;
+    max-width: 200px;
+  }
+}

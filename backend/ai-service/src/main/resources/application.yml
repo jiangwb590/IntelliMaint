@@ -1,0 +1,106 @@
+
+spring:
+  application:
+    name: ai-service
+  cloud:
+    compatibility-verifier:
+      enabled: false
+    nacos:
+      server-addr: localhost:8848
+      discovery:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+        register-enabled: true
+      config:
+        enabled: false
+        import-check:
+          enabled: false
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 5000
+            read-timeout: 30000
+  datasource:
+    url: jdbc:postgresql://localhost:5432/dianer_llmops
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 4
+      timeout: 5s
+      password:  # 无密码连接本地Redis
+
+  redis:
+    redisson:
+      config: |
+        singleServerConfig:
+          address: "redis://localhost:6379"
+          database: 4
+          password: null
+
+# AI模型配置
+ai:
+  # 默认提供商（需要用户在工作空间配置 API Key）
+  default-provider: ${AI_DEFAULT_PROVIDER:dashscope}
+
+  # 阿里云DashScope配置
+  # 注意：API Key 需要用户在工作空间级别配置，这里不设置默认值
+  dashscope:
+    enabled: ${DASHSCOPE_ENABLED:false}
+    api-key: ${DASHSCOPE_API_KEY:}
+    base-url: https://dashscope.aliyuncs.com
+
+  # OpenAI配置
+  openai:
+    enabled: ${OPENAI_ENABLED:false}
+    api-key: ${OPENAI_API_KEY:}
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+
+  # Azure OpenAI配置
+  azure:
+    enabled: ${AZURE_ENABLED:false}
+    endpoint: ${AZURE_ENDPOINT:}
+    api-key: ${AZURE_API_KEY:}
+    deployment-name: ${AZURE_DEPLOYMENT:}
+
+  # Ollama本地模型配置（不需要 API Key）
+  ollama:
+    enabled: ${OLLAMA_ENABLED:false}
+    base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+
+logging:
+  level:
+    com.llmops.ai: DEBUG
+    org.springframework.ai: DEBUG
+  pattern:
+    console: "[%d{yyyy-MM-dd HH:mm:ss}] [%thread] [%X{traceId}] [%level] %logger{36} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+server:
+  port: 8087

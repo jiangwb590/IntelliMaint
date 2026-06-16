@@ -1,0 +1,39 @@
+<!--pages/knowledge/detail.wxml-->
+<view class="page">
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <block wx:if="{{!loading && knowledge}}">
+    <view class="detail-header">
+      <view class="detail-title">{{knowledge.title}}</view>
+      <view class="detail-meta">
+        <view class="meta-tag" wx:if="{{knowledge.sourceType}}">{{knowledge.sourceType}}</view>
+        <view class="meta-time" wx:if="{{knowledge.createdAt}}">{{knowledge.createdAt}}</view>
+      </view>
+    </view>
+
+    <view class="detail-content">
+      <rich-text nodes="{{knowledge.content}}"></rich-text>
+    </view>
+
+    <view class="detail-actions">
+      <view class="action-item" data-useful="{{true}}" bindtap="onFeedbackTap">
+        <view class="action-icon">👍</view>
+        <view class="action-text">有帮助</view>
+      </view>
+      <view class="action-item" data-useful="{{false}}" bindtap="onFeedbackTap">
+        <view class="action-icon">👎</view>
+        <view class="action-text">无帮助</view>
+      </view>
+      <view class="action-item" bindtap="onCopyTap">
+        <view class="action-icon">📋</view>
+        <view class="action-text">复制</view>
+      </view>
+      <view class="action-item" bindtap="onShareTap">
+        <view class="action-icon">📤</view>
+        <view class="action-text">分享</view>
+      </view>
+    </view>
+  </block>
+</view>

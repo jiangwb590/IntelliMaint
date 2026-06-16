@@ -1,0 +1,38 @@
+.marker {
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease;
+  animation: markerAppear 0.35s ease-out both;
+}
+
+.marker:hover {
+  transform-origin: center;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
+}
+
+.marker:hover .innerCircle {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.marker:hover .healthArc {
+  stroke-width: 4;
+}
+
+.marker:active {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.15));
+}
+
+@keyframes markerAppear {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+[data-theme="dark"] .marker:hover {
+  filter: drop-shadow(0 2px 12px rgba(102, 126, 234, 0.3));
+}

@@ -1,0 +1,66 @@
+/* pages/report/list.wxss - 效能报表 */
+.page { background: var(--bg-page); min-height: 100vh; padding-bottom: 40rpx; }
+.period-tabs { display: flex; white-space: nowrap; background: #fff; padding: 16rpx 24rpx; gap: 12rpx; box-shadow: 0 2rpx 4rpx rgba(0,0,0,0.04); }
+.pt { padding: 10rpx 28rpx; border-radius: 40rpx; font-size: 26rpx; background: #f5f5f5; color: var(--text-secondary); }
+.pt-act { background: var(--primary-color); color: #fff; }
+.export-bar { padding: 16rpx 24rpx 0; }
+.export-btn { font-size: 26rpx; color: var(--primary-color); }
+.card-title { font-size: 28rpx; font-weight: 600; margin-bottom: 16rpx; padding-left: 16rpx; border-left: 6rpx solid var(--primary-color); }
+.m-kpi-change { font-size: 22rpx; margin-top: 4rpx; }
+.m-kpi-change-up { color: var(--success-color); }
+
+/* AI摘要 */
+.ai-summary { background: linear-gradient(135deg, #e6f4ff 0%, #f9f0ff 100%); border: 2rpx solid rgba(22,119,255,0.1); }
+.ai-row { display: flex; align-items: center; gap: 8rpx; margin-bottom: 8rpx; }
+.ai-sum-title { font-size: 28rpx; font-weight: 600; color: var(--purple-color); }
+.ai-sum-text { font-size: 26rpx; color: var(--text-secondary); line-height: 1.6; }
+
+/* 月度趋势 */
+.chart-area { display: flex; flex-direction: column; gap: 10rpx; }
+.chart-bar-row { display: flex; align-items: center; gap: 12rpx; }
+.cbl { font-size: 22rpx; color: var(--text-muted); width: 60rpx; flex-shrink: 0; }
+.cbw { flex: 1; height: 20rpx; background: #f0f0f0; border-radius: 10rpx; overflow: hidden; }
+.cb { height: 100%; border-radius: 10rpx; transition: width 0.3s; }
+.cbv { font-size: 22rpx; font-weight: 600; width: 70rpx; text-align: right; }
+
+/* 车间对比 */
+.workshop-compare { display: flex; flex-direction: column; gap: 16rpx; }
+.wc-row { display: flex; align-items: center; gap: 12rpx; }
+.wc-name { font-size: 26rpx; width: 70rpx; flex-shrink: 0; }
+.wc-bars { flex: 1; height: 24rpx; background: #f0f0f0; border-radius: 12rpx; overflow: hidden; position: relative; }
+.wc-bar { height: 50%; border-radius: 0; position: absolute; }
+.wc-bar-prev { top: 0; background: #d9d9d9; }
+.wc-bar-curr { bottom: 0; background: #1677ff; }
+.wc-val { font-size: 24rpx; font-weight: 600; width: 70rpx; text-align: right; }
+.wc-legend { margin-top: 12rpx; }
+.wc-leg { display: flex; align-items: center; gap: 8rpx; font-size: 22rpx; color: var(--text-muted); }
+.wc-dot { width: 16rpx; height: 16rpx; border-radius: 4rpx; }
+
+/* 排名 */
+.rank-toggle { display: flex; gap: 8rpx; }
+.rt { font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 20rpx; background: #f5f5f5; color: var(--text-secondary); }
+.rt-act { background: var(--primary-color); color: #fff; }
+.rank-list { display: flex; flex-direction: column; gap: 12rpx; }
+.rank-item { display: flex; align-items: center; gap: 16rpx; padding: 8rpx 0; }
+.rank-num { width: 40rpx; height: 40rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22rpx; color: #fff; font-weight: 700; flex-shrink: 0; }
+.rank-name { flex: 1; font-size: 28rpx; }
+.rank-val { font-size: 30rpx; font-weight: 700; }
+
+/* 故障分布 */
+.fault-dist { display: flex; flex-direction: column; gap: 14rpx; }
+.fd-item { display: flex; align-items: center; gap: 12rpx; }
+.fd-dot { width: 20rpx; height: 20rpx; border-radius: 50%; flex-shrink: 0; }
+.fd-name { font-size: 26rpx; width: 140rpx; flex-shrink: 0; }
+.fd-bar-wrap { flex: 1; height: 16rpx; background: #f0f0f0; border-radius: 8rpx; overflow: hidden; }
+.fd-bar { height: 100%; border-radius: 8rpx; }
+.fd-pct { font-size: 24rpx; font-weight: 600; width: 60rpx; text-align: right; }
+
+/* 弹窗 */
+.modal-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; }
+.modal-bottom { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 32rpx 32rpx 0 0; padding: 32rpx; z-index: 101; transform: translateY(100%); transition: transform 0.3s; }
+.modal-bottom-show { transform: translateY(0); }
+.modal-header { margin-bottom: 20rpx; }
+.modal-title { font-size: 32rpx; font-weight: 600; }
+.modal-close { font-size: 32rpx; color: var(--text-muted); padding: 8rpx; }
+.export-opt { display: flex; align-items: center; gap: 16rpx; padding: 24rpx 0; border-bottom: 2rpx solid var(--border-color); font-size: 30rpx; }
+.export-opt:last-child { border-bottom: none; }

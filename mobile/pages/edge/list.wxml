@@ -1,0 +1,127 @@
+<!--pages/edge/list.wxml-->
+<view class="page">
+  <!-- 标签切换 -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      data-tab="{{item.key}}"
+      bindtap="onTabTap"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 设备列表 -->
+  <view class="device-list" wx:if="{{devices.length > 0}}">
+    <view
+      class="device-card"
+      wx:for="{{devices}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onDeviceTap"
+    >
+      <view class="device-header">
+        <view class="device-name">{{item.name}}</view>
+        <view class="device-status {{item.statusClass}}">
+          <view class="status-dot"></view>
+          {{item.statusText}}
+        </view>
+      </view>
+      <view class="device-info">
+        <view class="info-row">
+          <view class="info-label">类型</view>
+          <view class="info-value">{{item.typeText}}</view>
+        </view>
+        <view class="info-row" wx:if="{{item.ipAddress}}">
+          <view class="info-label">IP</view>
+          <view class="info-value">{{item.ipAddress}}</view>
+        </view>
+        <view class="info-row" wx:if="{{item.protocol}}">
+          <view class="info-label">协议</view>
+          <view class="info-value">{{item.protocol}}</view>
+        </view>
+      </view>
+      <view class="device-footer" wx:if="{{item.streamCount > 0}}">
+        <view class="stream-count">{{item.streamCount}}个数据流</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && devices.length === 0}}">
+    <view class="empty-icon">📡</view>
+    <view class="empty-text">暂无边缘设备</view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <!-- 设备详情弹窗 -->
+  <view class="modal-mask" wx:if="{{showDetailModal}}" bindtap="onCloseModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header" wx:if="{{selectedDevice}}">
+        <view class="modal-title">{{selectedDevice.name}}</view>
+        <view class="device-status {{selectedDevice.statusClass}}">
+          <view class="status-dot"></view>
+          {{selectedDevice.statusText}}
+        </view>
+      </view>
+
+      <!-- 设备基本信息 -->
+      <view class="detail-section" wx:if="{{selectedDevice}}">
+        <view class="detail-section-title">设备信息</view>
+        <view class="detail-grid">
+          <view class="detail-item">
+            <view class="detail-label">编码</view>
+            <view class="detail-value">{{selectedDevice.deviceCode}}</view>
+          </view>
+          <view class="detail-item">
+            <view class="detail-label">类型</view>
+            <view class="detail-value">{{selectedDevice.typeText}}</view>
+          </view>
+          <view class="detail-item" wx:if="{{selectedDevice.ipAddress}}">
+            <view class="detail-label">IP地址</view>
+            <view class="detail-value">{{selectedDevice.ipAddress}}</view>
+          </view>
+          <view class="detail-item" wx:if="{{selectedDevice.protocol}}">
+            <view class="detail-label">协议</view>
+            <view class="detail-value">{{selectedDevice.protocol}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 数据流 -->
+      <view class="detail-section" wx:if="{{deviceStreams.length > 0}}">
+        <view class="detail-section-title">数据流 ({{deviceStreams.length}})</view>
+        <view class="stream-list">
+          <view class="stream-item" wx:for="{{deviceStreams}}" wx:key="id">
+            <view class="stream-name">{{item.streamCode}}</view>
+            <view class="stream-value">{{item.lastValue}} {{item.unitOfMeasure}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 命令历史 -->
+      <view class="detail-section" wx:if="{{deviceCommands.length > 0}}">
+        <view class="detail-section-title">最近命令</view>
+        <view class="command-list">
+          <view class="command-item" wx:for="{{deviceCommands}}" wx:key="id">
+            <view class="command-type">{{item.commandType}}</view>
+            <view class="command-status">{{item.status}}</view>
+            <view class="command-time">{{item.createdAt}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="modal-actions">
+        <view class="modal-btn cancel" bindtap="onCloseModal">关闭</view>
+        <view class="modal-btn confirm" bindtap="onSendCommandTap">发送命令</view>
+      </view>
+    </view>
+  </view>
+</view>

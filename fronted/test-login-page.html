@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>LLMOps Platform Login Test</h1>
+
+    <div class="test-section">
+        <h2>Test Results</h2>
+        <div id="results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Login Form Test</h2>
+        <form id="loginForm">
+            <div>
+                <label>Username:</label>
+                <input type="text" id="username" value="demo" />
+            </div>
+            <div>
+                <label>Password:</label>
+                <input type="password" id="password" value="demo123" />
+            </div>
+            <button type="submit">Test Login</button>
+        </form>
+        <div id="loginResult"></div>
+    </div>
+
+    <script>
+        // Display test results
+        const resultsDiv = document.getElementById('results');
+        const loginResultDiv = document.getElementById('loginResult');
+        const loginForm = document.getElementById('loginForm');
+
+        // Test 1: Check if page is accessible
+        fetch('http://localhost:3000/login')
+            .then(response => {
+                if (response.ok) {
+                    resultsDiv.innerHTML += '<p class="success">✅ Login page is accessible</p>';
+                    return response.text();
+                } else {
+                    throw new Error('Page not accessible');
+                }
+            })
+            .then(html => {
+                // Test 2: Check for demo account button
+                if (html.includes('体验账号: demo / demo123')) {
+                    resultsDiv.innerHTML += '<p class="success">✅ Demo account button found</p>';
+                } else {
+                    resultsDiv.innerHTML += '<p class="error">❌ Demo account button not found</p>';
+                }
+
+                // Test 3: Check for login form elements
+                if (html.includes('用户名') && html.includes('密码')) {
+                    resultsDiv.innerHTML += '<p class="success">✅ Login form elements found (Chinese)</p>';
+                } else if (html.includes('username') && html.includes('password')) {
+                    resultsDiv.innerHTML += '<p class="success">✅ Login form elements found (English)</p>';
+                } else {
+                    resultsDiv.innerHTML += '<p class="error">❌ Login form elements not found</p>';
+                }
+
+                // Test 4: Check for GitHub login
+                if (html.includes('GitHub')) {
+                    resultsDiv.innerHTML += '<p class="success">✅ GitHub login button found</p>';
+                } else {
+                    resultsDiv.innerHTML += '<p class="error">❌ GitHub login button not found</p>';
+                }
+            })
+            .catch(error => {
+                resultsDiv.innerHTML += `<p class="error">❌ Error accessing login page: ${error.message}</p>`;
+            });
+
+        // Test login functionality
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            loginResultDiv.innerHTML = '<p class="info">Testing login...</p>';
+
+            // Simulate login (since we can't directly access React state)
+            if (username === 'demo' && password === 'demo123') {
+                loginResultDiv.innerHTML = '<p class="success">✅ Login successful! (Mock authentication)</p>';
+            } else {
+                loginResultDiv.innerHTML = '<p class="error">❌ Login failed! (Mock authentication)</p>';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ---- 页头 ---- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  border: 1px solid var(--border-primary);
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.headerIcon {
+  font-size: 24px;
+  color: var(--color-primary);
+  filter: drop-shadow(0 0 6px rgba(102, 126, 234, 0.3));
+}
+
+.header h4 {
+  margin: 0 !important;
+  font-weight: 700 !important;
+  color: var(--text-primary);
+}
+
+.datePicker {
+  width: 260px;
+}
+
+.datePicker :global(.ant-picker) {
+  border-radius: 10px !important;
+}
+
+/* ---- 统计卡片 ---- */
+.statsRow {
+  margin-bottom: 16px;
+}
+
+.statCard {
+  border-radius: 16px;
+  border: 1px solid var(--border-primary);
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  position: relative;
+}
+
+.statCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-brand);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.statCard:hover::before {
+  opacity: 1;
+}
+
+.statCard:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.statTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.changeUp {
+  font-size: 12px;
+  color: var(--color-success);
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.changeDown {
+  font-size: 12px;
+  color: var(--color-error);
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.unit {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-left: 4px;
+}
+
+/* ---- 图表区域 ---- */
+.chartsRow {
+  margin-bottom: 16px;
+}
+
+.chartCard {
+  border-radius: 16px;
+  border: 1px solid var(--border-primary);
+  height: 100%;
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+}
+
+.chartCard :global(.ant-card-head) {
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.chartCard :global(.ant-card-head-title) {
+  font-weight: 600 !important;
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .datePicker {
+    width: 100%;
+  }
+
+  .statCard {
+    margin-bottom: 16px;
+  }
+}

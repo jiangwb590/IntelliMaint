@@ -1,0 +1,470 @@
+/* ==================== 设备台账 布局 ==================== */
+
+.container {
+  padding: 0;
+}
+
+/* ---- 页头 ---- */
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.pageTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary, #262626);
+}
+
+.pageSub {
+  font-size: 13px;
+  color: var(--text-tertiary, #8c8c8c);
+  margin-top: 3px;
+}
+
+.pageActions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---- KPI ---- */
+.kpiRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.kpiCard {
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--border-primary, #f0f0f0);
+  border-radius: 10px;
+  padding: 18px 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.kpiCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .kpiCard {
+  background: rgba(26, 29, 46, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.kpiLabel {
+  font-size: 13px;
+  color: var(--text-tertiary, #8c8c8c);
+  margin-bottom: 6px;
+}
+
+.kpiValue {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.kpiUnit {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-tertiary, #8c8c8c);
+  margin-left: 2px;
+}
+
+/* ---- 主卡片 ---- */
+.mainCard {
+  border-radius: 10px !important;
+  border: 1px solid var(--border-primary, #f0f0f0);
+}
+
+[data-theme="dark"] .mainCard {
+  background: rgba(26, 29, 46, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ---- 工具栏 ---- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- 详情 Drawer ---- */
+.drawerTabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-primary, #f0f0f0);
+}
+
+.drawerTab {
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-secondary, #595959);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.drawerTab:hover {
+  color: var(--color-primary, #1677ff);
+}
+
+.drawerTabActive {
+  color: #1677ff;
+  font-weight: 500;
+  border-bottom-color: #1677ff;
+}
+
+/* ---- 信息网格 ---- */
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.infoItem {
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f5f5;
+  display: flex;
+  gap: 8px;
+}
+
+.infoItem:nth-child(odd) {
+  padding-right: 24px;
+}
+
+.infoItem:nth-child(even) {
+  padding-left: 24px;
+  border-left: 1px solid #f5f5f5;
+}
+
+.infoLabel {
+  font-size: 12px;
+  color: #8c8c8c;
+  width: 80px;
+  flex-shrink: 0;
+  line-height: 1.6;
+}
+
+.infoValue {
+  font-size: 13px;
+  color: var(--text-primary, #262626);
+  flex: 1;
+  line-height: 1.6;
+}
+
+/* ---- 运行参数 ---- */
+.paramsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.paramGroupTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary, #262626);
+  padding: 8px 0 4px;
+  border-bottom: 1px solid var(--border-primary, #f0f0f0);
+  margin-bottom: 4px;
+}
+
+[data-theme="dark"] .paramGroupTitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.paramRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+[data-theme="dark"] .paramRow {
+  border-bottom-color: rgba(255, 255, 255, 0.04);
+}
+
+.paramLabel {
+  font-size: 12px;
+  color: #8c8c8c;
+  flex-shrink: 0;
+}
+
+.paramValue {
+  font-size: 13px;
+  color: var(--text-primary, #262626);
+  font-weight: 500;
+  text-align: right;
+}
+
+[data-theme="dark"] .paramValue {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---- 记录列表 (故障/维保通用) ---- */
+.recordList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recordCard {
+  padding: 14px 16px;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+  transition: border-color 0.2s;
+}
+
+.recordCard:hover {
+  border-color: #d9d9d9;
+}
+
+[data-theme="dark"] .recordCard {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .recordCard:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.recordHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.recordTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #262626);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .recordTitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.recordMeta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: #8c8c8c;
+  flex-wrap: wrap;
+}
+
+.recordDesc {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-secondary, #595959);
+  line-height: 1.6;
+}
+
+.recordSolution {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #f6ffed;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #389e0d;
+  line-height: 1.6;
+}
+
+[data-theme="dark"] .recordSolution {
+  background: rgba(82, 196, 26, 0.08);
+  color: #73d13d;
+}
+
+.solutionLabel {
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+/* ---- 备件清单表格 ---- */
+.partsTable {
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .partsTable {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.partsTableHeader {
+  display: flex;
+  gap: 0;
+  padding: 10px 16px;
+  background: #fafafa;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8c8c8c;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+[data-theme="dark"] .partsTableHeader {
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+.partsTableRow {
+  display: flex;
+  gap: 0;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--text-primary, #262626);
+  border-bottom: 1px solid #f5f5f5;
+  align-items: center;
+}
+
+[data-theme="dark"] .partsTableRow {
+  border-bottom-color: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.partsTableRow:last-child {
+  border-bottom: none;
+}
+
+.partsTableRow:hover {
+  background: #fafafa;
+}
+
+[data-theme="dark"] .partsTableRow:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ---- QR码 ---- */
+.qrCode {
+  width: 80px;
+  height: 80px;
+  border: 2px solid #d9d9d9;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #262626;
+  margin: 0 auto;
+}
+
+.qrLabel {
+  font-size: 11px;
+  color: #8c8c8c;
+  text-align: center;
+  margin-top: 6px;
+}
+
+/* ---- 健康评分 ---- */
+.healthBox {
+  margin-top: 16px;
+  padding: 12px;
+  background: #f6ffed;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #b7eb8f;
+}
+
+[data-theme="dark"] .healthBox {
+  background: rgba(82, 196, 26, 0.08);
+  border-color: rgba(82, 196, 26, 0.2);
+}
+
+.healthScore {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.healthLabel {
+  font-size: 11px;
+  color: #52c41a;
+}
+
+/* ---- 分割线 ---- */
+.divider {
+  border-top: 1px solid var(--border-primary, #f0f0f0);
+  margin: 20px 0;
+}
+
+.lifecycleTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #262626);
+  margin-bottom: 12px;
+}
+
+/* ---- 上传区域 ---- */
+.uploadArea {
+  border: 2px dashed #d9d9d9;
+  border-radius: 8px;
+  padding: 30px;
+  background: #fafafa;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.uploadArea:hover {
+  border-color: #1677ff;
+}
+
+[data-theme="dark"] .uploadArea {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ==================== 响应式 ==================== */
+
+@media (max-width: 1200px) {
+  .kpiRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .kpiRow {
+    grid-template-columns: 1fr;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+  .infoItem:nth-child(even) {
+    padding-left: 0;
+    border-left: none;
+  }
+  .infoItem:nth-child(odd) {
+    padding-right: 0;
+  }
+}

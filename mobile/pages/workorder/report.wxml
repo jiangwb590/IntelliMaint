@@ -1,0 +1,110 @@
+<!--pages/workorder/report.wxml-->
+<view class="page">
+  <!-- 设备编码 -->
+  <view class="form-item">
+    <view class="form-label">设备编码 *</view>
+    <view class="form-input-row">
+      <input 
+        class="form-input" 
+        placeholder="请输入或扫码" 
+        value="{{form.equipmentCode}}"
+        bindinput="e => setData({'form.equipmentCode': e.detail.value})"
+      />
+      <view class="scan-btn" bindtap="onScanTap">📷</view>
+    </view>
+  </view>
+
+  <!-- 故障描述 -->
+  <view class="form-item">
+    <view class="form-label">故障描述 *</view>
+    <input 
+      class="form-input" 
+      placeholder="简要描述故障现象" 
+      value="{{form.title}}"
+      bindinput="e => setData({'form.title': e.detail.value})"
+    />
+  </view>
+
+  <!-- 详细说明 -->
+  <view class="form-item">
+    <view class="form-label">详细说明</view>
+    <textarea 
+      class="form-textarea" 
+      placeholder="请详细描述故障情况..." 
+      value="{{form.description}}"
+      bindinput="e => setData({'form.description': e.detail.value})"
+    />
+  </view>
+
+  <!-- 优先级 -->
+  <view class="form-item">
+    <view class="form-label">优先级</view>
+    <view class="priority-options">
+      <view 
+        class="priority-option {{form.priority === 'low' ? 'active' : ''}}"
+        bindtap="setData({'form.priority': 'low'})"
+      >🟢 低</view>
+      <view 
+        class="priority-option {{form.priority === 'medium' ? 'active' : ''}}"
+        bindtap="setData({'form.priority': 'medium'})"
+      >🟡 中</view>
+      <view 
+        class="priority-option {{form.priority === 'high' ? 'active' : ''}}"
+        bindtap="setData({'form.priority': 'high'})"
+      >🔴 高</view>
+      <view 
+        class="priority-option {{form.priority === 'critical' ? 'active' : ''}}"
+        bindtap="setData({'form.priority': 'critical'})"
+      >🔥 紧急</view>
+    </view>
+  </view>
+
+  <!-- 拍照上传 -->
+  <view class="form-item" wx:if="{{type === 'photo'}}">
+    <view class="form-label">现场照片</view>
+    <view class="image-grid">
+      <view 
+        class="image-item" 
+        wx:for="{{form.images}}" 
+        wx:key="*this"
+      >
+        <image 
+          class="preview-image" 
+          src="{{item}}" 
+          mode="aspectFill"
+          bindtap="onPreviewImage"
+          data-url="{{item}}"
+        />
+        <view class="delete-btn" bindtap="onDeleteImage" data-index="{{index}}">×</view>
+      </view>
+      <view class="add-image" bindtap="onChooseImageTap" wx:if="{{form.images.length < 9}}">
+        <view class="add-icon">+</view>
+        <view class="add-text">添加照片</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 语音报修 -->
+  <view class="form-item" wx:if="{{type === 'voice'}}">
+    <view class="form-label">语音描述</view>
+    <view class="voice-area">
+      <view class="voice-btn" wx:if="{{!form.audioPath && !recording}}" bindtap="onStartRecordTap">
+        🎤 开始录音
+      </view>
+      <view class="voice-btn recording" wx:if="{{recording}}" bindtap="onStopRecordTap">
+        ⏹️ 停止 ({{recordDuration}}s)
+      </view>
+      <view class="voice-play" wx:if="{{form.audioPath && !recording}}">
+        <view class="play-btn" bindtap="onPlayAudioTap">▶️ 播放</view>
+        <view class="re-record" bindtap="setData({'form.audioPath': ''})">重新录制</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <view class="btn btn-primary btn-block" bindtap="onSubmitTap" loading="{{submitting}}">
+      提交报修
+    </view>
+  </view>
+</view>

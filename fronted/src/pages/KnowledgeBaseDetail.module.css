@@ -1,0 +1,163 @@
+.container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.content {
+  display: flex;
+  gap: 24px;
+}
+
+.leftSidebar {
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.rightContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.infoCard {
+  border-radius: 12px;
+}
+
+.infoHeader {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.kbIcon {
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.kbIconPlaceholder {
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+
+  .anticon {
+    font-size: 40px;
+    color: white;
+  }
+}
+
+.kbName {
+  text-align: center;
+  margin-bottom: 8px !important;
+}
+
+.kbDesc {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.kbMeta {
+  :global(.ant-descriptions-item-label) {
+    color: #666;
+  }
+}
+
+.tabs {
+  :global(.ant-tabs-nav) {
+    margin-bottom: 24px;
+  }
+}
+
+.tabContent {
+  min-height: 400px;
+}
+
+.tabHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.tabActions {
+  display: flex;
+  gap: 12px;
+}
+
+.searchBox {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.searchInput {
+  flex: 1;
+}
+
+.searchResults {
+  .resultCard {
+    margin-bottom: 12px;
+
+    &:hover {
+      border-color: #667eea;
+    }
+  }
+}
+
+.resultHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.resultContent {
+  margin-bottom: 0;
+  color: #666;
+}
+
+.settingsCard {
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+}
+
+.emptyContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 0;
+  gap: 16px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+  }
+
+  .leftSidebar {
+    width: 100%;
+  }
+
+  .searchBox {
+    flex-direction: column;
+  }
+}

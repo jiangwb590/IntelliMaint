@@ -1,0 +1,41 @@
+<!--pages/inspection/checkpoint.wxml-->
+<view class="page">
+  <!-- GPS状态 -->
+  <view class="location-bar">
+    <view class="location-icon">📍</view>
+    <view class="location-text" wx:if="{{latitude}}">已获取定位</view>
+    <view class="location-text location-unknown" wx:else>未获取定位</view>
+  </view>
+
+  <!-- 照片 -->
+  <view class="section">
+    <view class="section-title">现场照片</view>
+    <view class="photo-grid">
+      <view class="photo-item" wx:for="{{photos}}" wx:key="*this">
+        <image class="photo-img" src="{{item}}" mode="aspectFill"></image>
+        <view class="photo-delete" wx:if="{{!readonly}}"
+              data-index="{{index}}" bindtap="onRemovePhoto">×</view>
+      </view>
+      <view class="photo-add" wx:if="{{!readonly && photos.length < 3}}" bindtap="onChoosePhoto">
+        +
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="section">
+    <view class="section-title">备注</view>
+    <textarea
+      class="remark-input"
+      placeholder="请输入备注信息..."
+      value="{{remark}}"
+      bindinput="onRemarkInput"
+      disabled="{{readonly}}"
+    ></textarea>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-btn" wx:if="{{!readonly}}" bindtap="onSubmitCheck">
+    提交检查
+  </view>
+</view>

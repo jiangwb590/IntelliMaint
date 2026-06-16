@@ -1,0 +1,35 @@
+.container {
+  padding: 24px;
+}
+
+.container :global(.ant-card) {
+  border-radius: 16px;
+  border: 1px solid var(--border-primary);
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.container :global(.ant-card:hover) {
+  box-shadow: var(--shadow-md);
+}
+
+.container :global(.ant-descriptions-item-label) {
+  font-weight: 500;
+  background: var(--bg-tertiary);
+}
+
+.container :global(.ant-timeline-item-tail) {
+  border-left-color: var(--color-primary) !important;
+}
+
+.container :global(.ant-timeline-item-head) {
+  background: var(--gradient-brand) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* 深色主题 */
+[data-theme="dark"] .container :global(.ant-card) {
+  background: rgba(26, 29, 46, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+}

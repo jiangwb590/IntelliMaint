@@ -1,0 +1,70 @@
+.memoryModal {
+  :global(.ant-modal-body) {
+    padding: 12px 24px;
+  }
+}
+
+.searchBar {
+  margin-bottom: 16px;
+}
+
+.memoryList {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.memoryItem {
+  padding: 0 !important;
+  margin-bottom: 12px;
+  border-bottom: none !important;
+}
+
+.memoryCard {
+  width: 100%;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.memoryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.importanceScore {
+  font-size: 12px;
+  color: #666;
+}
+
+.accessCount {
+  font-size: 12px;
+  color: #999;
+}
+
+.importanceSlider {
+  width: 100px;
+  margin: 0 8px;
+}
+
+.memoryContent {
+  margin-bottom: 8px !important;
+  line-height: 1.6;
+}
+
+.keywords {
+  margin-bottom: 8px;
+}
+
+.keywordTag {
+  margin: 2px;
+  background: #e6f4ff;
+  border-color: #91caff;
+  color: #1677ff;
+  font-size: 11px;
+}
+
+.memoryMeta {
+  font-size: 12px;
+  text-align: right;
+}

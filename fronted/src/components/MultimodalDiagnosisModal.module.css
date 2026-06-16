@@ -1,0 +1,170 @@
+.modal :global(.ant-modal-body) {
+  padding: 24px;
+}
+
+/* 类型选择器 */
+.typeSelector {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.typeCard {
+  flex: 1;
+  padding: 24px;
+  text-align: center;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.typeCard:hover {
+  border-color: #6366f1;
+}
+
+.typeCard.active {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.typeIcon {
+  font-size: 32px;
+  color: #6366f1;
+  margin-bottom: 12px;
+}
+
+.typeTitle {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.typeDesc {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* 上传区域 */
+.uploadSection {
+  margin-bottom: 16px;
+}
+
+/* 描述区域 */
+.descriptionSection {
+  margin-bottom: 16px;
+}
+
+/* 提交区域 */
+.submitSection {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* 结果区域 */
+.resultSection {
+  padding: 0;
+}
+
+.confidenceBar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.resultCard {
+  margin-bottom: 16px;
+}
+
+.resultTitle {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resultDesc {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 8px;
+}
+
+.causeItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.causeName {
+  font-weight: 500;
+}
+
+.causeExplanation {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.solutionItem {
+  width: 100%;
+}
+
+.solutionName {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.solutionMeta {
+  font-size: 12px;
+  color: #6b7280;
+  display: flex;
+  gap: 16px;
+}
+
+.aiSuggestion {
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.aiSuggestionTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6366f1;
+  margin-bottom: 8px;
+}
+
+.resultActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* 深色主题 */
+[data-theme="dark"] .typeCard {
+  border-color: #334155;
+  background: #1e293b;
+}
+
+[data-theme="dark"] .typeCard.active {
+  background: rgba(99, 102, 241, 0.1);
+}
+
+[data-theme="dark"] .typeDesc,
+[data-theme="dark"] .resultDesc,
+[data-theme="dark"] .causeExplanation,
+[data-theme="dark"] .solutionMeta {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .aiSuggestion {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.1) 100%);
+}

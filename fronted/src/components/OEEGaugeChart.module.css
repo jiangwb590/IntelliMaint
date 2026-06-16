@@ -1,0 +1,20 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mainGauge {
+  display: flex;
+  justify-content: center;
+}
+
+.subGauges {
+  display: flex;
+  gap: 8px;
+}
+
+.subGauge {
+  flex: 1;
+  min-width: 0;
+}

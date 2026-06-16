@@ -1,0 +1,56 @@
+<!--pages/profile/history/history.wxml-->
+<view class="page">
+  <!-- 分类标签 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}" 
+      wx:for="{{tabs}}" 
+      wx:key="key"
+      data-tab="{{item.key}}"
+      bindtap="onTabTap"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 工单列表 -->
+  <view class="workorder-list" wx:if="{{workOrders.length > 0}}">
+    <view 
+      class="workorder-item" 
+      wx:for="{{workOrders}}" 
+      wx:key="id"
+      bindtap="onWorkOrderTap"
+      data-id="{{item.id}}"
+    >
+      <view class="item-header">
+        <view class="item-title">{{item.title}}</view>
+        <view class="item-status status-{{item.status}}">{{item.statusText}}</view>
+      </view>
+      <view class="item-body">
+        <view class="item-equipment" wx:if="{{item.equipmentName}}">
+          🏭 {{item.equipmentName}}
+        </view>
+        <view class="item-desc" wx:if="{{item.description}}">{{item.description}}</view>
+      </view>
+      <view class="item-footer">
+        <view class="item-time">{{item.timeText}}</view>
+        <view class="item-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && workOrders.length === 0}}">
+    <view class="empty-icon">📋</view>
+    <view class="empty-text">暂无工单记录</view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="loading-more" wx:if="{{loading}}">
+    <view class="loading-text">加载中...</view>
+  </view>
+  
+  <view class="no-more" wx:if="{{!hasMore && workOrders.length > 0}}">
+    没有更多了
+  </view>
+</view>

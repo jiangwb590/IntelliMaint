@@ -1,0 +1,457 @@
+/* ==================== 工单管理 布局 ==================== */
+
+.container {
+  padding: 0;
+}
+
+/* ---- 页头 ---- */
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.pageTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary, #262626);
+}
+
+.pageSub {
+  font-size: 13px;
+  color: var(--text-tertiary, #8c8c8c);
+  margin-top: 3px;
+}
+
+.pageActions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---- KPI ---- */
+.kpiRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.kpiCard {
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--border-primary, #f0f0f0);
+  border-radius: 10px;
+  padding: 18px 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kpiCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .kpiCard {
+  background: rgba(26, 29, 46, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.kpiLabel {
+  font-size: 13px;
+  color: var(--text-tertiary, #8c8c8c);
+  margin-bottom: 6px;
+}
+
+.kpiValue {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.kpiHint {
+  font-size: 12px;
+  color: var(--text-tertiary, #8c8c8c);
+  margin-top: 6px;
+}
+
+/* ---- 工具栏 ---- */
+.toolbarCard {
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--border-primary, #f0f0f0);
+  border-radius: 10px 10px 0 0;
+  padding: 12px 16px;
+  margin-bottom: 0;
+}
+
+[data-theme="dark"] .toolbarCard {
+  background: rgba(26, 29, 46, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.viewTabs {
+  display: flex;
+  border: 1px solid var(--border-primary, #f0f0f0);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.viewTab {
+  padding: 6px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--bg-primary, #fff);
+  color: var(--text-secondary, #595959);
+  border: none;
+}
+
+.viewTab:hover {
+  color: var(--color-primary, #1677ff);
+}
+
+.viewTabActive {
+  background: #e6f4ff;
+  color: #1677ff;
+  font-weight: 500;
+}
+
+[data-theme="dark"] .viewTabActive {
+  background: rgba(22, 119, 255, 0.15);
+  color: #69b1ff;
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border-primary, #f0f0f0);
+}
+
+/* ---- 看板 ---- */
+.kanbanBoard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--border-primary, #f0f0f0);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  padding: 16px;
+}
+
+[data-theme="dark"] .kanbanBoard {
+  background: rgba(26, 29, 46, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.kanbanCol {
+  background: var(--bg-secondary, #f8f9fb);
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 400px;
+}
+
+[data-theme="dark"] .kanbanCol {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.kanbanColHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid;
+}
+
+.kanbanColTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #262626);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kanbanCount {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* ---- 看板卡片 ---- */
+.kanbanCard {
+  background: var(--card-bg, #fff);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: all 0.2s;
+  border-left: 3px solid;
+}
+
+.kanbanCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .kanbanCard {
+  background: rgba(26, 29, 46, 0.95);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.card_urgent { border-left-color: #ff4d4f; }
+.card_high { border-left-color: #fa8c16; }
+.card_normal { border-left-color: #1677ff; }
+.card_low { border-left-color: #d9d9d9; }
+
+.woId {
+  font-size: 11px;
+  color: #8c8c8c;
+  font-family: monospace;
+}
+
+.woTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary, #262626);
+  margin: 4px 0;
+}
+
+.woDevice {
+  font-size: 12px;
+  color: var(--text-secondary, #595959);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.woMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #8c8c8c;
+}
+
+.woAssignee {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.aiSuggestion {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #ff4d4f;
+  padding: 4px 0;
+}
+
+.reviewHint {
+  margin-top: 6px;
+  padding: 6px 8px;
+  background: #f6ffed;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #52c41a;
+}
+
+[data-theme="dark"] .reviewHint {
+  background: rgba(82, 196, 26, 0.08);
+}
+
+.viewMore {
+  text-align: center;
+  padding: 16px;
+  color: #8c8c8c;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.viewMore:hover {
+  color: var(--color-primary, #1677ff);
+}
+
+/* ---- 列表视图 ---- */
+.listCard {
+  border-radius: 10px !important;
+  border: 1px solid var(--border-primary, #f0f0f0);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}
+
+[data-theme="dark"] .listCard {
+  background: rgba(26, 29, 46, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ---- 统计图表 ---- */
+.chartRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.chartCard {
+  border-radius: 10px !important;
+  border: 1px solid var(--border-primary, #f0f0f0);
+}
+
+[data-theme="dark"] .chartCard {
+  background: rgba(26, 29, 46, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ---- 派单弹窗 ---- */
+.dispatchHint {
+  padding: 12px;
+  background: #f0f5ff;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #0958d9;
+}
+
+[data-theme="dark"] .dispatchHint {
+  background: rgba(22, 119, 255, 0.1);
+  color: #69b1ff;
+}
+
+.dispatchList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dispatchOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border-primary, #f0f0f0);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.dispatchOption:hover {
+  border-color: #1677ff;
+}
+
+.dispatchOption input[type="radio"] {
+  accent-color: #1677ff;
+}
+
+/* ---- 详情弹窗 ---- */
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.detailItem {
+  padding: 10px;
+  background: var(--bg-secondary, #fafafa);
+  border-radius: 6px;
+}
+
+.detailLabel {
+  font-size: 11px;
+  color: #8c8c8c;
+}
+
+.detailValue {
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.detailAi {
+  padding: 14px;
+  background: #e6f4ff;
+  border-radius: 8px;
+  border-left: 3px solid #1677ff;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #333;
+  line-height: 1.7;
+}
+
+.detailAiTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0958d9;
+  margin-bottom: 6px;
+}
+
+.detailInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detailInfo > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+/* ==================== 响应式 ==================== */
+
+@media (max-width: 1200px) {
+  .kanbanBoard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .kpiRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .chartRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .kanbanBoard {
+    grid-template-columns: 1fr;
+  }
+  .kpiRow {
+    grid-template-columns: 1fr;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .toolbarLeft {
+    flex-wrap: wrap;
+  }
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+}

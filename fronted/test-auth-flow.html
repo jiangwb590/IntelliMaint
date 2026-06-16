@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Authentication Flow Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+        button { margin: 5px; padding: 8px 16px; }
+    </style>
+</head>
+<body>
+    <h1>Authentication Flow Test</h1>
+
+    <div class="test-section">
+        <h2>Test Authentication Flow</h2>
+        <button onclick="simulateLogin()">Simulate Login</button>
+        <button onclick="simulateLogout()">Simulate Logout</button>
+        <button onclick="checkAuthState()">Check Auth State</button>
+        <div id="authResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>LocalStorage Test</h2>
+        <button onclick="checkLocalStorage()">Check LocalStorage</button>
+        <button onclick="clearLocalStorage()">Clear LocalStorage</button>
+        <div id="storageResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Token Management Test</h2>
+        <button onclick="testTokenRefresh()">Test Token Refresh</button>
+        <div id="tokenResults"></div>
+    </div>
+
+    <script>
+        // Simulate authentication state
+        let authState = {
+            isAuthenticated: false,
+            token: null,
+            user: null
+        };
+
+        function simulateLogin() {
+            const resultsDiv = document.getElementById('authResults');
+
+            // Simulate login with mock data
+            authState = {
+                isAuthenticated: true,
+                token: 'mock-jwt-token-' + Date.now(),
+                user: {
+                    id: '1',
+                    username: 'demo',
+                    email: 'demo@example.com'
+                }
+            };
+
+            // Store in localStorage
+            localStorage.setItem('auth-storage', JSON.stringify({
+                state: {
+                    token: authState.token,
+                    user: authState.user,
+                    workspaceId: 'default-workspace',
+                    isAuthenticated: true
+                }
+            }));
+
+            resultsDiv.innerHTML = `
+                <p class="success">✅ Login simulated successfully!</p>
+                <p>Token: ${authState.token}</p>
+                <p>User: ${JSON.stringify(authState.user)}</p>
+            `;
+        }
+
+        function simulateLogout() {
+            const resultsDiv = document.getElementById('authResults');
+
+            // Clear auth state
+            authState = {
+                isAuthenticated: false,
+                token: null,
+                user: null
+            };
+
+            // Clear localStorage
+            localStorage.removeItem('auth-storage');
+
+            resultsDiv.innerHTML = `
+                <p class="info">✅ Logout simulated successfully!</p>
+                <p>Auth state cleared</p>
+            `;
+        }
+
+        function checkAuthState() {
+            const resultsDiv = document.getElementById('authResults');
+
+            resultsDiv.innerHTML = `
+                <p class="info">Current Auth State:</p>
+                <p>Is Authenticated: ${authState.isAuthenticated}</p>
+                <p>Has Token: ${!!authState.token}</p>
+                <p>User: ${authState.user ? authState.user.username : 'none'}</p>
+            `;
+        }
+
+        function checkLocalStorage() {
+            const storageDiv = document.getElementById('storageResults');
+            const authData = localStorage.getItem('auth-storage');
+
+            if (authData) {
+                try {
+                    const parsed = JSON.parse(authData);
+                    storageDiv.innerHTML = `
+                        <p class="success">✅ Auth data found in localStorage!</p>
+                        <p>Token: ${parsed.state?.token || 'none'}</p>
+                        <p>User: ${parsed.state?.user ? parsed.state.user.username : 'none'}</p>
+                        <p>Workspace: ${parsed.state?.workspaceId || 'none'}</p>
+                    `;
+                } catch (error) {
+                    storageDiv.innerHTML = `
+                        <p class="error">❌ Error parsing localStorage data: ${error.message}</p>
+                    `;
+                }
+            } else {
+                storageDiv.innerHTML = `
+                    <p class="info">No auth data in localStorage</p>
+                `;
+            }
+        }
+
+        function clearLocalStorage() {
+            const storageDiv = document.getElementById('storageResults');
+            localStorage.clear();
+            storageDiv.innerHTML = `
+                <p class="success">✅ localStorage cleared!</p>
+            `;
+        }
+
+        function testTokenRefresh() {
+            const tokenDiv = document.getElementById('tokenResults');
+
+            // Simulate token refresh
+            const currentToken = authState.token;
+            if (currentToken) {
+                const newToken = 'refreshed-' + Date.now();
+                authState.token = newToken;
+
+                // Update localStorage
+                const authData = JSON.parse(localStorage.getItem('auth-storage') || '{}');
+                if (authData.state) {
+                    authData.state.token = newToken;
+                    localStorage.setItem('auth-storage', JSON.stringify(authData));
+                }
+
+                tokenDiv.innerHTML = `
+                    <p class="success">✅ Token refreshed successfully!</p>
+                    <p>Old Token: ${currentToken}</p>
+                    <p>New Token: ${newToken}</p>
+                `;
+            } else {
+                tokenDiv.innerHTML = `
+                    <p class="error">❌ No token to refresh. Please login first.</p>
+                `;
+            }
+        }
+
+        // Check initial state on load
+        window.onload = function() {
+            checkLocalStorage();
+        };
+    </script>
+</body>
+</html>

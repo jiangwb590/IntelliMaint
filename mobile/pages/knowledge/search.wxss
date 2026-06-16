@@ -1,0 +1,178 @@
+/* pages/knowledge/search.wxss */
+
+.page {
+  min-height: 100vh;
+  background-color: var(--bg-gray);
+}
+
+/* 搜索框 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background-color: #fff;
+}
+
+.search-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-gray);
+  border-radius: 40rpx;
+  padding: 0 24rpx;
+  height: 80rpx;
+}
+
+.search-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.search-input {
+  flex: 1;
+  height: 100%;
+  font-size: 28rpx;
+}
+
+.clear-btn {
+  width: 40rpx;
+  height: 40rpx;
+  background-color: #d1d5db;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #fff;
+}
+
+.search-btn {
+  margin-left: 16rpx;
+  padding: 0 32rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  background-color: var(--primary-color);
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  color: #fff;
+}
+
+/* 搜索结果 */
+.search-results {
+  padding: 24rpx;
+}
+
+.result-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background-color: #fff;
+  border-radius: var(--radius-md);
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.result-icon {
+  font-size: 44rpx;
+  margin-right: 20rpx;
+}
+
+.result-content {
+  flex: 1;
+}
+
+.result-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 10rpx;
+}
+
+.result-meta {
+  display: flex;
+  gap: 16rpx;
+}
+
+.result-type {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  border-radius: 6rpx;
+}
+
+.result-source {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+.result-arrow {
+  font-size: 28rpx;
+  color: var(--text-muted);
+}
+
+/* 快捷入口 */
+.quick-section {
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: var(--text-muted);
+  margin-bottom: 20rpx;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20rpx;
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0;
+  background-color: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.quick-icon {
+  font-size: 44rpx;
+  margin-bottom: 12rpx;
+}
+
+.quick-text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--text-muted);
+}
+
+/* 加载状态 */
+.loading-container {
+  padding: 60rpx 0;
+  text-align: center;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: var(--text-muted);
+}

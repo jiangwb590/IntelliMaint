@@ -1,0 +1,58 @@
+.timeline {
+  padding: 4px 0;
+}
+
+.timelineItem {
+  padding-bottom: 4px;
+}
+
+.timelineHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusTag {
+  margin: 0;
+}
+
+.timelineTime {
+  font-size: 12px;
+  color: var(--color-text-tertiary, #999);
+}
+
+.transitionLabel {
+  font-size: 12px;
+  color: var(--color-text-secondary, #666);
+  margin-top: 2px;
+}
+
+.operator {
+  font-size: 12px;
+  color: var(--color-text-secondary, #666);
+  margin-top: 2px;
+}
+
+.reason {
+  font-size: 12px;
+  color: var(--color-text-tertiary, #999);
+  margin-top: 2px;
+  font-style: italic;
+}
+
+/* Dark theme */
+[data-theme="dark"] .timelineTime {
+  color: var(--color-text-tertiary, #777);
+}
+
+[data-theme="dark"] .transitionLabel {
+  color: var(--color-text-secondary, #aaa);
+}
+
+[data-theme="dark"] .operator {
+  color: var(--color-text-secondary, #aaa);
+}
+
+[data-theme="dark"] .reason {
+  color: var(--color-text-tertiary, #666);
+}

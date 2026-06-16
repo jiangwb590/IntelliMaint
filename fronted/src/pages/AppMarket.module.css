@@ -1,0 +1,162 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 16px;
+}
+
+.header h4 {
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+.filterBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.tabs {
+  flex: 1;
+}
+
+.tabs :global(.ant-tabs-nav) {
+  margin-bottom: 0;
+}
+
+.searchInput {
+  width: 240px;
+}
+
+.appList {
+  margin-bottom: 24px;
+}
+
+.appCard {
+  height: 100%;
+  border-radius: 12px;
+  transition: all 0.3s;
+  overflow: hidden;
+}
+
+.appCard:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.appCard :global(.ant-card-body) {
+  padding: 0;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px 16px 0;
+}
+
+.appIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.moreBtn {
+  color: #999;
+}
+
+.cardContent {
+  padding: 12px 16px;
+}
+
+.appTitle {
+  margin-bottom: 8px;
+}
+
+.appName {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.providerTag {
+  font-size: 11px;
+  color: #666;
+  background: #f5f5f5;
+  border: none;
+}
+
+.appDesc {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  min-height: 60px;
+}
+
+.appMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #999;
+}
+
+.author {
+  color: #2563eb;
+}
+
+.time {
+  color: #999;
+}
+
+.cardFooter {
+  padding: 12px 16px 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.addBtn {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 0;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .filterBar {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .searchInput {
+    width: 100%;
+  }
+
+  .appCard {
+    margin-bottom: 16px;
+  }
+}

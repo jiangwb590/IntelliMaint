@@ -1,0 +1,176 @@
+<!--pages/equipment/detail.wxml-->
+<view class="page">
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <block wx:if="{{!loading && equipment}}">
+    <!-- 设备信息头部 -->
+    <view class="equipment-header">
+      <view class="header-top">
+        <view class="equipment-icon">🏭</view>
+        <view class="header-info">
+          <view class="equipment-name">{{equipment.name}}</view>
+          <view class="equipment-code">{{equipment.equipmentCode}}</view>
+        </view>
+      </view>
+      <view class="equipment-meta">
+        <view class="meta-item" wx:if="{{equipment.location}}">
+          <text class="meta-icon">📍</text>
+          <text>{{equipment.location}}</text>
+        </view>
+        <view class="meta-item" wx:if="{{equipment.manufacturer}}">
+          <text class="meta-icon">🏭</text>
+          <text>{{equipment.manufacturer}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 预测性维护卡片 -->
+    <view class="prediction-card" wx:if="{{prediction}}">
+      <view class="prediction-header">
+        <view class="prediction-title">🤖 预测性维护</view>
+        <view class="prediction-risk {{prediction.riskColor}}">{{prediction.riskText}}</view>
+      </view>
+      <view class="prediction-content">
+        <view class="prediction-item">
+          <view class="prediction-label">故障概率</view>
+          <view class="prediction-value">{{prediction.faultProbability}}%</view>
+        </view>
+        <view class="prediction-item" wx:if="{{prediction.remainingLifeHours}}">
+          <view class="prediction-label">剩余寿命</view>
+          <view class="prediction-value">{{prediction.remainingLifeHours}}h</view>
+        </view>
+      </view>
+      <view class="prediction-bar">
+        <view class="bar-track">
+          <view class="bar-fill risk-{{prediction.riskLevel}}" style="width: {{prediction.faultProbability}}%"></view>
+        </view>
+      </view>
+      <view class="prediction-forecast" wx:if="{{prediction.predictedFaultType}}">
+        预测故障类型：{{prediction.predictedFaultType}}
+      </view>
+      <view class="prediction-time" wx:if="{{prediction.createdAt}}">
+        更新于 {{prediction.createdAt}}
+      </view>
+    </view>
+
+    <!-- 健康状态卡片 -->
+    <view class="health-card" wx:if="{{health}}">
+      <view class="health-header">
+        <view class="health-title">💚 设备健康度</view>
+        <view class="health-status {{health.statusColor}}">{{health.statusText}}</view>
+      </view>
+      <view class="health-score-circle">
+        <view class="score-ring {{health.statusColor}}">
+          <view class="score-inner">
+            <view class="score-value">{{health.healthScore}}</view>
+            <view class="score-unit">分</view>
+          </view>
+        </view>
+      </view>
+      <view class="health-factors" wx:if="{{health.factors && health.factors.length > 0}}">
+        <view class="factor-item" wx:for="{{health.factors}}" wx:key="name">
+          <view class="factor-name">{{item.name}}</view>
+          <view class="factor-bar">
+            <view class="factor-fill" style="width: {{item.score}}%"></view>
+          </view>
+          <view class="factor-score">{{item.score}}%</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快速操作 -->
+    <view class="quick-actions">
+      <view class="action-item" bindtap="onReportTap">
+        <view class="action-icon red">📝</view>
+        <view class="action-text">快速报修</view>
+      </view>
+      <view class="action-item" bindtap="onPhotoDiagnosisTap">
+        <view class="action-icon blue">📷</view>
+        <view class="action-text">拍照诊断</view>
+      </view>
+      <view class="action-item" bindtap="onViewSensorTap">
+        <view class="action-icon green">📊</view>
+        <view class="action-text">实时数据</view>
+      </view>
+      <view class="action-item" bindtap="onRefreshTap">
+        <view class="action-icon purple">🔄</view>
+        <view class="action-text">刷新</view>
+      </view>
+    </view>
+
+    <!-- 设备参数 -->
+    <view class="detail-section">
+      <view class="section-title">📋 设备参数</view>
+      <view class="param-grid">
+        <view class="param-item">
+          <view class="param-label">型号</view>
+          <view class="param-value">{{equipment.model || '-'}}</view>
+        </view>
+        <view class="param-item">
+          <view class="param-label">安装日期</view>
+          <view class="param-value">{{equipment.installDate || '-'}}</view>
+        </view>
+        <view class="param-item">
+          <view class="param-label">运行时长</view>
+          <view class="param-value">{{equipment.runningHours || 0}} h</view>
+        </view>
+        <view class="param-item">
+          <view class="param-label">所属产线</view>
+          <view class="param-value">{{equipment.productionLine || '-'}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 最近故障 -->
+    <view class="detail-section" wx:if="{{recentFaults.length > 0}}">
+      <view class="section-header">
+        <view class="section-title">⚡ 最近故障</view>
+        <view class="section-more" bindtap="onViewAllFaultsTap">查看全部 →</view>
+      </view>
+      <view class="fault-list">
+        <view 
+          class="fault-item" 
+          wx:for="{{recentFaults}}" 
+          wx:key="id"
+          bindtap="onFaultTap"
+          data-id="{{item.id}}"
+        >
+          <view class="fault-left">
+            <view class="fault-title">{{item.title}}</view>
+            <view class="fault-meta">
+              <text>{{item.status}}</text>
+              <text wx:if="{{item.riskLevel}}"> · {{item.riskLevel}}</text>
+            </view>
+          </view>
+          <view class="fault-right">
+            <view class="fault-time">{{item.createdAt}}</view>
+            <view class="fault-arrow">→</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 维护记录 -->
+    <view class="detail-section">
+      <view class="section-header">
+        <view class="section-title">🔧 维护记录</view>
+        <view class="section-more">查看全部 →</view>
+      </view>
+      <view class="empty-hint" wx:if="{{!equipment.maintenanceCount || equipment.maintenanceCount === 0}}">
+        暂无维护记录
+      </view>
+      <view class="maintenance-summary" wx:else>
+        <view class="summary-item">
+          <view class="summary-value">{{equipment.maintenanceCount || 0}}</view>
+          <view class="summary-label">总次数</view>
+        </view>
+        <view class="summary-item">
+          <view class="summary-value">{{equipment.lastMaintenance || '-'}}</view>
+          <view class="summary-label">上次维护</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

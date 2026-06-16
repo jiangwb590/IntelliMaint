@@ -1,0 +1,83 @@
+<!--pages/profile/help/help.wxml-->
+<view class="page">
+  <!-- 标签切换 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{type === 'help' ? 'active' : ''}}" 
+      data-type="help"
+      bindtap="onTabTap"
+    >
+      帮助中心
+    </view>
+    <view 
+      class="tab-item {{type === 'feedback' ? 'active' : ''}}" 
+      data-type="feedback"
+      bindtap="onTabTap"
+    >
+      意见反馈
+    </view>
+  </view>
+
+  <!-- 帮助中心 -->
+  <view class="help-content" wx:if="{{type === 'help'}}">
+    <!-- 联系客服 -->
+    <view class="contact-card" bindtap="onContactServiceTap">
+      <view class="contact-icon">📞</view>
+      <view class="contact-info">
+        <view class="contact-title">联系客服</view>
+        <view class="contact-desc">400-888-8888 · 工作日 9:00-18:00</view>
+      </view>
+      <view class="contact-arrow">›</view>
+    </view>
+
+    <!-- FAQ列表 -->
+    <view class="section-title">常见问题</view>
+    <view class="faq-list">
+      <view 
+        class="faq-item {{expandedIndex === index ? 'expanded' : ''}}" 
+        wx:for="{{faqList}}" 
+        wx:key="question"
+      >
+        <view class="faq-question" data-index="{{index}}" bindtap="onFaqTap">
+          <view class="question-text">{{item.question}}</view>
+          <view class="question-arrow">{{expandedIndex === index ? '−' : '+'}}</view>
+        </view>
+        <view class="faq-answer" wx:if="{{expandedIndex === index}}">
+          {{item.answer}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 意见反馈 -->
+  <view class="feedback-content" wx:if="{{type === 'feedback'}}">
+    <view class="section-title">提交反馈</view>
+    <view class="feedback-form">
+      <view class="form-item">
+        <view class="form-label">反馈内容</view>
+        <textarea 
+          class="form-textarea" 
+          placeholder="请详细描述您遇到的问题或建议..."
+          value="{{feedback.content}}"
+          bindinput="onContentInput"
+          maxlength="500"
+        ></textarea>
+      </view>
+      <view class="form-item">
+        <view class="form-label">联系方式（选填）</view>
+        <input 
+          class="form-input" 
+          placeholder="手机号或邮箱"
+          value="{{feedback.contact}}"
+          bindinput="onContactInput"
+        />
+      </view>
+      <view class="submit-btn" bindtap="onSubmitTap">提交反馈</view>
+    </view>
+
+    <view class="feedback-tips">
+      <view class="tips-title">💡 提示</view>
+      <view class="tips-text">您的反馈将帮助我们持续改进产品，感谢您的支持！</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,56 @@
+<!--pages/profile/settings/settings.wxml-->
+<view class="page">
+  <!-- 通知设置 -->
+  <view class="section">
+    <view class="section-title">通知设置</view>
+    <view class="setting-item">
+      <view class="setting-label">
+        <view class="label-text">消息推送</view>
+        <view class="label-desc">接收工单、告警等消息推送</view>
+      </view>
+      <switch checked="{{settings.pushEnabled}}" data-key="pushEnabled" bindchange="onSwitchChange" color="#6366f1" />
+    </view>
+    <view class="setting-item">
+      <view class="setting-label">
+        <view class="label-text">声音提醒</view>
+        <view class="label-desc">新消息时播放提示音</view>
+      </view>
+      <switch checked="{{settings.soundEnabled}}" data-key="soundEnabled" bindchange="onSwitchChange" color="#6366f1" />
+    </view>
+    <view class="setting-item">
+      <view class="setting-label">
+        <view class="label-text">震动提醒</view>
+        <view class="label-desc">新消息时震动提示</view>
+      </view>
+      <switch checked="{{settings.vibrationEnabled}}" data-key="vibrationEnabled" bindchange="onSwitchChange" color="#6366f1" />
+    </view>
+  </view>
+
+  <!-- 其他设置 -->
+  <view class="section">
+    <view class="section-title">其他</view>
+    <view class="setting-item">
+      <view class="setting-label">
+        <view class="label-text">自动更新</view>
+        <view class="label-desc">自动检查并更新小程序</view>
+      </view>
+      <switch checked="{{settings.autoUpdate}}" data-key="autoUpdate" bindchange="onSwitchChange" color="#6366f1" />
+    </view>
+  </view>
+
+  <!-- 操作 -->
+  <view class="section">
+    <view class="action-item" bindtap="onClearCacheTap">
+      <view class="action-text">清除缓存</view>
+      <view class="action-arrow">›</view>
+    </view>
+    <view class="action-item" bindtap="onFeedbackTap">
+      <view class="action-text">意见反馈</view>
+      <view class="action-arrow">›</view>
+    </view>
+    <view class="action-item" bindtap="onAboutTap">
+      <view class="action-text">关于我们</view>
+      <view class="action-arrow">›</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,28 @@
+.container {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  border-radius: 16px !important;
+  border: 1px solid var(--border-primary) !important;
+  background: var(--card-bg) !important;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.docInfo {
+  color: var(--text-secondary);
+}
+
+/* 深色主题 */
+[data-theme="dark"] .card {
+  background: rgba(26, 29, 46, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}

@@ -1,0 +1,158 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.summary {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.resultCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  min-width: 140px;
+}
+
+.resultCard.passed {
+  background: linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%);
+}
+
+.resultCard.failed {
+  background: linear-gradient(135deg, #fff2f0 0%, #ffccc7 100%);
+}
+
+.resultIcon {
+  font-size: 28px;
+}
+
+.passed .resultIcon {
+  color: #52c41a;
+}
+
+.failed .resultIcon {
+  color: #ff4d4f;
+}
+
+.resultText {
+  display: flex;
+  flex-direction: column;
+}
+
+.resultLabel {
+  font-size: 12px;
+  color: var(--color-text-tertiary, #999);
+}
+
+.resultValue {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.scoreCards {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+}
+
+.scoreCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--color-fill-quaternary, #fafafa);
+  border-radius: 8px;
+  min-width: 100px;
+}
+
+.scoreLabel {
+  font-size: 12px;
+  color: var(--color-text-tertiary, #999);
+  margin-bottom: 4px;
+}
+
+.scoreValue {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary, #1f1f1f);
+}
+
+.scoreValue.improved {
+  color: var(--color-success, #52c41a);
+}
+
+.scoreDiff {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.scoreDiff.positive {
+  color: var(--color-success, #52c41a);
+}
+
+.scoreDiff.negative {
+  color: var(--color-error, #ff4d4f);
+}
+
+.sensorStats {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+
+.normalCount {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-success, #52c41a);
+}
+
+.abnormalCount {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-error, #ff4d4f);
+}
+
+.verifierInfo {
+  margin-top: 8px;
+}
+
+.sensorTable {
+  margin-top: 4px;
+}
+
+.up {
+  color: var(--color-success, #52c41a);
+}
+
+.down {
+  color: var(--color-error, #ff4d4f);
+}
+
+/* Dark theme */
+[data-theme="dark"] .resultCard.passed {
+  background: linear-gradient(135deg, #162312 0%, #1d3a14 100%);
+}
+
+[data-theme="dark"] .resultCard.failed {
+  background: linear-gradient(135deg, #2a1215 0%, #3a1a1d 100%);
+}
+
+[data-theme="dark"] .scoreCard {
+  background: var(--color-fill-quaternary, #1f1f1f);
+}
+
+[data-theme="dark"] .scoreValue {
+  color: var(--color-text-primary, #e0e0e0);
+}
+
+[data-theme="dark"] .resultLabel,
+[data-theme="dark"] .scoreLabel {
+  color: var(--color-text-tertiary, #777);
+}

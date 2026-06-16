@@ -1,0 +1,22 @@
+.container {
+  min-height: 300px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.emptyHint {
+  text-align: center;
+  padding: 40px 20px;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+/* 深色主题 */
+[data-theme="dark"] .emptyHint {
+  color: #64748b;
+}

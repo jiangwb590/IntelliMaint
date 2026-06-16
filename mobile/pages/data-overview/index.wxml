@@ -1,0 +1,80 @@
+<!-- pages/data-overview/index.wxml - 数据概览 -->
+<view class="page dark-page">
+  <view class="dark-header">
+    <view class="dark-header-top flex-between">
+      <text class="dark-date">{{dateStr}} 白班</text>
+      <view class="dark-refresh" bindtap="refreshData">🔄 刷新</view>
+    </view>
+    <view class="hero-metrics">
+      <view class="hero-card">
+        <view class="hero-value tv-blue">84.6%</view>
+        <view class="hero-label">OEE综合效率</view>
+        <view class="hero-change tv-green">↑ 1.2% vs 昨日</view>
+      </view>
+      <view class="hero-card">
+        <view class="hero-value tv-green">96.5%</view>
+        <view class="hero-label">设备在线率</view>
+        <view class="hero-change">137/142台在线</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="m-card dk-card">
+    <view class="metric-grid">
+      <view class="metric-item"><view class="metric-value tv-blue">312h</view><view class="metric-label">MTBF</view><view class="metric-change tv-green">↑ 28h</view></view>
+      <view class="metric-item"><view class="metric-value tv-orange">2.4h</view><view class="metric-label">MTTR</view><view class="metric-change tv-green">↓ 0.8h</view></view>
+      <view class="metric-item"><view class="metric-value tv-red">7次</view><view class="metric-label">计划外停机</view><view class="metric-change tv-green">↓ 5次</view></view>
+      <view class="metric-item"><view class="metric-value tv-purple">23次</view><view class="metric-label">AI拦截故障</view><view class="metric-change">准确率91.3%</view></view>
+    </view>
+  </view>
+
+  <view class="m-card dk-card">
+    <view class="ct-dark flex-between"><text>OEE趋势</text>
+      <view class="chart-toggle"><text class="topt {{chartPeriod==='7d'?'topt-act':''}}" bindtap="setPeriod" data-p="7d">7天</text><text class="topt {{chartPeriod==='30d'?'topt-act':''}}" bindtap="setPeriod" data-p="30d">30天</text></view>
+    </view>
+    <view class="chart-area">
+      <view class="cp" wx:for="{{oeeData}}" wx:key="idx" style="left:{{item.x}}%;bottom:{{item.y}}%;"></view>
+      <view class="c-thresh"></view>
+    </view>
+  </view>
+
+  <view class="m-card dk-card">
+    <view class="ct-dark">产线OEE对比</view>
+    <view class="zlist">
+      <view class="zrow" wx:for="{{zoneOee}}" wx:key="name">
+        <text class="zn">{{item.name}}</text>
+        <view class="zbw"><view class="zb" style="width:{{item.value}}%;background:{{item.color}};"></view></view>
+        <text class="zv">{{item.value}}%</text>
+      </view>
+    </view>
+    <view class="znote">⚠️ B区因B03振动异常，OEE偏低</view>
+  </view>
+
+  <view class="m-card dk-card">
+    <view class="ct-dark">今日工单</view>
+    <view class="os-row">
+      <view class="osi"><text class="osn tv-orange">3</text><text class="osl">待处理</text></view>
+      <view class="osi"><text class="osn tv-blue">8</text><text class="osl">进行中</text></view>
+      <view class="osi"><text class="osn tv-green">5</text><text class="osl">待验收</text></view>
+      <view class="osi"><text class="osn" style="color:#69b1ff;">24</text><text class="osl">已完成</text></view>
+    </view>
+  </view>
+
+  <view class="m-card dk-card">
+    <view class="ct-dark">关键设备状态</view>
+    <view class="dlist">
+      <view class="drow" wx:for="{{devices}}" wx:key="name" bindtap="goEquip" data-id="{{item.id}}">
+        <view class="ddot" style="background:{{item.dotColor}};"></view>
+        <view class="dinfo"><text class="dname">{{item.name}}</text><text class="dst" style="color:{{item.dotColor}};">{{item.statusText}}</text></view>
+        <text class="doee" style="color:{{item.dotColor}};">{{item.oee}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="m-card dk-card">
+    <view class="ct-dark">AI效益统计</view>
+    <view class="aib" style="background:rgba(22,119,255,0.1);"><text class="aibl">AI诊断次数</text><text class="aibv tv-blue">1,248</text></view>
+    <view class="aib" style="background:rgba(82,196,26,0.1);"><text class="aibl">预测拦截故障</text><text class="aibv tv-green">23</text></view>
+    <view class="aib" style="background:rgba(250,173,20,0.1);"><text class="aibl">避免停机损失</text><text class="aibv tv-orange">¥184,000</text></view>
+  </view>
+</view>

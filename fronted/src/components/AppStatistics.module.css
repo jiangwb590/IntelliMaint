@@ -1,0 +1,148 @@
+.container {
+  padding: 0;
+}
+
+.toolbar {
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.label {
+  color: #666;
+  font-size: 14px;
+}
+
+.overviewRow {
+  margin-bottom: 16px;
+}
+
+.statCard {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.statCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.statFooter {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  color: #666;
+  font-size: 13px;
+}
+
+.trendUp {
+  color: #52c41a;
+  margin-left: 8px;
+  font-size: 13px;
+}
+
+.trendDown {
+  color: #ff4d4f;
+  margin-left: 8px;
+  font-size: 13px;
+}
+
+.statsRow {
+  margin-bottom: 16px;
+}
+
+.miniStatCard {
+  border-radius: 8px;
+  :global(.ant-card-body) {
+    display: flex;
+    align-items: center;
+    padding: 20px 24px;
+  }
+}
+
+.miniStatIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-right: 16px;
+}
+
+.miniStatContent {
+  flex: 1;
+}
+
+.miniStatValue {
+  font-size: 28px;
+  font-weight: 600;
+  color: #262626;
+  line-height: 1.2;
+}
+
+.miniStatLabel {
+  font-size: 14px;
+  color: #8c8c8c;
+  margin-top: 4px;
+}
+
+.chartCard {
+  border-radius: 8px;
+  height: 100%;
+  
+  :global(.ant-card-head) {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 0 20px;
+  }
+  
+  :global(.ant-card-head-title) {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  
+  :global(.ant-card-body) {
+    padding: 20px;
+  }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .overviewRow .ant-col {
+    margin-bottom: 16px;
+  }
+  
+  .miniStatIcon {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+  
+  .miniStatValue {
+    font-size: 24px;
+  }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  .statCard,
+  .toolbar,
+  .chartCard,
+  .miniStatCard {
+    background: #1f1f1f;
+    border-color: #434343;
+  }
+  
+  .label {
+    color: #999;
+  }
+  
+  .miniStatValue {
+    color: #fff;
+  }
+  
+  .statFooter {
+    border-top-color: #434343;
+    color: #999;
+  }
+}

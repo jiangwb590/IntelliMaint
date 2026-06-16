@@ -1,0 +1,108 @@
+/* pages/workorder/detail.wxss - 工单详情 */
+
+.page { background: var(--bg-page); min-height: 100vh; padding-bottom: 200rpx; }
+
+/* 头部 */
+.detail-header {
+  background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%);
+  color: #fff; padding: 32rpx;
+}
+.detail-title { font-size: 34rpx; font-weight: 700; margin-bottom: 12rpx; }
+.detail-order-no { font-size: 24rpx; opacity: 0.85; font-family: monospace; }
+.detail-info-row {
+  display: flex; gap: 24rpx; margin-top: 16rpx;
+  font-size: 24rpx; opacity: 0.9; flex-wrap: wrap;
+}
+
+/* 步骤 */
+.steps { padding: 8rpx 0; }
+.step-col { display: flex; flex-direction: column; align-items: center; margin-right: 16rpx; }
+.work-step { display: flex; align-items: flex-start; }
+.work-step-dot {
+  width: 40rpx; height: 40rpx; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20rpx; color: #fff; flex-shrink: 0;
+}
+.work-step-dot-done { background: var(--success-color); }
+.work-step-dot-active { background: var(--primary-color); box-shadow: 0 0 0 8rpx rgba(22,119,255,0.2); }
+.work-step-dot-pending { background: #d9d9d9; }
+.work-step-line { width: 4rpx; height: 40rpx; background: #d9d9d9; }
+.work-step-line-done { background: var(--success-color); }
+.work-step-content { flex: 1; padding-bottom: 16rpx; }
+.work-step-title { font-size: 28rpx; font-weight: 500; }
+.work-step-title-done { color: var(--text-secondary); }
+.work-step-title-active { color: var(--primary-color); }
+.work-step-desc { font-size: 22rpx; color: var(--text-muted); margin-top: 4rpx; }
+
+/* AI诊断卡 */
+.ai-diagnosis-card {
+  background: linear-gradient(135deg, #f9f0ff 0%, #e6f4ff 100%);
+  border: 2rpx solid rgba(114,46,209,0.15);
+}
+.ai-conf-row { font-size: 26rpx; margin-bottom: 8rpx; }
+.ai-progress-wrap { height: 12rpx; background: #e8e8e8; border-radius: 6rpx; overflow: hidden; margin-bottom: 16rpx; }
+.ai-progress-bar { height: 100%; background: linear-gradient(90deg, #722ed1, #2f54eb); border-radius: 6rpx; }
+.ai-conclusion { margin: 16rpx 0; }
+.ai-cause { font-size: 28rpx; font-weight: 600; color: var(--purple-color); margin-bottom: 12rpx; }
+.ai-steps-title { font-size: 26rpx; color: var(--text-secondary); margin-bottom: 8rpx; }
+.ai-step-item { display: flex; align-items: flex-start; margin-bottom: 8rpx; }
+.ai-step-num {
+  width: 36rpx; height: 36rpx; border-radius: 50%; background: var(--purple-color); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 20rpx;
+  margin-right: 12rpx; flex-shrink: 0;
+}
+.ai-step-text { font-size: 26rpx; line-height: 36rpx; }
+.ai-source { margin-top: 16rpx; }
+.ai-source-text { font-size: 22rpx; color: var(--text-muted); }
+
+/* 检修清单 */
+.checklist { display: flex; flex-direction: column; gap: 12rpx; }
+.check-content { flex: 1; }
+.check-text { font-size: 28rpx; }
+.check-time { font-size: 22rpx; color: var(--success-color); margin-top: 4rpx; }
+
+/* 备件 */
+.spare-item {
+  padding: 16rpx 0; border-bottom: 2rpx solid var(--border-color);
+  font-size: 28rpx;
+}
+.spare-item:last-child { border-bottom: none; }
+
+/* 照片 */
+.photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16rpx; }
+.photo-item { width: 100%; aspect-ratio: 1; border-radius: var(--radius-md); overflow: hidden; }
+.photo-img { width: 100%; height: 100%; }
+.photo-add {
+  width: 100%; aspect-ratio: 1; border-radius: var(--radius-md);
+  border: 2rpx dashed #d9d9d9; display: flex; align-items: center; justify-content: center;
+  background: #fafafa;
+}
+.photo-add-icon { font-size: 48rpx; color: #d9d9d9; }
+
+/* 维修记录 */
+.repair-notes {
+  width: 100%; min-height: 160rpx; padding: 16rpx;
+  border: 2rpx solid var(--border-color); border-radius: var(--radius-md);
+  font-size: 28rpx; background: #fafafa;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: #fff; padding: 20rpx 32rpx;
+  box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.06);
+}
+.bottom-hint { font-size: 22rpx; color: var(--text-muted); text-align: center; margin-top: 8rpx; }
+
+/* 底部弹窗 */
+.modal-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; }
+.modal-bottom {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: #fff; border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx; z-index: 101;
+  transform: translateY(100%); transition: transform 0.3s;
+}
+.modal-bottom-show { transform: translateY(0); }
+.modal-header { margin-bottom: 24rpx; }
+.modal-title { font-size: 32rpx; font-weight: 600; }
+.modal-close { font-size: 32rpx; color: var(--text-muted); padding: 8rpx; }

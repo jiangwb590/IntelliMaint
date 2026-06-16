@@ -1,0 +1,86 @@
+.screen { height: 100vh; background: #0a1628; display: flex; flex-direction: column; overflow: hidden; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+/* ---- Header ---- */
+.header { height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: linear-gradient(135deg, #0d1b2a, #1b2838); border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; }
+.header::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #6366f1, #06b6d4, #6366f1, transparent); }
+.headerLeft { flex: 1; }
+.headerTitle { font-size: 20px; font-weight: 700; background: linear-gradient(135deg, #6366f1, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.headerSub { font-size: 11px; color: #64748b; margin-top: 2px; }
+.headerCenter { text-align: center; }
+.clock { font-size: 28px; font-weight: 700; color: #f1f5f9; letter-spacing: 2px; }
+.date { font-size: 12px; color: #64748b; margin-top: 2px; }
+.headerRight { flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+.systemStatus { font-size: 12px; color: #52c41a; }
+.deviceCount { font-size: 12px; color: #94a3b8; }
+.closeBtn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #94a3b8; border-radius: 6px; padding: 4px 12px; cursor: pointer; font-size: 12px; transition: all 0.2s; }
+.closeBtn:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+/* ---- KPI Strip ---- */
+.kpiStrip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; padding: 12px 24px; }
+.kpiItem { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 10px 14px; text-align: center; }
+.kpiLabel { font-size: 11px; color: #64748b; margin-bottom: 4px; }
+.kpiValue { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.kpiUnit { font-size: 12px; font-weight: 400; color: #64748b; margin-left: 2px; }
+.kpiTrend { font-size: 11px; margin-top: 4px; }
+
+/* ---- Main 3-col ---- */
+.main { flex: 1; display: grid; grid-template-columns: 280px 1fr 280px; gap: 12px; padding: 0 24px 16px; overflow: hidden; }
+.leftCol, .rightCol { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+.centerCol { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+
+.panel { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 12px; }
+.panelTitle { font-size: 13px; font-weight: 600; color: #94a3b8; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+/* ---- Device List ---- */
+.deviceList { display: flex; flex-direction: column; gap: 6px; }
+.deviceRow { display: flex; align-items: center; justify-content: space-between; font-size: 12px; padding: 4px 0; }
+.deviceName { flex: 1; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 8px; }
+.deviceStatus { font-size: 11px; min-width: 56px; text-align: center; }
+.deviceOee { font-size: 11px; color: #64748b; min-width: 36px; text-align: right; }
+
+/* ---- Order Stats ---- */
+.orderStats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.orderStat { text-align: center; padding: 8px; background: rgba(255,255,255,0.03); border-radius: 6px; }
+.orderVal { font-size: 20px; font-weight: 700; display: block; }
+.orderLabel { font-size: 11px; color: #64748b; }
+
+/* ---- Workshop Grid ---- */
+.workshopGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.workshopCard { padding: 10px; background: rgba(255,255,255,0.03); border-radius: 6px; }
+.wsName { font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+.wsOee { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.wsDevices { font-size: 11px; color: #64748b; margin-top: 4px; }
+
+/* ---- Pie Legend ---- */
+.pieLegend { display: flex; flex-direction: column; gap: 6px; min-width: 100px; }
+.legendItem { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #94a3b8; }
+.legendItem > span:nth-child(2) { flex: 1; }
+.legendDot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+/* ---- Alert List ---- */
+.alertList { display: flex; flex-direction: column; gap: 8px; }
+.alertRow { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.alertLevel { font-size: 10px; margin-top: 3px; }
+.alertContent { flex: 1; min-width: 0; }
+.alertDevice { font-size: 12px; font-weight: 500; color: #e2e8f0; }
+.alertDetail { font-size: 11px; color: #64748b; margin-top: 2px; }
+.alertTime { font-size: 10px; color: #475569; white-space: nowrap; }
+
+/* ---- Rank List ---- */
+.rankList { display: flex; flex-direction: column; gap: 8px; }
+.rankRow { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.rankBadge { width: 20px; text-align: center; font-size: 14px; }
+.rankName { flex: 1; color: #e2e8f0; }
+.rankScore { font-weight: 600; min-width: 40px; text-align: right; }
+
+/* ---- AI Stats ---- */
+.aiStats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.aiStat { text-align: center; padding: 8px; background: rgba(255,255,255,0.03); border-radius: 6px; }
+.aiVal { font-size: 18px; font-weight: 700; color: #e2e8f0; display: block; }
+.aiLabel { font-size: 10px; color: #64748b; }
+
+/* ---- Responsive ---- */
+@media (max-width: 1200px) {
+  .main { grid-template-columns: 1fr; }
+  .kpiStrip { grid-template-columns: repeat(3, 1fr); }
+}

@@ -1,0 +1,43 @@
+# Test configuration for backend services
+# Uses H2 in-memory database for testing
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+
+  # Disable service discovery in tests
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+      config:
+        enabled: false
+
+  # Disable RocketMQ in tests
+  rocketmq:
+    producer:
+      group: test-producer
+      enabled: false
+
+# Logging for tests
+logging:
+  level:
+    root: WARN
+    com.llmops: DEBUG
+    org.springframework.test: INFO
+    org.hibernate.SQL: DEBUG
+
+# Test-specific settings
+lemops:
+  test-mode: true

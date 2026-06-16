@@ -1,0 +1,52 @@
+<!-- pages/alerts/index.wxml - 告警中心 -->
+<view class="page">
+  <!-- 统计概览 -->
+  <view class="stats-row">
+    <view class="stat-chip stat-red"><text class="sc-num">2</text><text class="sc-label">高风险</text></view>
+    <view class="stat-chip stat-yellow"><text class="sc-num">3</text><text class="sc-label">中风险</text></view>
+    <view class="stat-chip stat-blue"><text class="sc-num">5</text><text class="sc-label">低风险</text></view>
+    <view class="stat-chip stat-green"><text class="sc-num">23</text><text class="sc-label">月拦截</text></view>
+  </view>
+
+  <!-- 筛选Chip -->
+  <scroll-view class="filter-bar" scroll-x>
+    <view class="fc {{activeFilter==='all'?'fc-act fc-red':''}}" bindtap="setFilter" data-f="all">全部(10)</view>
+    <view class="fc {{activeFilter==='high'?'fc-act fc-red':''}}" bindtap="setFilter" data-f="high">高风险(2)</view>
+    <view class="fc {{activeFilter==='medium'?'fc-act fc-yellow':''}}" bindtap="setFilter" data-f="medium">中风险(3)</view>
+    <view class="fc {{activeFilter==='low'?'fc-act fc-blue':''}}" bindtap="setFilter" data-f="low">低风险(5)</view>
+    <view class="fc {{activeFilter==='resolved'?'fc-act fc-green':''}}" bindtap="setFilter" data-f="resolved">已解决</view>
+  </scroll-view>
+
+  <!-- 告警卡片列表 -->
+  <view class="alert-list">
+    <view class="alert-card alert-card-{{item.level}}" wx:for="{{filteredAlerts}}" wx:key="id">
+      <view class="ac-header flex-between">
+        <view class="ac-left">
+          <view class="ac-blink" wx:if="{{item.level==='high'}}"></view>
+          <text class="ac-equip">{{item.equipment}}</text>
+        </view>
+        <view class="tag tag-{{item.tagColor}}">{{item.levelText}}</view>
+      </view>
+      <view class="ac-title">{{item.title}}</view>
+      <view class="ac-meta">{{item.location}} · {{item.model}}</view>
+      <!-- 数值对比 -->
+      <view class="ac-values" wx:if="{{item.actual}}">
+        <text class="ac-actual text-danger">{{item.actual}}</text>
+        <text class="ac-threshold">（阈值 {{item.threshold}}）</text>
+        <text class="ac-duration" wx:if="{{item.duration}}">超限 {{item.duration}}</text>
+      </view>
+      <!-- AI诊断 -->
+      <view class="ac-ai" wx:if="{{item.aiDiagnosis}}">
+        <text class="ac-ai-icon">🤖</text>
+        <text class="ac-ai-text">{{item.aiDiagnosis}}</text>
+      </view>
+      <!-- 操作按钮 -->
+      <view class="ac-actions" wx:if="{{item.actions.length > 0}}">
+        <view class="btn {{item.actions[0].btn}} btn-sm" style="flex:2;" catchtap="onAlertAction" data-id="{{item.id}}" data-act="{{item.actions[0].text}}">{{item.actions[0].text}}</view>
+        <view class="btn btn-outline btn-sm" style="flex:1;" catchtap="onAlertDetail" data-id="{{item.id}}" wx:if="{{item.actions.length > 1}}">{{item.actions[1].text}}</view>
+      </view>
+      <!-- 底部时间 -->
+      <view class="ac-footer">{{item.time}} · {{item.source}}</view>
+    </view>
+  </view>
+</view>
